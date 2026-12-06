@@ -1,0 +1,1495 @@
+{
+  "languageId": "de",
+  "level": "B1",
+  "part": 2,
+  "modules": [
+    {
+      "id": "de-b1-m21",
+      "code": "DE_M21",
+      "order": 21,
+      "title": "Složeni veznici (obwohl, damit, bevor, nachdem)",
+      "description": "Izražavanje suprotnosti, namjere (različiti subjekti) i vremenskog slijeda s glagolom na kraju.",
+      "introHr": "Svi ovi B1 veznici uvode zavisnu rečenicu — to znači da konjugirani glagol UVIJEK ide na sam KRAJ rečenice, a ispred veznika stoji zarez.",
+      "items": [
+        {
+          "id": "de-m21-1",
+          "german": "obwohl (glagol na kraju)",
+          "meta": "Suprotnost (iako / premda)",
+          "pronunciationHr": "opvol",
+          "translationHr": "Iako / Premda",
+          "exampleGerman": "Wir gehen spazieren, obwohl es regnet.",
+          "exampleHr": "Idemo u šetnju iako pada kiša.",
+          "note": "Značenjem je suprotno od 'weil', a odgovara prilogu 'trotzdem'.",
+          "examples": [
+            {
+              "text": "Wir gehen spazieren, obwohl es regnet.",
+              "hr": "Idemo u šetnju iako pada kiša."
+            },
+            {
+              "text": "Obwohl ich sehr müde war, konnte ich nicht einschlafen.",
+              "hr": "Iako sam bio jako umoran, nisam mogao zaspati."
+            },
+            {
+              "text": "Er spricht fließend Deutsch, obwohl er erst seit zwei Jahren hier lebt.",
+              "hr": "Tečno govori njemački iako ovdje živi tek dvije godine."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-2",
+          "german": "damit (glagol na kraju)",
+          "meta": "Namjera / svrha (kako bi – različiti subjekti)",
+          "pronunciationHr": "damit",
+          "translationHr": "Kako bi / Da bi",
+          "exampleGerman": "Ich spreche langsam, damit du mich verstehst.",
+          "exampleHr": "Govorim polako kako bi me razumio.",
+          "note": "Koristi 'damit' kad su subjekti RAZLIČITI (ich ... du), a 'um...zu' kad je subjekt isti.",
+          "examples": [
+            {
+              "text": "Ich spreche langsam, damit du mich verstehst.",
+              "hr": "Govorim polako kako bi me razumio."
+            },
+            {
+              "text": "Ich schicke dir die Unterlagen heute, damit du dich vorbereiten kannst.",
+              "hr": "Šaljem ti dokumente danas kako bi se mogao pripremiti."
+            },
+            {
+              "text": "Wir machen das Fenster auf, damit frische Luft hereinkommt.",
+              "hr": "Otvaramo prozor kako bi ušao svjež zrak."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-3",
+          "german": "bevor (glagol na kraju)",
+          "meta": "Vrijeme (prije nego što)",
+          "pronunciationHr": "befor",
+          "translationHr": "Prije nego što",
+          "exampleGerman": "Bevor ich ins Bett gehe, lese ich noch ein bisschen.",
+          "exampleHr": "Prije nego što odem u krevet, još malo čitam.",
+          "note": "Kad rečenica počne s 'bevor', iza zareza odmah ide glagol (gehe, lese ich).",
+          "examples": [
+            {
+              "text": "Bevor ich ins Bett gehe, lese ich noch ein bisschen.",
+              "hr": "Prije nego što odem u krevet, još malo čitam."
+            },
+            {
+              "text": "Bevor wir den Vertrag unterschreiben, prüfen wir alle Details.",
+              "hr": "Prije nego što potpišemo ugovor, provjeravamo sve detalje."
+            },
+            {
+              "text": "Schalte bitte das Licht aus, bevor du das Büro verlässt.",
+              "hr": "Molim te ugasi svjetlo prije nego što napustiš ured."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-4",
+          "german": "nachdem (glagol na kraju)",
+          "meta": "Vrijeme (nakon što – vremenski pomak!)",
+          "pronunciationHr": "nahdem",
+          "translationHr": "Nakon što",
+          "exampleGerman": "Nachdem ich gegessen habe, gehe ich spazieren.",
+          "exampleHr": "Nakon što sam jeo, idem u šetnju.",
+          "note": "Radnja uz 'nachdem' uvijek je jedno vrijeme starija od glavne rečenice.",
+          "examples": [
+            {
+              "text": "Nachdem ich gegessen habe, gehe ich spazieren.",
+              "hr": "Nakon što sam jeo, idem u šetnju."
+            },
+            {
+              "text": "Nachdem ich den Kurs beendet habe, mache ich die Prüfung.",
+              "hr": "Nakon što završim tečaj, polažem ispit."
+            },
+            {
+              "text": "Nachdem der Regen aufgehört hat, gingen wir wieder raus.",
+              "hr": "Nakon što je kiša prestala, opet smo izašli van."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-5",
+          "german": "seitdem / seit (glagol na kraju)",
+          "meta": "Vrijeme (otkako)",
+          "pronunciationHr": "zajtdem / zajt",
+          "translationHr": "Otkako",
+          "exampleGerman": "Seitdem ich in München wohne, fahre ich oft Fahrrad.",
+          "exampleHr": "Otkako živim u Münchenu, često vozim bicikl.",
+          "note": "Radnja je počela u prošlosti i još uvijek traje.",
+          "examples": [
+            {
+              "text": "Seitdem ich in München wohne, fahre ich oft Fahrrad.",
+              "hr": "Otkako živim u Münchenu, često vozim bicikl."
+            },
+            {
+              "text": "Seitdem ich regelmäßig jogge, schlafe ich deutlich besser.",
+              "hr": "Otkako redovito trčim, spavam znatno bolje."
+            },
+            {
+              "text": "Seit ich einen neuen Job habe, muss ich weniger reisen.",
+              "hr": "Otkako imam novi posao, moram manje putovati."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-6",
+          "german": "während (glagol na kraju)",
+          "meta": "Istovremenost (dok)",
+          "pronunciationHr": "verent",
+          "translationHr": "Dok (u isto vrijeme)",
+          "exampleGerman": "Während ich koche, höre ich Musik.",
+          "exampleHr": "Dok kuham, slušam glazbu.",
+          "note": "Može izražavati i suprotnost (Dok on radi, ona spava).",
+          "examples": [
+            {
+              "text": "Während ich koche, höre ich Musik.",
+              "hr": "Dok kuham, slušam glazbu."
+            },
+            {
+              "text": "Während ich im Zug sitze, beantworte ich meine E-Mails.",
+              "hr": "Dok sjedim u vlaku, odgovaram na svoje e-mailove."
+            },
+            {
+              "text": "Während er gern früh aufsteht, schläft sie lieber lange.",
+              "hr": "Dok on rado rano ustaje, ona radije dugo spava."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-7",
+          "german": "sobald (glagol na kraju)",
+          "meta": "Vrijeme (čim)",
+          "pronunciationHr": "zobalt",
+          "translationHr": "Čim",
+          "exampleGerman": "Ruf mich an, sobald du zu Hause bist.",
+          "exampleHr": "Nazovi me čim stigneš kući.",
+          "note": "Vrlo koristan veznik u svakodnevnoj komunikaciji.",
+          "examples": [
+            {
+              "text": "Ruf mich an, sobald du zu Hause bist.",
+              "hr": "Nazovi me čim stigneš kući."
+            },
+            {
+              "text": "Sobald ich neue Informationen habe, melde ich mich sofort bei Ihnen.",
+              "hr": "Čim budem imao nove informacije, odmah ću vam se javiti."
+            },
+            {
+              "text": "Wir starten das Meeting, sobald alle Teilnehmer da sind.",
+              "hr": "Započinjemo sastanak čim svi sudionici budu prisutni."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-8",
+          "german": "solange (glagol na kraju)",
+          "meta": "Trajanje (dok god)",
+          "pronunciationHr": "zolange",
+          "translationHr": "Dok god / Sve dok",
+          "exampleGerman": "Wir bleiben draußen, solange die Sonne scheint.",
+          "exampleHr": "Ostajemo vani dok god sja sunce.",
+          "note": "Označava točno trajanje uvjeta.",
+          "examples": [
+            {
+              "text": "Wir bleiben draußen, solange die Sonne scheint.",
+              "hr": "Ostajemo vani dok god sja sunce."
+            },
+            {
+              "text": "Solange du Fieber hast, solltest du nicht zur Arbeit gehen.",
+              "hr": "Dok god imaš temperaturu, ne bi trebao ići na posao."
+            },
+            {
+              "text": "Ich bleibe in diesem Projekt, solange meine Hilfe gebraucht wird.",
+              "hr": "Ostajem u ovom projektu dok god je moja pomoć potrebna."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-9",
+          "german": "falls (glagol na kraju)",
+          "meta": "Uvjet (u slučaju da)",
+          "pronunciationHr": "fals",
+          "translationHr": "U slučaju da / Ako slučajno",
+          "exampleGerman": "Falls es morgen regnet, bleiben wir drinnen.",
+          "exampleHr": "U slučaju da sutra pada kiša, ostajemo unutra.",
+          "note": "Slično kao 'wenn', ali naglašava nesigurnost / mogućnost.",
+          "examples": [
+            {
+              "text": "Falls es morgen regnet, bleiben wir drinnen.",
+              "hr": "U slučaju da sutra pada kiša, ostajemo unutra."
+            },
+            {
+              "text": "Falls Sie noch Fragen haben, rufen Sie mich jederzeit an.",
+              "hr": "U slučaju da imate još pitanja, nazovite me bilo kada."
+            },
+            {
+              "text": "Nimm einen Schirm mit, falls es am Abend doch noch regnet.",
+              "hr": "Uzmi kišobran u slučaju da navečer ipak padne kiša."
+            }
+          ]
+        },
+        {
+          "id": "de-m21-10",
+          "german": "bis (glagol na kraju)",
+          "meta": "Krajnja točka (dok ne)",
+          "pronunciationHr": "bis",
+          "translationHr": "Dok ne / Sve dok ne",
+          "exampleGerman": "Ich warte hier, bis der Zug kommt.",
+          "exampleHr": "Čekam ovdje dok vlak ne dođe.",
+          "note": "U njemačkom NEMA negacije 'nicht' uz 'bis' (nikad 'bis der Zug nicht kommt'!).",
+          "examples": [
+            {
+              "text": "Ich warte hier, bis der Zug kommt.",
+              "hr": "Čekam ovdje dok vlak ne dođe."
+            },
+            {
+              "text": "Warte bitte hier, bis ich mit dem Telefonat fertig bin.",
+              "hr": "Pričekaj molim te ovdje dok ne završim telefonski razgovor."
+            },
+            {
+              "text": "Wir arbeiten weiter, bis die ganze Aufgabe erledigt ist.",
+              "hr": "Nastavljamo raditi dok cijeli zadatak ne bude obavljen."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-de-m21-1",
+          "type": "multiple_choice",
+          "question": "Koji veznik koristiš kad su subjekti RAZLIČITI ('Govorim polako kako bi me razumio')?",
+          "options": [
+            "um ... zu",
+            "damit",
+            "obwohl",
+            "bevor"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-2",
+          "type": "multiple_choice",
+          "question": "Što znači 'obwohl'?",
+          "options": [
+            "Zato što",
+            "Iako / Premda",
+            "Čim",
+            "Prije nego što"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-3",
+          "type": "listening",
+          "audioText": "Ruf mich an, sobald du zu Hause bist",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Nazovi me prije nego što odeš",
+            "Nazovi me čim stigneš kući",
+            "Čekam te dok vlak ne dođe",
+            "Dok kuham, slušam glazbu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Idemo u šetnju iako pada kiša'",
+          "blocks": [
+            "Wir",
+            "gehen",
+            "spazieren,",
+            "obwohl",
+            "es",
+            "regnet"
+          ],
+          "correctOrder": [
+            "Wir",
+            "gehen",
+            "spazieren,",
+            "obwohl",
+            "es",
+            "regnet"
+          ]
+        },
+        {
+          "id": "q-de-m21-5",
+          "type": "multiple_choice",
+          "question": "Kako se točno kaže 'Čekam ovdje dok vlak ne dođe'?",
+          "options": [
+            "Ich warte hier, bis der Zug nicht kommt.",
+            "Ich warte hier, bis der Zug kommt.",
+            "Ich warte hier, solange der Zug kommt.",
+            "Ich warte hier, obwohl der Zug kommt."
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-6",
+          "type": "multiple_choice",
+          "question": "Koji veznik označava trajanje ('Dok god sja sunce...')?",
+          "options": [
+            "sobald",
+            "solange",
+            "falls",
+            "bevor"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-7",
+          "type": "listening",
+          "audioText": "Ich spreche langsam, damit du mich verstehst",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Govorim polako kako bi me razumio",
+            "Prije nego što odem u krevet, čitam",
+            "Otkako živim u Münchenu, vozim bicikl",
+            "U slučaju da sutra pada kiša, ostajemo unutra"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-de-m21-8",
+          "type": "listening",
+          "audioText": "Während ich koche, höre ich Musik",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Nakon što sam jeo, idem u šetnju",
+            "Dok kuham, slušam glazbu",
+            "Čekam ovdje dok vlak ne dođe",
+            "Ostajemo vani dok god sja sunce"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m21-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Čekam ovdje dok vlak ne dođe'",
+          "blocks": [
+            "Ich",
+            "warte",
+            "hier,",
+            "bis",
+            "der",
+            "Zug",
+            "kommt"
+          ],
+          "correctOrder": [
+            "Ich",
+            "warte",
+            "hier,",
+            "bis",
+            "der",
+            "Zug",
+            "kommt"
+          ]
+        },
+        {
+          "id": "q-de-m21-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'U slučaju da sutra pada kiša, ostajemo unutra'",
+          "blocks": [
+            "Falls",
+            "es",
+            "morgen",
+            "regnet,",
+            "bleiben",
+            "wir",
+            "drinnen"
+          ],
+          "correctOrder": [
+            "Falls",
+            "es",
+            "morgen",
+            "regnet,",
+            "bleiben",
+            "wir",
+            "drinnen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-b1-m22",
+      "code": "DE_M22",
+      "order": 22,
+      "title": "Plusquamperfekt (Pretprošlo vrijeme)",
+      "description": "Izražavanje radnje koja se dogodila PRIJE neke druge prošle radnje (hatte/war + Partizip II).",
+      "introHr": "Plusquamperfekt je 'prošlost prije prošlosti'. Tvori se potpuno isto kao Perfekt, samo što umjesto 'habe/bin' koristiš Präteritum: 'hatte' ili 'war' + Partizip II na kraju. Najčešće se koristi uz veznik 'nachdem' ili 'bevor'.",
+      "items": [
+        {
+          "id": "de-m22-1",
+          "german": "hatte + Partizip II",
+          "meta": "Plusquamperfekt s haben",
+          "pronunciationHr": "hate",
+          "translationHr": "Bio sam (napravio / jeo / završio)",
+          "exampleGerman": "Ich hatte das Buch schon gelesen.",
+          "exampleHr": "Već sam (bio) pročitao tu knjigu.",
+          "note": "hatte, hattest, hatte, hatten, hattet, hatten.",
+          "examples": [
+            {
+              "text": "Ich hatte das Buch schon gelesen.",
+              "hr": "Već sam (bio) pročitao tu knjigu."
+            },
+            {
+              "text": "Bevor ich nach Deutschland zog, hatte ich schon zwei Jahre Deutsch gelernt.",
+              "hr": "Prije nego što sam se preselio u Njemačku, već sam dvije godine učio njemački."
+            },
+            {
+              "text": "Sie war erleichtert, weil sie alle Rechnungen bezahlt hatte.",
+              "hr": "Osjetila je olakšanje jer je platila sve račune."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-2",
+          "german": "war + Partizip II",
+          "meta": "Plusquamperfekt sa sein (kretanje/stanje)",
+          "pronunciationHr": "var",
+          "translationHr": "Bio sam (otišao / stigao / ustao)",
+          "exampleGerman": "Als ich ankam, war der Zug schon abgefahren.",
+          "exampleHr": "Kad sam stigao, vlak je već bio otišao.",
+          "note": "war, warst, war, waren, wart, waren.",
+          "examples": [
+            {
+              "text": "Als ich ankam, war der Zug schon abgefahren.",
+              "hr": "Kad sam stigao, vlak je već bio otišao."
+            },
+            {
+              "text": "Als wir im Restaurant ankamen, waren unsere Freunde schon gegangen.",
+              "hr": "Kad smo stigli u restoran, naši prijatelji su već bili otišli."
+            },
+            {
+              "text": "Nachdem ich früh aufgestanden war, ging ich direkt laufen.",
+              "hr": "Nakon što sam rano ustao, otišao sam odmah trčati."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-3",
+          "german": "nachdem + Plusquamperfekt → Präteritum / Perfekt",
+          "meta": "Glavno B1 pravilo s nachdem",
+          "pronunciationHr": "nahdem",
+          "translationHr": "Nakon što sam..., učinio sam...",
+          "exampleGerman": "Nachdem ich gefrühstückt hatte, ging ich zur Arbeit.",
+          "exampleHr": "Nakon što sam doručkovao, otišao sam na posao.",
+          "note": "Prvo se dogodilo doručkovanje (Plusquamperfekt), pa odlazak na posao (Präteritum).",
+          "examples": [
+            {
+              "text": "Nachdem ich gefrühstückt hatte, ging ich zur Arbeit.",
+              "hr": "Nakon što sam doručkovao, otišao sam na posao."
+            },
+            {
+              "text": "Nachdem wir das Museum besucht hatten, tranken wir einen Kaffee.",
+              "hr": "Nakon što smo posjetili muzej, popili smo kavu."
+            },
+            {
+              "text": "Nachdem sie ihre Bewerbung geschickt hatte, bekam sie schnell eine Einladung.",
+              "hr": "Nakon što je poslala prijavu, brzo je dobila poziv."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-4",
+          "german": "bevor + Präteritum ← Plusquamperfekt",
+          "meta": "Obrnuti redoslijed s bevor",
+          "pronunciationHr": "befor",
+          "translationHr": "Prije nego što sam..., već sam bio...",
+          "exampleGerman": "Ich hatte alles vorbereitet, bevor die Gäste kamen.",
+          "exampleHr": "Sve sam bio pripremio prije nego što su gosti došli.",
+          "note": "Priprema je bila PRVA (hatte vorbereitet), gosti su došli poslije (kamen).",
+          "examples": [
+            {
+              "text": "Ich hatte alles vorbereitet, bevor die Gäste kamen.",
+              "hr": "Sve sam bio pripremio prije nego što su gosti došli."
+            },
+            {
+              "text": "Ich hatte das Fenster geschlossen, bevor das Gewitter begann.",
+              "hr": "Zatvorio sam prozor prije nego što je oluja počela."
+            },
+            {
+              "text": "Er hatte den Bericht fertiggestellt, bevor der Chef ins Büro kam.",
+              "hr": "Dovršio je izvješće prije nego što je šef ušao u ured."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-5",
+          "german": "vorher / danach",
+          "meta": "Vremenski prilozi",
+          "pronunciationHr": "forher / danah",
+          "translationHr": "Prije toga / Nakon toga",
+          "exampleGerman": "Ich war sehr müde, denn vorher hatte ich zehn Stunden gearbeitet.",
+          "exampleHr": "Bio sam jako umoran jer sam prije toga radio deset sati.",
+          "note": "Odlična alternativa za duge zavisne rečenice.",
+          "examples": [
+            {
+              "text": "Ich war sehr müde, denn vorher hatte ich zehn Stunden gearbeitet.",
+              "hr": "Bio sam jako umoran jer sam prije toga radio deset sati."
+            },
+            {
+              "text": "Wir aßen zuerst zu Mittag und danach machten wir einen Spaziergang.",
+              "hr": "Prvo smo ručali, a nakon toga smo otišli u šetnju."
+            },
+            {
+              "text": "Vorher hatte ich noch nie eine so große Stadt gesehen.",
+              "hr": "Prije toga još nikada nisam vidio tako velik grad."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-6",
+          "german": "bemerken / feststellen",
+          "meta": "Glagoli za prepričavanje",
+          "pronunciationHr": "bemerken / festštelen",
+          "translationHr": "Primijetiti / Utvrditi",
+          "exampleGerman": "Ich bemerkte, dass ich meinen Schlüssel vergessen hatte.",
+          "exampleHr": "Primijetio sam da sam zaboravio ključ.",
+          "note": "Prvo si zaboravio ključ (vergessen hatte), onda si to primijetio (bemerkte).",
+          "examples": [
+            {
+              "text": "Ich bemerkte, dass ich meinen Schlüssel vergessen hatte.",
+              "hr": "Primijetio sam da sam zaboravio ključ."
+            },
+            {
+              "text": "Am Flughafen stellte ich fest, dass mein Flug Verspätung hatte.",
+              "hr": "Na aerodromu sam utvrdio da moj let kasni."
+            },
+            {
+              "text": "Erst zu Hause bemerkte sie, dass sie ihre Brille im Büro gelassen hatte.",
+              "hr": "Tek kod kuće primijetila je da je ostavila naočale u uredu."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-7",
+          "german": "verpassen / erreichen",
+          "meta": "Putovanje",
+          "pronunciationHr": "ferpasen / erajhen",
+          "translationHr": "Propustiti (vlak/let) / Stići na",
+          "exampleGerman": "Er kam zu spät, weil er den Bus verpasst hatte.",
+          "exampleHr": "Zakasnio je jer je propustio autobus.",
+          "note": "den Bus verpassen = propustiti autobus.",
+          "examples": [
+            {
+              "text": "Er kam zu spät, weil er den Bus verpasst hatte.",
+              "hr": "Zakasnio je jer je propustio autobus."
+            },
+            {
+              "text": "Zum Glück haben wir den letzten Anschlusszug noch erreicht.",
+              "hr": "Na sreću još smo stigli na zadnji povezani vlak."
+            },
+            {
+              "text": "Weil sie den Bus verpasst hatte, musste sie ein Taxi nehmen.",
+              "hr": "Jer je propustila autobus, morala je uzeti taksi."
+            }
+          ]
+        },
+        {
+          "id": "de-m22-8",
+          "german": "ausgehen / einschlafen (war eingeschlafen)",
+          "meta": "Odvojivi glagoli sa sein",
+          "pronunciationHr": "ausgeen / ajnšlafen",
+          "translationHr": "Izaći / Zaspati",
+          "exampleGerman": "Als der Film endete, war er schon eingeschlafen.",
+          "exampleHr": "Kad je film završio, on je već bio zaspao.",
+          "note": "einschlafen = promjena stanja → koristi 'sein' (war eingeschlafen).",
+          "examples": [
+            {
+              "text": "Als der Film endete, war er schon eingeschlafen.",
+              "hr": "Kad je film završio, on je već bio zaspao."
+            },
+            {
+              "text": "Am Samstag sind wir mit Kollegen schön ausgegangen.",
+              "hr": "U subotu smo lijepo izašli s kolegama."
+            },
+            {
+              "text": "Die Kinder waren schon längst eingeschlafen, als wir nach Hause kamen.",
+              "hr": "Djeca su već odavno bila zaspala kad smo došli kući."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-de-m22-1",
+          "type": "multiple_choice",
+          "question": "Kako se tvori Plusquamperfekt?",
+          "options": [
+            "habe / bin + Partizip II",
+            "hatte / war + Partizip II",
+            "würde + Partizip II",
+            "werde + Partizip II"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-2",
+          "type": "multiple_choice",
+          "question": "Dopuni: 'Als ich ankam, ___ der Zug schon abgefahren.'",
+          "options": [
+            "hatte",
+            "war",
+            "ist",
+            "wurde"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-3",
+          "type": "listening",
+          "audioText": "Nachdem ich gefrühstückt hatte, ging ich zur Arbeit",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Prije nego što sam doručkovao, otišao sam na posao",
+            "Nakon što sam doručkovao, otišao sam na posao",
+            "Dok sam doručkovao, zvao me šef",
+            "Zaboravio sam doručkovati prije posla"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Zakasnio je jer je propustio autobus'",
+          "blocks": [
+            "Er",
+            "kam",
+            "zu",
+            "spät,",
+            "weil",
+            "er",
+            "den",
+            "Bus",
+            "verpasst",
+            "hatte"
+          ],
+          "correctOrder": [
+            "Er",
+            "kam",
+            "zu",
+            "spät,",
+            "weil",
+            "er",
+            "den",
+            "Bus",
+            "verpasst",
+            "hatte"
+          ]
+        },
+        {
+          "id": "q-de-m22-5",
+          "type": "multiple_choice",
+          "question": "Koja se radnja dogodila PRVA u rečenici: 'Ich bemerkte, dass ich meinen Schlüssel vergessen hatte'?",
+          "options": [
+            "Primijetio sam (bemerkte)",
+            "Zaboravio sam ključ (vergessen hatte)",
+            "Obje istovremeno",
+            "Nijedna još nije završila"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-6",
+          "type": "multiple_choice",
+          "question": "Koji pomoćni glagol u Plusquamperfektu ide uz 'einschlafen' (zaspati – promjena stanja)?",
+          "options": [
+            "hatte eingeschlafen",
+            "war eingeschlafen",
+            "ist eingeschlafen",
+            "wurde eingeschlafen"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-7",
+          "type": "listening",
+          "audioText": "Ich hatte alles vorbereitet, bevor die Gäste kamen",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Sve sam bio pripremio prije nego što su gosti došli",
+            "Kad sam stigao, vlak je već bio otišao",
+            "Primijetio sam da sam zaboravio ključ",
+            "Već sam bio pročitao tu knjigu"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-de-m22-8",
+          "type": "listening",
+          "audioText": "Als der Film endete, war er schon eingeschlafen",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Kad je film počeo, on je stigao",
+            "Kad je film završio, on je već bio zaspao",
+            "Bio sam umoran jer sam dugo radio",
+            "Na sreću smo stigli na zadnji vlak"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m22-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Već sam bio pročitao tu knjigu'",
+          "blocks": [
+            "Ich",
+            "hatte",
+            "das",
+            "Buch",
+            "schon",
+            "gelesen"
+          ],
+          "correctOrder": [
+            "Ich",
+            "hatte",
+            "das",
+            "Buch",
+            "schon",
+            "gelesen"
+          ]
+        },
+        {
+          "id": "q-de-m22-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Kad sam stigao, vlak je već bio otišao'",
+          "blocks": [
+            "Als",
+            "ich",
+            "ankam,",
+            "war",
+            "der",
+            "Zug",
+            "schon",
+            "abgefahren"
+          ],
+          "correctOrder": [
+            "Als",
+            "ich",
+            "ankam,",
+            "war",
+            "der",
+            "Zug",
+            "schon",
+            "abgefahren"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-b1-m23",
+      "code": "DE_M23",
+      "order": 23,
+      "title": "Konjunktiv II u prošlosti i irealne želje",
+      "description": "Izražavanje žaljenja i hipotetskih situacija u prošlosti (hätte gemacht, wäre gegangen).",
+      "introHr": "Kad želiš reći 'Da sam barem...', 'Bio bih napravio...' ili 'Trebao sam...', koristiš Konjunktiv II u prošlosti: 'hätte' ili 'wäre' + Partizip II na kraju rečenice.",
+      "items": [
+        {
+          "id": "de-m23-1",
+          "german": "hätte + Partizip II",
+          "meta": "Konjunktiv II prošlost (s haben)",
+          "pronunciationHr": "hete",
+          "translationHr": "Bio bih (napravio / rekao / kupio)",
+          "exampleGerman": "Ich hätte das anders gemacht.",
+          "exampleHr": "Ja bih to napravio drugačije.",
+          "note": "hätte, hättest, hätte, hätten, hättet, hätten.",
+          "examples": [
+            {
+              "text": "Ich hätte das anders gemacht.",
+              "hr": "Ja bih to napravio drugačije."
+            },
+            {
+              "text": "Ohne deine Hilfe hätte ich das niemals geschafft.",
+              "hr": "Bez tvoje pomoći to nikada ne bih uspio."
+            },
+            {
+              "text": "Was hättest du in dieser Situation gesagt?",
+              "hr": "Što bi ti rekao u ovoj situaciji?"
+            }
+          ]
+        },
+        {
+          "id": "de-m23-2",
+          "german": "wäre + Partizip II",
+          "meta": "Konjunktiv II prošlost (sa sein)",
+          "pronunciationHr": "vere",
+          "translationHr": "Bio bih (otišao / došao / ostao)",
+          "exampleGerman": "Ich wäre gern länger geblieben.",
+          "exampleHr": "Rado bih ostao duže.",
+          "note": "wäre, wärst, wäre, wären, wärt, wären.",
+          "examples": [
+            {
+              "text": "Ich wäre gern länger geblieben.",
+              "hr": "Rado bih ostao duže."
+            },
+            {
+              "text": "Wir wären gern schon am Freitag abgereist, aber es gab keinen Flug.",
+              "hr": "Rado bismo otputovali već u petak, ali nije bilo leta."
+            },
+            {
+              "text": "Ohne den Stau wären wir ganz pünktlich angekommen.",
+              "hr": "Bez gužve bismo stigli potpuno na vrijeme."
+            }
+          ]
+        },
+        {
+          "id": "de-m23-3",
+          "german": "Wenn ich ... hätte, wäre ich ...",
+          "meta": "Irealni uvjet u prošlosti",
+          "pronunciationHr": "ven ih ... hete, vere ih",
+          "translationHr": "Da sam..., bio bih...",
+          "exampleGerman": "Wenn ich Zeit gehabt hätte, wäre ich mitgekommen.",
+          "exampleHr": "Da sam imao vremena, pošao bih s vama.",
+          "note": "U zavisnoj rečenici (wenn) 'hätte/wäre' ide na sam kraj iza Partizipa II.",
+          "examples": [
+            {
+              "text": "Wenn ich Zeit gehabt hätte, wäre ich mitgekommen.",
+              "hr": "Da sam imao vremena, pošao bih s vama."
+            },
+            {
+              "text": "Wenn wir früher gebucht hätten, wären die Tickets viel günstiger gewesen.",
+              "hr": "Da smo ranije rezervirali, karte bi bile puno povoljnije."
+            },
+            {
+              "text": "Wenn er besser aufgepasst hätte, wäre der Fehler nicht passiert.",
+              "hr": "Da je bolje pazio, greška se ne bi dogodila."
+            }
+          ]
+        },
+        {
+          "id": "de-m23-4",
+          "german": "Wenn ich doch nur ... hätte/wäre!",
+          "meta": "Izražavanje žaljenja (Da sam barem!)",
+          "pronunciationHr": "ven ih doh nur",
+          "translationHr": "Da sam barem...!",
+          "exampleGerman": "Wenn ich doch nur früher aufgestanden wäre!",
+          "exampleHr": "Da sam barem ranije ustao!",
+          "note": "Riječ 'doch nur' ili 'bloß' pojačava osjećaj žaljenja.",
+          "examples": [
+            {
+              "text": "Wenn ich doch nur früher aufgestanden wäre!",
+              "hr": "Da sam barem ranije ustao!"
+            },
+            {
+              "text": "Wenn ich doch nur meinen Regenschirm mitgenommen hätte!",
+              "hr": "Da sam barem ponio svoj kišobran!"
+            },
+            {
+              "text": "Wenn wir bloß nicht so lange gewartet hätten!",
+              "hr": "Da barem nismo toliko dugo čekali!"
+            }
+          ]
+        },
+        {
+          "id": "de-m23-5",
+          "german": "beinahe / fast + hätte/wäre",
+          "meta": "Zamalo",
+          "pronunciationHr": "bajnae / fast",
+          "translationHr": "Zamalo sam...",
+          "exampleGerman": "Ich hätte beinahe meinen Pass vergessen!",
+          "exampleHr": "Zamalo sam zaboravio putovnicu!",
+          "note": "U njemačkom za 'zamalo' gotovo uvijek ide Konjunktiv II prošlosti.",
+          "examples": [
+            {
+              "text": "Ich hätte beinahe meinen Pass vergessen!",
+              "hr": "Zamalo sam zaboravio putovnicu!"
+            },
+            {
+              "text": "Ich wäre heute Morgen fast zu spät zum Meeting gekommen.",
+              "hr": "Jutros sam zamalo zakasnio na sastanak."
+            },
+            {
+              "text": "Sie hätte beinahe die falsche Bahn genommen.",
+              "hr": "Ona je zamalo ušla u krivi vlak."
+            }
+          ]
+        },
+        {
+          "id": "de-m23-6",
+          "german": "An deiner Stelle würde ich...",
+          "meta": "Davanje savjeta (Na tvom mjestu)",
+          "pronunciationHr": "an dajner štele vürde ih",
+          "translationHr": "Na tvom mjestu ja bih...",
+          "exampleGerman": "An deiner Stelle würde ich sofort zum Arzt gehen.",
+          "exampleHr": "Na tvom mjestu bih odmah otišao liječniku.",
+          "note": "Vrlo česta i korisna fraza na B1 ispitu i u govoru.",
+          "examples": [
+            {
+              "text": "An deiner Stelle würde ich sofort zum Arzt gehen.",
+              "hr": "Na tvom mjestu bih odmah otišao liječniku."
+            },
+            {
+              "text": "An deiner Stelle würde ich das Angebot sofort annehmen.",
+              "hr": "Na tvom mjestu odmah bih prihvatio ponudu."
+            },
+            {
+              "text": "An Ihrer Stelle würde ich noch einmal beim Kundenservice nachfragen.",
+              "hr": "Na vašem mjestu još bih jednom pitao službu za korisnike."
+            }
+          ]
+        },
+        {
+          "id": "de-m23-7",
+          "german": "hätte + Infinitiv + sollen / können",
+          "meta": "Trebao sam / Mogao sam (ali nisam)",
+          "pronunciationHr": "hete ... zolen / könen",
+          "translationHr": "Trebao sam / Mogao sam",
+          "exampleGerman": "Du hättest mich anrufen können!",
+          "exampleHr": "Mogao si me nazvati!",
+          "note": "Du hättest früher kommen sollen = Trebao si doći ranije.",
+          "examples": [
+            {
+              "text": "Du hättest mich anrufen können!",
+              "hr": "Mogao si me nazvati!"
+            },
+            {
+              "text": "Wir hätten das Hotel schon letzten Monat reservieren sollen.",
+              "hr": "Trebali smo rezervirati hotel još prošli mjesec."
+            },
+            {
+              "text": "Ich hätte die Aufgabe eigentlich schon gestern erledigen müssen.",
+              "hr": "Zapravo sam trebao završiti zadatak već jučer."
+            }
+          ]
+        },
+        {
+          "id": "de-m23-8",
+          "german": "als ob (glagol na kraju)",
+          "meta": "Kao da",
+          "pronunciationHr": "als op",
+          "translationHr": "Kao da",
+          "exampleGerman": "Er tut so, als ob er alles wüsste.",
+          "exampleHr": "Ponaša se kao da sve zna.",
+          "note": "wüsste = Konjunktiv II od wissen.",
+          "examples": [
+            {
+              "text": "Er tut so, als ob er alles wüsste.",
+              "hr": "Ponaša se kao da sve zna."
+            },
+            {
+              "text": "Es sieht so aus, als ob es gleich stark regnen würde.",
+              "hr": "Izgleda kao da će uskoro jako padati kiša."
+            },
+            {
+              "text": "Sie lächelte, als ob überhaupt nichts passiert wäre.",
+              "hr": "Smiješila se kao da se uopće ništa nije dogodilo."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-de-m23-1",
+          "type": "multiple_choice",
+          "question": "Kako kažeš 'Rado bih ostao duže'?",
+          "options": [
+            "Ich hätte gern länger geblieben.",
+            "Ich wäre gern länger geblieben.",
+            "Ich würde gern länger geblieben.",
+            "Ich war gern länger geblieben."
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m23-2",
+          "type": "multiple_choice",
+          "question": "Što znači 'Ich hätte beinahe meinen Pass vergessen'?",
+          "options": [
+            "Zaboravio sam putovnicu",
+            "Zamalo sam zaboravio putovnicu",
+            "Uvijek zaboravljam putovnicu",
+            "Ne smijem zaboraviti putovnicu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m23-3",
+          "type": "listening",
+          "audioText": "An deiner Stelle würde ich sofort zum Arzt gehen",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Ja bih to napravio drugačije",
+            "Da sam barem ranije ustao",
+            "Na tvom mjestu bih odmah otišao liječniku",
+            "Mogao si me nazvati"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-de-m23-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ja bih to napravio drugačije'",
+          "blocks": [
+            "Ich",
+            "hätte",
+            "das",
+            "anders",
+            "gemacht"
+          ],
+          "correctOrder": [
+            "Ich",
+            "hätte",
+            "das",
+            "anders",
+            "gemacht"
+          ]
+        },
+        {
+          "id": "q-de-m23-5",
+          "type": "multiple_choice",
+          "question": "Što znači 'Du hättest mich anrufen können!'?",
+          "options": [
+            "Možeš me nazvati!",
+            "Mogao si me nazvati!",
+            "Moraš me nazvati!",
+            "Nazvat ćeš me!"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m23-6",
+          "type": "multiple_choice",
+          "question": "Koji veznik znači 'kao da' (npr. 'Ponaša se kao da sve zna')?",
+          "options": [
+            "obwohl",
+            "als ob",
+            "damit",
+            "falls"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m23-7",
+          "type": "listening",
+          "audioText": "Wenn ich Zeit gehabt hätte, wäre ich mitgekommen",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Da sam imao vremena, pošao bih s vama",
+            "Zamalo sam zaboravio putovnicu",
+            "Da sam barem ranije ustao",
+            "Ponaša se kao da sve zna"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-de-m23-8",
+          "type": "listening",
+          "audioText": "Wenn ich doch nur früher aufgestanden wäre",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Rado bih ostao duže",
+            "Da sam barem ranije ustao!",
+            "Bez tvoje pomoći ne bih uspio",
+            "Trebali smo ranije rezervirati hotel"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m23-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Rado bih ostao duže'",
+          "blocks": [
+            "Ich",
+            "wäre",
+            "gern",
+            "länger",
+            "geblieben"
+          ],
+          "correctOrder": [
+            "Ich",
+            "wäre",
+            "gern",
+            "länger",
+            "geblieben"
+          ]
+        },
+        {
+          "id": "q-de-m23-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Zamalo sam zaboravio svoju putovnicu'",
+          "blocks": [
+            "Ich",
+            "hätte",
+            "beinahe",
+            "meinen",
+            "Pass",
+            "vergessen"
+          ],
+          "correctOrder": [
+            "Ich",
+            "hätte",
+            "beinahe",
+            "meinen",
+            "Pass",
+            "vergessen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-b1-m24",
+      "code": "DE_M24",
+      "order": 24,
+      "title": "Dvodijelni veznici (Zweiteilige Konnektoren)",
+      "description": "Povezivanje ideja na višoj razini: entweder...oder, weder...noch, sowohl...als auch, je...desto.",
+      "introHr": "Dvodijelni veznici (Konnektoren) daju tvom njemačkom prirodan B1/B2 stil. Sastoje se od dva dijela koji uvijek idu u paru (npr. ili...ili, ni...ni, ne samo...nego i, što...to).",
+      "items": [
+        {
+          "id": "de-m24-1",
+          "german": "entweder ... oder",
+          "meta": "Izbor (ili ... ili)",
+          "pronunciationHr": "entveder ... oder",
+          "translationHr": "Ili ... ili",
+          "exampleGerman": "Am Wochenende fahren wir entweder ans Meer oder in die Berge.",
+          "exampleHr": "Za vikend idemo ili na more ili u planine.",
+          "note": "Ako 'entweder' stoji na samom početku rečenice, odmah iza njega može ići glagol ili subjekt.",
+          "examples": [
+            {
+              "text": "Am Wochenende fahren wir entweder ans Meer oder in die Berge.",
+              "hr": "Za vikend idemo ili na more ili u planine."
+            },
+            {
+              "text": "Wir treffen uns entweder am Donnerstag oder am Freitag.",
+              "hr": "Nalazimo se ili u četvrtak ili u petak."
+            },
+            {
+              "text": "Entweder nehmen wir die U-Bahn oder wir gehen zu Fuß.",
+              "hr": "Ili idemo metroom ili idemo pješice."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-2",
+          "german": "weder ... noch",
+          "meta": "Dvostruka negacija (ni ... ni)",
+          "pronunciationHr": "veder ... noh",
+          "translationHr": "Ni ... ni",
+          "exampleGerman": "Ich trinke weder Kaffee noch Alkohol.",
+          "exampleHr": "Ne pijem ni kavu ni alkohol.",
+          "note": "PAZI: U njemačkom NEMA dodatnog 'nicht/kein' uz weder...noch!",
+          "examples": [
+            {
+              "text": "Ich trinke weder Kaffee noch Alkohol.",
+              "hr": "Ne pijem ni kavu ni alkohol."
+            },
+            {
+              "text": "Heute habe ich weder Zeit noch Energie zum Kochen.",
+              "hr": "Danas nemam ni vremena ni energije za kuhanje."
+            },
+            {
+              "text": "Die Wohnung hat weder einen Balkon noch einen Aufzug.",
+              "hr": "Stan nema ni balkon ni lift."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-3",
+          "german": "sowohl ... als auch",
+          "meta": "Zbrajanje (i ... i / kako ... tako i)",
+          "pronunciationHr": "zovol ... als auh",
+          "translationHr": "I ... i (kako ... tako i)",
+          "exampleGerman": "Sie spricht sowohl Deutsch als auch Koreanisch.",
+          "exampleHr": "Ona govori i njemački i korejski.",
+          "note": "Puno elegantnije od običnog 'und'.",
+          "examples": [
+            {
+              "text": "Sie spricht sowohl Deutsch als auch Koreanisch.",
+              "hr": "Ona govori i njemački i korejski."
+            },
+            {
+              "text": "Der Kurs ist sowohl für Anfänger als auch für Fortgeschrittene geeignet.",
+              "hr": "Tečaj je prikladan i za početnike i za napredne."
+            },
+            {
+              "text": "Er arbeitet sowohl im Büro als auch regelmäßig im Homeoffice.",
+              "hr": "On radi i u uredu i redovito od kuće."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-4",
+          "german": "nicht nur ..., sondern auch",
+          "meta": "Naglašavanje (ne samo ..., nego i)",
+          "pronunciationHr": "niht nur ... zondern auh",
+          "translationHr": "Ne samo ..., nego i",
+          "exampleGerman": "Die Stadt ist nicht nur schön, sondern auch sehr sicher.",
+          "exampleHr": "Grad nije samo lijep, nego je i jako siguran.",
+          "note": "Ispred 'sondern' uvijek ide zarez.",
+          "examples": [
+            {
+              "text": "Die Stadt ist nicht nur schön, sondern auch sehr sicher.",
+              "hr": "Grad nije samo lijep, nego je i jako siguran."
+            },
+            {
+              "text": "Sie spricht nicht nur gut Deutsch, sondern versteht auch viel Japanisch.",
+              "hr": "Ona ne samo da dobro govori njemački, nego razumije i puno japanskog."
+            },
+            {
+              "text": "Das Restaurant bietet nicht nur Fleisch, sondern auch viele vegane Gerichte.",
+              "hr": "Restoran ne nudi samo meso, nego i mnoga veganska jela."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-5",
+          "german": "zwar ..., aber",
+          "meta": "Ograničenje (doduše ..., ali)",
+          "pronunciationHr": "cvar ... aber",
+          "translationHr": "Doduše / Istina ..., ali",
+          "exampleGerman": "Das Hotel ist zwar teuer, aber sehr komfortabel.",
+          "exampleHr": "Hotel je doduše skup, ali je jako udoban.",
+          "note": "Savršeno za argumentiranje (prednosti i mane).",
+          "examples": [
+            {
+              "text": "Das Hotel ist zwar teuer, aber sehr komfortabel.",
+              "hr": "Hotel je doduše skup, ali je jako udoban."
+            },
+            {
+              "text": "Der Weg zur Arbeit ist zwar lang, aber die Zugverbindung ist super.",
+              "hr": "Put na posao je doduše dug, ali je željeznička veza super."
+            },
+            {
+              "text": "Ich bin zwar müde, aber ich möchte das Kapitel noch fertig lesen.",
+              "hr": "Doduše umoran sam, ali želim još pročitati poglavlje do kraja."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-6",
+          "german": "je + Komparativ ..., desto + Komparativ",
+          "meta": "Razmjer (što ... to ...)",
+          "pronunciationHr": "je ... desto",
+          "translationHr": "Što (više/brže)..., to (bolje/teže)...",
+          "exampleGerman": "Je mehr ich übe, desto besser spreche ich Deutsch.",
+          "exampleHr": "Što više vježbam, to bolje govorim njemački.",
+          "note": "U 'je'-rečenici glagol ide na KRAJ; u 'desto'-rečenici glagol ide odmah iza komparativa!",
+          "examples": [
+            {
+              "text": "Je mehr ich übe, desto besser spreche ich Deutsch.",
+              "hr": "Što više vježbam, to bolje govorim njemački."
+            },
+            {
+              "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+              "hr": "Što ranije krenemo, to će biti manje prometa."
+            },
+            {
+              "text": "Je genauer man plant, desto entspannter verläuft die Reise.",
+              "hr": "Što preciznije planiraš, to opuštenije teče putovanje."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-7",
+          "german": "einerseits ..., andererseits",
+          "meta": "Usporedba (s jedne strane ..., s druge strane)",
+          "pronunciationHr": "ajnerzajts ... anderzajts",
+          "translationHr": "S jedne strane ..., s druge strane",
+          "exampleGerman": "Einerseits möchte ich reisen, andererseits muss ich sparen.",
+          "exampleHr": "S jedne strane želim putovati, s druge strane moram štedjeti.",
+          "note": "Iza oba izraza odmah slijedi glagol.",
+          "examples": [
+            {
+              "text": "Einerseits möchte ich reisen, andererseits muss ich sparen.",
+              "hr": "S jedne strane želim putovati, s druge strane moram štedjeti."
+            },
+            {
+              "text": "Einerseits ist Homeoffice sehr bequem, andererseits fehlen mir die Kollegen.",
+              "hr": "S jedne strane rad od kuće je jako ugodan, s druge strane nedostaju mi kolege."
+            },
+            {
+              "text": "Einerseits möchte ich in einer Großstadt leben, andererseits mag ich die Natur.",
+              "hr": "S jedne strane želim živjeti u velikom gradu, s druge strane volim prirodu."
+            }
+          ]
+        },
+        {
+          "id": "de-m24-8",
+          "german": "einmal ... / erstens ..., zweitens ...",
+          "meta": "Strukturiranje argumenata",
+          "pronunciationHr": "erstens ... cvajtens",
+          "translationHr": "Kao prvo ..., kao drugo ...",
+          "exampleGerman": "Erstens habe ich keine Zeit, zweitens ist es zu weit.",
+          "exampleHr": "Kao prvo nemam vremena, kao drugo predaleko je.",
+          "note": "drittens = kao treće; außerdem = osim toga.",
+          "examples": [
+            {
+              "text": "Erstens habe ich keine Zeit, zweitens ist es zu weit.",
+              "hr": "Kao prvo nemam vremena, kao drugo predaleko je."
+            },
+            {
+              "text": "Erstens ist das Ticket günstiger, zweitens sind wir mit dem Zug schneller.",
+              "hr": "Kao prvo karta je povoljnija, kao drugo vlakom smo brži."
+            },
+            {
+              "text": "Erstens gefällt mir das Team, zweitens ist das Gehalt sehr fair.",
+              "hr": "Kao prvo sviđa mi se tim, kao drugo plaća je jako poštena."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-de-m24-1",
+          "type": "multiple_choice",
+          "question": "Koji par veznika znači 'ni ... ni'?",
+          "options": [
+            "entweder ... oder",
+            "weder ... noch",
+            "sowohl ... als auch",
+            "zwar ... aber"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m24-2",
+          "type": "multiple_choice",
+          "question": "Dopuni: 'Je mehr ich übe, ___ besser spreche ich.'",
+          "options": [
+            "als",
+            "desto",
+            "noch",
+            "sondern"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m24-3",
+          "type": "listening",
+          "audioText": "Das Hotel ist zwar teuer, aber sehr komfortabel",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Hotel je i skup i neudoban",
+            "Hotel nije ni skup ni udoban",
+            "Hotel je doduše skup, ali je jako udoban",
+            "Što je hotel skuplji, to je udobniji"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-de-m24-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ne pijem ni kavu ni alkohol'",
+          "blocks": [
+            "Ich",
+            "trinke",
+            "weder",
+            "Kaffee",
+            "noch",
+            "Alkohol"
+          ],
+          "correctOrder": [
+            "Ich",
+            "trinke",
+            "weder",
+            "Kaffee",
+            "noch",
+            "Alkohol"
+          ]
+        },
+        {
+          "id": "q-de-m24-5",
+          "type": "multiple_choice",
+          "question": "Što znači 'sowohl ... als auch'?",
+          "options": [
+            "Ili ... ili",
+            "I ... i (kako ... tako i)",
+            "Doduše ..., ali",
+            "S jedne strane ..., s druge strane"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m24-6",
+          "type": "multiple_choice",
+          "question": "Koji par veznika znači 's jedne strane ..., s druge strane'?",
+          "options": [
+            "entweder ... oder",
+            "einerseits ... andererseits",
+            "weder ... noch",
+            "nicht nur ... sondern auch"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m24-7",
+          "type": "listening",
+          "audioText": "Sie spricht sowohl Deutsch als auch Koreanisch",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Ona ne govori ni njemački ni korejski",
+            "Ona govori i njemački i korejski",
+            "Što više vježbam, to bolje govorim",
+            "Grad nije samo lijep, nego je i siguran"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-de-m24-8",
+          "type": "listening",
+          "audioText": "Je mehr ich übe, desto besser spreche ich Deutsch",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Što više vježbam, to bolje govorim njemački",
+            "S jedne strane želim putovati, s druge moram štedjeti",
+            "Za vikend idemo ili na more ili u planine",
+            "Kao prvo nemam vremena, kao drugo predaleko je"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-de-m24-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Grad nije samo lijep, nego i jako siguran'",
+          "blocks": [
+            "Die",
+            "Stadt",
+            "ist",
+            "nicht",
+            "nur",
+            "schön,",
+            "sondern",
+            "auch",
+            "sehr",
+            "sicher"
+          ],
+          "correctOrder": [
+            "Die",
+            "Stadt",
+            "ist",
+            "nicht",
+            "nur",
+            "schön,",
+            "sondern",
+            "auch",
+            "sehr",
+            "sicher"
+          ]
+        },
+        {
+          "id": "q-de-m24-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'S jedne strane želim putovati, s druge strane moram štedjeti'",
+          "blocks": [
+            "Einerseits",
+            "möchte",
+            "ich",
+            "reisen,",
+            "andererseits",
+            "muss",
+            "ich",
+            "sparen"
+          ],
+          "correctOrder": [
+            "Einerseits",
+            "möchte",
+            "ich",
+            "reisen,",
+            "andererseits",
+            "muss",
+            "ich",
+            "sparen"
+          ]
+        }
+      ]
+    }
+  ]
+}

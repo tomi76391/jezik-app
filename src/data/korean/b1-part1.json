@@ -1,0 +1,1373 @@
+{
+  "languageId": "ko",
+  "level": "B1",
+  "part": 1,
+  "modules": [
+    {
+      "id": "kr-b1-m19",
+      "code": "KR_M19",
+      "order": 19,
+      "title": "Indirektni govor (-다고, -냐고, -라고, -자고)",
+      "description": "Prepričavanje tuđih izjava, pitanja, naredbi i prijedloga u korejskom.",
+      "introHr": "Indirektni govor je temelj B1 razine u korejskom. Nastavak ovisi o tome prepričavaš li izjavu (-다고), pitanje (-냐고), naredbu (-(으)라고) ili prijedlog (-자고). U svakodnevnom govoru najčešće se spaja s glagolom '하다' (reći) ili se skraćuje na '-대요, -냬요, -래요, -재요'.",
+      "items": [
+        {
+          "id": "kr-m19-1",
+          "korean": "-ㄴ/는다고 하다 (izjava – glagol)",
+          "meta": "Indirektni govor (sadašnjost)",
+          "pronunciationHr": "-n/nundago hada",
+          "translationHr": "Kaže da (radi nešto)",
+          "exampleKorean": "민수 씨가 내일 한국에 간다고 했어요.",
+          "exampleHr": "Minsu je rekao da sutra ide u Koreju.",
+          "note": "Iza samoglasnika ide -ㄴ다고 (가다 → 간다고), iza suglasnika -는다고 (먹다 → 먹는다고).",
+          "examples": [
+            {
+              "text": "민수 씨가 내일 한국에 간다고 했어요.",
+              "hr": "Minsu je rekao da sutra ide u Koreju."
+            },
+            {
+              "text": "부장님께서 오후 세 시에 회의를 시작한다고 하셨어요.",
+              "hr": "Direktor odjela je rekao da sastanak počinje u tri sata poslijepodne."
+            },
+            {
+              "text": "지연 씨가 요즘 매일 도서관에서 공부한다고 해요.",
+              "hr": "Jiyeon kaže da u zadnje vrijeme svaki dan uči u knjižnici."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-2",
+          "korean": "-다고 하다 (pridjev) / -았/었다고 하다 (prošlost)",
+          "meta": "Indirektni govor (pridjevi i prošlost)",
+          "pronunciationHr": "-dago hada / -as/osdago hada",
+          "translationHr": "Kaže da je (takav) / da je (učinio)",
+          "exampleKorean": "친구가 그 영화가 정말 재미있었다고 했어요.",
+          "exampleHr": "Prijatelj je rekao da je taj film bio jako zanimljiv.",
+          "note": "Pridjevi u sadašnjosti dobivaju samo -다고 (바쁘다 → 바쁘다고).",
+          "examples": [
+            {
+              "text": "친구가 그 영화가 정말 재미있었다고 했어요.",
+              "hr": "Prijatelj je rekao da je taj film bio jako zanimljiv."
+            },
+            {
+              "text": "동료가 이번 주는 업무가 너무 바쁘다고 했어요.",
+              "hr": "Kolega je rekao da mu je ovaj tjedan posao previše užurban."
+            },
+            {
+              "text": "언니가 어제 백화점에서 새 구두를 샀다고 했어요.",
+              "hr": "Starija sestra je rekla da je jučer u robnoj kući kupila nove cipele."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-3",
+          "korean": "-(이)라고 하다 (imenica)",
+          "meta": "Indirektni govor (imenice)",
+          "pronunciationHr": "-(i)rago hada",
+          "translationHr": "Kaže da je (netko/nešto) / Zove se",
+          "exampleKorean": "저 사람은 제 친구라고 했어요.",
+          "exampleHr": "Rekao je da je ta osoba njegov prijatelj.",
+          "note": "Iza suglasnika -이라고 (학생이라고), iza samoglasnika -라고 (친구라고).",
+          "examples": [
+            {
+              "text": "저 사람은 제 친구라고 했어요.",
+              "hr": "Rekao je da je ta osoba njegov prijatelj."
+            },
+            {
+              "text": "새로 오신 팀장님은 김민호 씨라고 해요.",
+              "hr": "Novi voditelj tima zove se Kim Minho."
+            },
+            {
+              "text": "그 건물은 백 년 된 역사 박물관이라고 했어요.",
+              "hr": "Rekao je da je ta zgrada stotinu godina star povijesni muzej."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-4",
+          "korean": "-(느)냐고 묻다 / 물어보다",
+          "meta": "Indirektni govor (pitanja)",
+          "pronunciationHr": "-(nu)njago muta",
+          "translationHr": "Pita (je li / što / gdje...)",
+          "exampleKorean": "어머니가 저녁을 먹었냐고 물어보셨어요.",
+          "exampleHr": "Majka je pitala jesam li večerao.",
+          "note": "U govoru se gotovo uvijek koristi kraći oblik -냐고 za sve glagole i pridjeve.",
+          "examples": [
+            {
+              "text": "어머니가 저녁을 먹었냐고 물어보셨어요.",
+              "hr": "Majka je pitala jesam li večerao."
+            },
+            {
+              "text": "과장님이 보고서를 언제까지 제출할 수 있냐고 물으셨어요.",
+              "hr": "Šef je pitao do kada mogu predati izvještaj."
+            },
+            {
+              "text": "친구가 주말에 부산 여행을 갈 거냐고 물어봤어요.",
+              "hr": "Prijatelj je pitao hoću li za vikend putovati u Busan."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-5",
+          "korean": "-(으)라고 하다",
+          "meta": "Indirektni govor (naredbe i upute)",
+          "pronunciationHr": "-(u)rago hada",
+          "translationHr": "Rekao je da (učinim nešto)",
+          "exampleKorean": "의사 선생님이 물을 많이 마시라고 했어요.",
+          "exampleHr": "Liječnik mi je rekao da pijem puno vode.",
+          "note": "Za negaciju ('rekao je da NE radim'): -지 말라고 하다.",
+          "examples": [
+            {
+              "text": "의사 선생님이 물을 많이 마시라고 했어요.",
+              "hr": "Liječnik mi je rekao da pijem puno vode."
+            },
+            {
+              "text": "선생님이 수업 시간에 휴대전화를 보지 말라고 하셨어요.",
+              "hr": "Učitelj je rekao da ne gledamo u mobitel tijekom nastave."
+            },
+            {
+              "text": "상사분이 이메일을 보내기 전에 다시 확인하라고 하셨어요.",
+              "hr": "Nadređeni mi je rekao da ponovno provjerim e-mail prije slanja."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-6",
+          "korean": "-자고 하다",
+          "meta": "Indirektni govor (prijedlozi)",
+          "pronunciationHr": "-džago hada",
+          "translationHr": "Predložio je da (zajedno učinimo)",
+          "exampleKorean": "친구가 주말에 같이 영화를 보자고 했어요.",
+          "exampleHr": "Prijatelj je predložio da za vikend zajedno gledamo film.",
+          "note": "Uvijek odgovara direktnom prijedlogu '-자 / -(으)ㅂ시다'.",
+          "examples": [
+            {
+              "text": "친구가 주말에 같이 영화를 보자고 했어요.",
+              "hr": "Prijatelj je predložio da za vikend zajedno gledamo film."
+            },
+            {
+              "text": "동료들이 점심에 새로 생긴 식당에 가자고 했어요.",
+              "hr": "Kolege su predložili da za ručak odemo u novootvoreni restoran."
+            },
+            {
+              "text": "팀원들이 내일 아침 일찍 만나서 연습하자고 했어요.",
+              "hr": "Članovi tima su predložili da se sutra rano ujutro nađemo i vježbamo."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-7",
+          "korean": "-대요 / -래요 / -재요 (skraćeni govor)",
+          "meta": "Prirodni govorni oblik",
+          "pronunciationHr": "-dejo / -rejo / -džejo",
+          "translationHr": "Kažu da... / Rekao je da... (skraćeno)",
+          "exampleKorean": "내일 비가 온대요.",
+          "exampleHr": "Kažu da sutra pada kiša.",
+          "note": "-다고 해요 → -대요; -라고 해요 → -래요; -자고 해요 → -재요. Izuzetno često u svakodnevnom govoru!",
+          "examples": [
+            {
+              "text": "내일 비가 온대요.",
+              "hr": "Kažu da sutra pada kiša."
+            },
+            {
+              "text": "이 카페 커피가 아주 맛있대요.",
+              "hr": "Kažu da je kava u ovom kafiću jako ukusna."
+            },
+            {
+              "text": "수진 씨가 다음 달에 서울로 이사 간대요.",
+              "hr": "Kažu da se Sujin sljedeći mjesec seli u Seul."
+            }
+          ]
+        },
+        {
+          "id": "kr-m19-8",
+          "korean": "-다고 듣다 / 생각하다",
+          "meta": "Čuti da / Misliti da",
+          "pronunciationHr": "-dago tuta / senggakada",
+          "translationHr": "Čuo sam da... / Mislim da...",
+          "exampleKorean": "한국어가 어렵다고 들었어요.",
+          "exampleHr": "Čuo sam da je korejski težak.",
+          "note": "Umjesto '하다' možeš staviti bilo koji glagol mišljenja ili percepcije (생각하다, 믿다, 알다).",
+          "examples": [
+            {
+              "text": "한국어가 어렵다고 들었어요.",
+              "hr": "Čuo sam da je korejski težak."
+            },
+            {
+              "text": "저는 이 계획이 가장 현실적이라고 생각해요.",
+              "hr": "Mislim da je ovaj plan najrealističniji."
+            },
+            {
+              "text": "그 회사는 근무 환경이 아주 좋다고 들었어요.",
+              "hr": "Čuo sam da ta tvrtka ima jako dobro radno okruženje."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-kr-m19-1",
+          "type": "multiple_choice",
+          "question": "Koji nastavak koristiš za prepričavanje prijedloga ('Predložio je da idemo zajedno')?",
+          "options": [
+            "-다고 하다",
+            "-냐고 하다",
+            "-자고 하다",
+            "-(으)라고 하다"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-kr-m19-2",
+          "type": "multiple_choice",
+          "question": "Što znači skraćena rečenica '내일 비가 온대요'?",
+          "options": [
+            "Sutra sigurno neće padati kiša",
+            "Kažu da sutra pada kiša",
+            "Pitao je pada li kiša",
+            "Predložio je da izađemo na kišu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m19-3",
+          "type": "listening",
+          "audioText": "의사 선생님이 물을 많이 마시라고 했어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Liječnik je pitao pijem li puno vode",
+            "Liječnik mi je rekao da pijem puno vode",
+            "Prijatelj je rekao da ide u Koreju",
+            "Čuo sam da je korejski težak"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m19-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Čuo sam da je korejski težak'",
+          "blocks": [
+            "한국어가",
+            "어렵다고",
+            "들었어요"
+          ],
+          "correctOrder": [
+            "한국어가",
+            "어렵다고",
+            "들었어요"
+          ]
+        },
+        {
+          "id": "q-kr-m19-5",
+          "type": "multiple_choice",
+          "question": "Koji nastavak ide za indirektno pitanje ('Pitao je jesam li večerao')?",
+          "options": [
+            "-자고",
+            "-냐고",
+            "-라고",
+            "-다고"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m19-6",
+          "type": "multiple_choice",
+          "question": "Kako se kaže 'Učitelj je rekao da NE gledamo u mobitel'?",
+          "options": [
+            "휴대전화를 보지 말라고 했어요.",
+            "휴대전화를 보자고 했어요.",
+            "휴대전화를 보냐고 했어요.",
+            "휴대전화를 본다고 했어요."
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-kr-m19-7",
+          "type": "listening",
+          "audioText": "친구가 주말에 같이 영화를 보자고 했어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Prijatelj je rekao da je gledao film",
+            "Prijatelj je predložio da za vikend zajedno gledamo film",
+            "Prijatelj je pitao jesam li gledao film",
+            "Prijatelj mi je naredio da gledam film"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m19-8",
+          "type": "listening",
+          "audioText": "어머니가 저녁을 먹었냐고 물어보셨어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Majka je rekla da je večera spremna",
+            "Majka je predložila da večeramo zajedno",
+            "Majka je pitala jesam li večerao",
+            "Majka je rekla da ne jedem navečer"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-kr-m19-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Kažu da sutra pada kiša'",
+          "blocks": [
+            "내일",
+            "비가",
+            "온대요"
+          ],
+          "correctOrder": [
+            "내일",
+            "비가",
+            "온대요"
+          ]
+        },
+        {
+          "id": "q-kr-m19-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Minsu je rekao da sutra ide u Koreju'",
+          "blocks": [
+            "민수",
+            "씨가",
+            "내일",
+            "한국에",
+            "간다고",
+            "했어요"
+          ],
+          "correctOrder": [
+            "민수",
+            "씨가",
+            "내일",
+            "한국에",
+            "간다고",
+            "했어요"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kr-b1-m20",
+      "code": "KR_M20",
+      "order": 20,
+      "title": "Pasiv i promjena stanja (-아/어지다, -이/히/리/기-)",
+      "description": "Izražavanje promjene stanja ('postati'), pasivnih radnji i najčešći parovi aktiv/pasiv.",
+      "introHr": "U korejskom se promjena stanja ('postati toplije, postati bolji') najčešće tvori s '-아/어지다' na pridjevu. Za pasiv glagola koriste se posebni pasivni oblici s umetkom -이/히/리/기- ili zamjenom 하다 → 되다.",
+      "items": [
+        {
+          "id": "kr-m20-1",
+          "korean": "Pridjev + -아/어지다",
+          "meta": "Promjena stanja (postati)",
+          "pronunciationHr": "-a/odžida",
+          "translationHr": "Postati (bolji, topliji, veći...)",
+          "exampleKorean": "날씨가 점점 따뜻해지고 있어요.",
+          "exampleHr": "Vrijeme postupno postaje sve toplije.",
+          "note": "점점 = postupno, sve više. 좋아지다 = postati bolji; 추워지다 = postati hladnije.",
+          "examples": [
+            {
+              "text": "날씨가 점점 따뜻해지고 있어요.",
+              "hr": "Vrijeme postupno postaje sve toplije."
+            },
+            {
+              "text": "매일 연습하니까 한국어 발음이 많이 좋아졌어요.",
+              "hr": "Budući da vježbam svaki dan, izgovor korejskog mi je postao puno bolji."
+            },
+            {
+              "text": "해가 지면서 밤공기가 갑자기 추워졌어요.",
+              "hr": "Kako sunce zalazi, noćni zrak je iznenada postao hladan."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-2",
+          "korean": "하다 → 되다 (준비되다 / 시작되다)",
+          "meta": "Pasiv glagola na -하다",
+          "pronunciationHr": "čunbideda / šidžakdeda",
+          "translationHr": "Biti spreman / Početi (pasivno)",
+          "exampleKorean": "저녁 식사가 다 준비됐어요.",
+          "exampleHr": "Večera je potpuno spremna (pripremljena).",
+          "note": "Većina glagola na -하다 (이해하다, 해결하다, 취소하다) dobiva pasiv zamjenom u -되다.",
+          "examples": [
+            {
+              "text": "저녁 식사가 다 준비됐어요.",
+              "hr": "Večera je potpuno spremna."
+            },
+            {
+              "text": "오랜 논의 끝에 중요한 문제가 드디어 해결됐어요.",
+              "hr": "Nakon duge rasprave važan problem je napokon riješen."
+            },
+            {
+              "text": "태풍 때문에 오늘 오후 비행기가 모두 취소됐어요.",
+              "hr": "Zbog tajfuna svi današnji poslijepodnevni letovi su otkazani."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-3",
+          "korean": "보다 → 보이다 / 듣다 → 들리다",
+          "meta": "Pasiv percepcije",
+          "pronunciationHr": "boida / tullida",
+          "translationHr": "Vidjeti se / Čuti se",
+          "exampleKorean": "여기서 바다가 잘 보여요.",
+          "exampleHr": "Odavde se more dobro vidi.",
+          "note": "목소리가 잘 안 들려요 = Glas se ne čuje dobro (često na telefonu).",
+          "examples": [
+            {
+              "text": "여기서 바다가 잘 보여요.",
+              "hr": "Odavde se more dobro vidi."
+            },
+            {
+              "text": "지하철 안이 너무 시끄러워서 목소리가 잘 안 들려요.",
+              "hr": "U metrou je preglasno pa se glas ne čuje dobro."
+            },
+            {
+              "text": "창밖으로 눈 덮인 산이 아주 선명하게 보여요.",
+              "hr": "Kroz prozor se vrlo jasno vidi planina prekrivena snijegom."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-4",
+          "korean": "열다 → 열리다 / 닫다 → 닫히다",
+          "meta": "Vrata i trgovine (otvoriti se / zatvoriti se)",
+          "pronunciationHr": "jollida / tačida",
+          "translationHr": "Otvoriti se / Zatvoriti se",
+          "exampleKorean": "바람 때문에 문이 저절로 닫혔어요.",
+          "exampleHr": "Zbog vjetra su se vrata sama zatvorila.",
+          "note": "저절로 = samo od sebe.",
+          "examples": [
+            {
+              "text": "바람 때문에 문이 저절로 닫혔어요.",
+              "hr": "Zbog vjetra su se vrata sama zatvorila."
+            },
+            {
+              "text": "그 백화점은 아침 열 시에 문이 열려요.",
+              "hr": "Ta robna kuća otvara svoja vrata u deset ujutro."
+            },
+            {
+              "text": "열쇠가 없어서 잠긴 문이 전혀 열리지 않았어요.",
+              "hr": "Budući da nije bilo ključa, zaključana vrata se uopće nisu mogla otvoriti."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-5",
+          "korean": "잡다 → 잡히다 / 팔다 → 팔리다",
+          "meta": "Pasiv (biti uhvaćen / prodavati se)",
+          "pronunciationHr": "džapida / pallida",
+          "translationHr": "Biti uhvaćen / Prodavati se",
+          "exampleKorean": "이 책은 요즘 아주 잘 팔려요.",
+          "exampleHr": "Ova se knjiga u zadnje vrijeme jako dobro prodaje.",
+          "note": "요즘 = u zadnje vrijeme.",
+          "examples": [
+            {
+              "text": "이 책은 요즘 아주 잘 팔려요.",
+              "hr": "Ova se knjiga u zadnje vrijeme jako dobro prodaje."
+            },
+            {
+              "text": "도망가던 도둑이 결국 경찰에게 잡혔어요.",
+              "hr": "Lopov koji je bježao na kraju je uhvaćen od strane policije."
+            },
+            {
+              "text": "새로 출시된 스마트폰이 하루 만에 다 팔렸어요.",
+              "hr": "Novoizdani pametni telefon rasprodao se u samo jednom danu."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-6",
+          "korean": "쓰다 → 쓰이다 / 바꾸다 → 바뀌다",
+          "meta": "Koristiti se / Promijeniti se",
+          "pronunciationHr": "suida / bakvida",
+          "translationHr": "Biti korišten / Promijeniti se",
+          "exampleKorean": "제 전화번호가 바뀌었어요.",
+          "exampleHr": "Moj broj telefona se promijenio.",
+          "note": "계획이 바뀌었어요 = Plan se promijenio.",
+          "examples": [
+            {
+              "text": "제 전화번호가 바뀌었어요.",
+              "hr": "Moj broj telefona se promijenio."
+            },
+            {
+              "text": "갑자기 일정이 바뀌어서 회의 시간이 연기됐어요.",
+              "hr": "Raspored se iznenada promijenio pa je vrijeme sastanka odgođeno."
+            },
+            {
+              "text": "이 표현은 일상 대화보다 뉴스에서 자주 쓰여요.",
+              "hr": "Ovaj izraz se češće koristi u vijestima nego u svakodnevnom razgovoru."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-7",
+          "korean": "-게 되다",
+          "meta": "Doći u situaciju / Ispasti tako",
+          "pronunciationHr": "-ge deda",
+          "translationHr": "Doći do toga da / Ispasti da",
+          "exampleKorean": "한국에서 일하게 되었어요.",
+          "exampleHr": "Ispalo je tako da ću raditi u Koreji (dobio sam posao).",
+          "note": "Koristi se kad je promjena rezultat vanjskih okolnosti, ne samo tvoje odluke.",
+          "examples": [
+            {
+              "text": "한국에서 일하게 되었어요.",
+              "hr": "Ispalo je tako da ću raditi u Koreji."
+            },
+            {
+              "text": "우연히 만난 친구 덕분에 새로운 취미를 알게 됐어요.",
+              "hr": "Zahvaljujući prijatelju kojeg sam slučajno sreo, upoznao sam novi hobi."
+            },
+            {
+              "text": "이 책을 읽고 나서 한국 역사에 관심을 갖게 되었어요.",
+              "hr": "Nakon čitanja ove knjige zainteresirao sam se za korejsku povijest."
+            }
+          ]
+        },
+        {
+          "id": "kr-m20-8",
+          "korean": "-아/어 있다 (rezultat stanja)",
+          "meta": "Stanje koje traje (otvoreno je / sjedi)",
+          "pronunciationHr": "-a/o itta",
+          "translationHr": "Biti u nekom stanju",
+          "exampleKorean": "창문이 열려 있어요.",
+          "exampleHr": "Prozor je otvoren (stoji otvoren).",
+          "note": "Usporedi: 문이 열려요 (otvara se) vs 문이 열려 있어요 (otvorena su).",
+          "examples": [
+            {
+              "text": "창문이 열려 있어요.",
+              "hr": "Prozor je otvoren."
+            },
+            {
+              "text": "칠판에 내일 시험 범위가 자세하게 적혀 있어요.",
+              "hr": "Na ploči je detaljno zapisano gradivo za sutrašnji ispit."
+            },
+            {
+              "text": "거실 불이 밤새 켜져 있어서 전기 요금이 많이 나왔어요.",
+              "hr": "Svjetlo u dnevnom boravku bilo je upaljeno cijelu noć pa je račun za struju velik."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-kr-m20-1",
+          "type": "multiple_choice",
+          "question": "Što znači '날씨가 점점 따뜻해지고 있어요'?",
+          "options": [
+            "Vrijeme je bilo jako hladno",
+            "Vrijeme postupno postaje sve toplije",
+            "Sutra će padati snijeg",
+            "Vrijeme se uopće ne mijenja"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-2",
+          "type": "multiple_choice",
+          "question": "Koji je pasivni oblik od glagola '듣다' (slušati → čuti se)?",
+          "options": [
+            "보이다",
+            "들리다",
+            "열리다",
+            "팔리다"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-3",
+          "type": "listening",
+          "audioText": "여기서 바다가 잘 보여요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Ova se knjiga dobro prodaje",
+            "Odavde se more dobro vidi",
+            "Moj broj telefona se promijenio",
+            "Prozor je otvoren"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Večera je potpuno spremna'",
+          "blocks": [
+            "저녁",
+            "식사가",
+            "다",
+            "준비됐어요"
+          ],
+          "correctOrder": [
+            "저녁",
+            "식사가",
+            "다",
+            "준비됐어요"
+          ]
+        },
+        {
+          "id": "q-kr-m20-5",
+          "type": "multiple_choice",
+          "question": "Što znači '창문이 열려 있어요'?",
+          "options": [
+            "Prozor je zatvoren",
+            "Prozor je otvoren",
+            "Otvaram prozor",
+            "Prozor se razbio"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-6",
+          "type": "multiple_choice",
+          "question": "Što znači obrazac '-게 되다' u rečenici '한국에서 일하게 되었어요'?",
+          "options": [
+            "Namjerno sam odbio posao u Koreji",
+            "Ispalo je tako / došao sam u situaciju da radim u Koreji",
+            "Nikad neću raditi u Koreji",
+            "Pretvaram se da radim u Koreji"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-7",
+          "type": "listening",
+          "audioText": "바람 때문에 문이 저절로 닫혔어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Zbog vjetra su se vrata sama zatvorila",
+            "Vrata su ostala otvorena cijelu noć",
+            "Ova knjiga se jako dobro prodaje",
+            "Moj broj telefona se promijenio"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-kr-m20-8",
+          "type": "listening",
+          "audioText": "이 책은 요즘 아주 잘 팔려요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Ova knjiga je preteška za čitanje",
+            "Ova se knjiga u zadnje vrijeme jako dobro prodaje",
+            "Kupio sam ovu knjigu jučer",
+            "Ova knjiga je rasprodana prošle godine"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m20-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Moj broj telefona se promijenio'",
+          "blocks": [
+            "제",
+            "전화번호가",
+            "바뀌었어요"
+          ],
+          "correctOrder": [
+            "제",
+            "전화번호가",
+            "바뀌었어요"
+          ]
+        },
+        {
+          "id": "q-kr-m20-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ispalo je tako da ću raditi u Koreji'",
+          "blocks": [
+            "한국에서",
+            "일하게",
+            "되었어요"
+          ],
+          "correctOrder": [
+            "한국에서",
+            "일하게",
+            "되었어요"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kr-b1-m21",
+      "code": "KR_M21",
+      "order": 21,
+      "title": "Složeni uzrok i namjera (-기 때문에, -(으)려고, -기 위해서)",
+      "description": "Jasno izražavanje uzroka, cilja, namjere i opravdanja (-느라고).",
+      "introHr": "Na B1 razini korejski jasno razlikuje razlog ('zbog'), namjeru ('kako bih') i negativno opravdanje ('zato što sam bio zauzet nečim drugim'). Ovi obrasci čine tvoje rečenice puno prirodnijima i preciznijima.",
+      "items": [
+        {
+          "id": "kr-m21-1",
+          "korean": "Imenica + 때문에 / Glagol + -기 때문에",
+          "meta": "Jak, jasan uzrok (zbog / zato što)",
+          "pronunciationHr": "temune / -gi temune",
+          "translationHr": "Zbog / Zato što",
+          "exampleKorean": "눈이 많이 왔기 때문에 길이 미끄러워요.",
+          "exampleHr": "Zato što je palo puno snijega, cesta je skliska.",
+          "note": "Jače i formalnije od -아/어서. Ne koristi se s naredbama ni prijedlozima.",
+          "examples": [
+            {
+              "text": "눈이 많이 왔기 때문에 길이 미끄러워요.",
+              "hr": "Zato što je palo puno snijega, cesta je skliska."
+            },
+            {
+              "text": "경험이 부족하기 때문에 처음에는 실수할 수 있어요.",
+              "hr": "Zato što nedostaje iskustva, u početku se mogu dogoditi greške."
+            },
+            {
+              "text": "교통 체증 때문에 공항에 예상보다 늦게 도착했어요.",
+              "hr": "Zbog prometne gužve stigao sam na aerodrom kasnije od očekivanog."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-2",
+          "korean": "-(으)려고 (하다)",
+          "meta": "Namjera (namjeravati / kako bih)",
+          "pronunciationHr": "-(u)rjogo",
+          "translationHr": "Namjeravam / Kako bih",
+          "exampleKorean": "한국어를 배우려고 한국에 왔어요.",
+          "exampleHr": "Došao sam u Koreju kako bih naučio korejski.",
+          "note": "Na kraju rečenice: '한국에 가려고 해요' (Namjeravam ići u Koreju).",
+          "examples": [
+            {
+              "text": "한국어를 배우려고 한국에 왔어요.",
+              "hr": "Došao sam u Koreju kako bih naučio korejski."
+            },
+            {
+              "text": "다음 달 자격증 시험에 합격하려고 매일 밤 공부해요.",
+              "hr": "Učim svaku večer kako bih položio certifikacijski ispit sljedeći mjesec."
+            },
+            {
+              "text": "여름 휴가를 떠나려고 미리 호텔을 예약하려고 해요.",
+              "hr": "Namjeravam unaprijed rezervirati hotel kako bih otišao na ljetni odmor."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-3",
+          "korean": "-기 위해서 / Imenica + 을/를 위해서",
+          "meta": "Cilj / Za dobrobit (radi / za)",
+          "pronunciationHr": "-gi viheso / viheso",
+          "translationHr": "Radi / Kako bih / Za (nekoga/nešto)",
+          "exampleKorean": "건강을 위해서 매일 운동해요.",
+          "exampleHr": "Radi zdravlja vježbam svaki dan.",
+          "note": "Slično kao -(으)려고, ali malo svečanije i može ići uz imenice (가족을 위해서 = za obitelj).",
+          "examples": [
+            {
+              "text": "건강을 위해서 매일 운동해요.",
+              "hr": "Radi zdravlja vježbam svaki dan."
+            },
+            {
+              "text": "환경을 보호하기 위해서 일회용품 사용을 줄이고 있어요.",
+              "hr": "Radi zaštite okoliša smanjujem korištenje jednokratnih proizvoda."
+            },
+            {
+              "text": "회사는 고객 만족을 높이기 위해 새로운 서비스를 도입했어요.",
+              "hr": "Tvrtka je uvela novu uslugu kako bi povećala zadovoljstvo kupaca."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-4",
+          "korean": "-느라고",
+          "meta": "Opravdanje / negativan rezultat",
+          "pronunciationHr": "-nurago",
+          "translationHr": "Zato što sam (bio zauzet nečim pa nisam stigao)",
+          "exampleKorean": "숙제를 하느라고 어제 못 잤어요.",
+          "exampleHr": "Zato što sam radio zadaću, jučer nisam mogao spavati.",
+          "note": "Drugi dio rečenice je gotovo uvijek negativan (zakasnio, umoran, nisam stigao).",
+          "examples": [
+            {
+              "text": "숙제를 하느라고 어제 못 잤어요.",
+              "hr": "Zato što sam radio zadaću, jučer nisam mogao spavati."
+            },
+            {
+              "text": "발표 자료를 준비하느라고 점심도 거르고 일했어요.",
+              "hr": "Zato što sam pripremao materijale za prezentaciju, radio sam i preskočio ručak."
+            },
+            {
+              "text": "길을 찾느라고 약속 장소에 십 분 정도 늦었어요.",
+              "hr": "Zato što sam tražio put, zakasnio sam desetak minuta na mjesto sastanka."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-5",
+          "korean": "-는 바람에",
+          "meta": "Neočekivani uzrok (negativan)",
+          "pronunciationHr": "-nun barame",
+          "translationHr": "Zbog toga što se (iznenada dogodilo)",
+          "exampleKorean": "버스를 놓치는 바람에 회사에 지각했어요.",
+          "exampleHr": "Zato što sam propustio autobus, zakasnio sam na posao.",
+          "note": "Uvijek označava neplaniranu situaciju s lošim ishodom.",
+          "examples": [
+            {
+              "text": "버스를 놓치는 바람에 회사에 지각했어요.",
+              "hr": "Zato što sam propustio autobus, zakasnio sam na posao."
+            },
+            {
+              "text": "갑자기 소나기가 내리는 바람에 옷이 다 젖었어요.",
+              "hr": "Zato što je iznenada počeo pljusak, sva mi se odjeća smočila."
+            },
+            {
+              "text": "컴퓨터가 갑자기 꺼지는 바람에 저장하지 못한 파일이 날아갔어요.",
+              "hr": "Zato što se računalo iznenada ugasilo, izgubila se nespremljena datoteka."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-6",
+          "korean": "-(으)ㄴ/는 덕분에",
+          "meta": "Pozitivan uzrok (zahvaljujući)",
+          "pronunciationHr": "dokpune",
+          "translationHr": "Zahvaljujući (kome/čemu)",
+          "exampleKorean": "선생님 덕분에 시험에 합격했어요.",
+          "exampleHr": "Zahvaljujući učitelju položio sam ispit.",
+          "note": "Suprotno od 때문에 (kad je ishod pozitivan!).",
+          "examples": [
+            {
+              "text": "선생님 덕분에 시험에 합격했어요.",
+              "hr": "Zahvaljujući učitelju položio sam ispit."
+            },
+            {
+              "text": "동료들이 도와준 덕분에 프로젝트를 제때 마쳤어요.",
+              "hr": "Zahvaljujući pomoći kolega završio sam projekt na vrijeme."
+            },
+            {
+              "text": "규칙적으로 운동한 덕분에 체력이 예전보다 훨씬 좋아졌어요.",
+              "hr": "Zahvaljujući redovitom vježbanju kondicija mi je puno bolja nego prije."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-7",
+          "korean": "-도록",
+          "meta": "Cilj / Do te mjere da",
+          "pronunciationHr": "-dorok",
+          "translationHr": "Tako da / Kako bi (drugi mogli)",
+          "exampleKorean": "모두 들을 수 있도록 크게 말해 주세요.",
+          "exampleHr": "Molim te govori glasno tako da svi mogu čuti.",
+          "note": "Odlično kad su subjekti u dva dijela rečenice različiti.",
+          "examples": [
+            {
+              "text": "모두 들을 수 있도록 크게 말해 주세요.",
+              "hr": "Molim te govori glasno tako da svi mogu čuti."
+            },
+            {
+              "text": "늦지 않도록 아침 일찍 출발하는 게 좋겠어요.",
+              "hr": "Bilo bi dobro krenuti rano ujutro kako ne bismo zakasnili."
+            },
+            {
+              "text": "누구나 쉽게 이해할 수 있도록 설명서를 간단하게 썼어요.",
+              "hr": "Napisao sam upute jednostavno tako da ih svatko može lako razumjeti."
+            }
+          ]
+        },
+        {
+          "id": "kr-m21-8",
+          "korean": "-(으)ㄹ 겸",
+          "meta": "Dvostruka svrha (usput i...)",
+          "pronunciationHr": "-(u)l gjom",
+          "translationHr": "I zbog ... i zbog ... (dvije muhe jednim udarcem)",
+          "exampleKorean": "산책도 할 겸 커피도 마실 겸 공원에 갔어요.",
+          "exampleHr": "Otišao sam u park i da prošećem i da popijem kavu.",
+          "note": "Vrlo prirodno za opisivanje opuštenih planova.",
+          "examples": [
+            {
+              "text": "산책도 할 겸 커피도 마실 겸 공원에 갔어요.",
+              "hr": "Otišao sam u park i da prošećem i da popijem kavu."
+            },
+            {
+              "text": "친구도 만날 겸 새 옷도 살 겸 시내에 나갔어요.",
+              "hr": "Izašao sam u centar i da se nađem s prijateljem i da kupim novu odjeću."
+            },
+            {
+              "text": "머리도 식힐 겸 바다도 볼 겸 주말에 강릉에 다녀왔어요.",
+              "hr": "Za vikend sam bio u Gangneungu i da razbistrim glavu i da vidim more."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-kr-m21-1",
+          "type": "multiple_choice",
+          "question": "Koji izraz koristiš za POZITIVAN uzrok ('Zahvaljujući učitelju...')?",
+          "options": [
+            "때문에",
+            "덕분에",
+            "-느라고",
+            "-는 바람에"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m21-2",
+          "type": "multiple_choice",
+          "question": "Što znači '건강을 위해서 매일 운동해요'?",
+          "options": [
+            "Zbog bolesti ne mogu vježbati",
+            "Radi zdravlja vježbam svaki dan",
+            "Vježbao sam pa sam zaspao",
+            "Namjeravam kupiti sportsku opremu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m21-3",
+          "type": "listening",
+          "audioText": "숙제를 하느라고 어제 못 잤어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Zato što sam radio zadaću, jučer nisam mogao spavati",
+            "Zato što sam propustio autobus, zakasnio sam",
+            "Došao sam u Koreju kako bih naučio korejski",
+            "Zahvaljujući učitelju položio sam ispit"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-kr-m21-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Zahvaljujući učitelju položio sam ispit'",
+          "blocks": [
+            "선생님",
+            "덕분에",
+            "시험에",
+            "합격했어요"
+          ],
+          "correctOrder": [
+            "선생님",
+            "덕분에",
+            "시험에",
+            "합격했어요"
+          ]
+        },
+        {
+          "id": "q-kr-m21-5",
+          "type": "multiple_choice",
+          "question": "Kada se najčešće koristi '-느라고'?",
+          "options": [
+            "Za izražavanje zahvalnosti",
+            "Kao opravdanje za negativan ishod jer si radio nešto drugo",
+            "Za davanje naredbi",
+            "Za opisivanje budućnosti"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m21-6",
+          "type": "multiple_choice",
+          "question": "Koji obrazac izražava dvostruku svrhu ('i da prošećem i da popijem kavu')?",
+          "options": [
+            "-는 바람에",
+            "-(으)ㄹ 겸",
+            "-느라고",
+            "-기 때문에"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m21-7",
+          "type": "listening",
+          "audioText": "버스를 놓치는 바람에 회사에 지각했어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Zato što sam propustio autobus, zakasnio sam na posao",
+            "Zahvaljujući autobusu stigao sam na vrijeme",
+            "Krenuo sam rano kako bih uhvatio autobus",
+            "Cesta je skliska zbog snijega"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-kr-m21-8",
+          "type": "listening",
+          "audioText": "모두 들을 수 있도록 크게 말해 주세요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Molim te govori tiho da nikoga ne probudiš",
+            "Molim te govori glasno tako da svi mogu čuti",
+            "Došao sam u Koreju kako bih učio korejski",
+            "Radi zdravlja vježbam svaki dan"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m21-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Došao sam u Koreju kako bih naučio korejski'",
+          "blocks": [
+            "한국어를",
+            "배우려고",
+            "한국에",
+            "왔어요"
+          ],
+          "correctOrder": [
+            "한국어를",
+            "배우려고",
+            "한국에",
+            "왔어요"
+          ]
+        },
+        {
+          "id": "q-kr-m21-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Radi zdravlja vježbam svaki dan'",
+          "blocks": [
+            "건강을",
+            "위해서",
+            "매일",
+            "운동해요"
+          ],
+          "correctOrder": [
+            "건강을",
+            "위해서",
+            "매일",
+            "운동해요"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kr-b1-m22",
+      "code": "KR_M22",
+      "order": 22,
+      "title": "Pretpostavka i dojam (-는 것 같다, -아/어 보이다, -나 보다)",
+      "description": "Izražavanje mišljenja, nagađanja i prvog dojma na temelju onoga što vidiš ili čuješ.",
+      "introHr": "Korejci rijetko izriču tvrdnje previše direktno — puno češće koriste oblike za pretpostavku i blago mišljenje poput '-것 같다' (čini se da / mislim da), '-아/어 보이다' (izgleda...) i '-나 보다' (izgleda da / mora da...).",
+      "items": [
+        {
+          "id": "kr-m22-1",
+          "korean": "-(으)ㄴ/는 것 같다 (sadašnjost)",
+          "meta": "Blago mišljenje / pretpostavka",
+          "pronunciationHr": "-nun got gatta",
+          "translationHr": "Čini se da / Mislim da",
+          "exampleKorean": "밖에 비가 오는 것 같아요.",
+          "exampleHr": "Čini se da vani pada kiša.",
+          "note": "Glagoli: -는 것 같다 (오는 것 같아요); Pridjevi: -(으)ㄴ 것 같다 (비싼 것 같아요).",
+          "examples": [
+            {
+              "text": "밖에 비가 오는 것 같아요.",
+              "hr": "Čini se da vani pada kiša."
+            },
+            {
+              "text": "이 식당은 손님이 많은 걸 보니 음식이 맛있는 것 같아요.",
+              "hr": "Sudeći po puno gostiju, čini se da je hrana u ovom restoranu ukusna."
+            },
+            {
+              "text": "제가 열쇠를 사무실 책상 위에 두고 온 것 같아요.",
+              "hr": "Čini se da sam ostavio ključeve na uredskom stolu."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-2",
+          "korean": "-(으)ㄹ 것 같다 (budućnost)",
+          "meta": "Predviđanje budućnosti",
+          "pronunciationHr": "-(u)l got gatta",
+          "translationHr": "Mislim da će / Izgleda da će",
+          "exampleKorean": "오늘 퇴근 시간에 차가 많이 막힐 것 같아요.",
+          "exampleHr": "Mislim da će danas nakon posla biti velika gužva u prometu.",
+          "note": "Za prošlost glagola: -(으)ㄴ 것 같다 (간 것 같아요 = čini se da je otišao).",
+          "examples": [
+            {
+              "text": "오늘 퇴근 시간에 차가 많이 막힐 것 같아요.",
+              "hr": "Mislim da će danas nakon posla biti velika gužva u prometu."
+            },
+            {
+              "text": "이번 주말에는 전국적으로 맑고 포근할 것 같아요.",
+              "hr": "Mislim da će ovaj vikend u cijeloj zemlji biti vedro i ugodno toplo."
+            },
+            {
+              "text": "준비를 철저히 했으니까 면접을 잘 볼 것 같아요.",
+              "hr": "Temeljito si se pripremio pa mislim da ćeš dobro proći na intervjuu."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-3",
+          "korean": "Pridjev + -아/어 보이다",
+          "meta": "Vizualni dojam (izgleda...)",
+          "pronunciationHr": "-a/o boida",
+          "translationHr": "Izgleda (umorno / sretno / ukusno)",
+          "exampleKorean": "오늘 아주 피곤해 보여요.",
+          "exampleHr": "Danas izgledaš jako umorno.",
+          "note": "맛있어 보여요 = Izgleda ukusno! 행복해 보여요 = Izgleda sretno.",
+          "examples": [
+            {
+              "text": "오늘 아주 피곤해 보여요.",
+              "hr": "Danas izgledaš jako umorno."
+            },
+            {
+              "text": "새 정장을 입으니까 훨씬 더 전문적으로 보여요.",
+              "hr": "Kad obučeš novo odijelo, izgledaš puno profesionalnije."
+            },
+            {
+              "text": "식탁 위에 놓인 케이크가 정말 먹음직스러워 보여요.",
+              "hr": "Torta na stolu izgleda stvarno primamljivo i ukusno."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-4",
+          "korean": "-나 보다 (glagol) / -(으)ㄴ가 보다 (pridjev)",
+          "meta": "Zaključak iz dokaza (mora da...)",
+          "pronunciationHr": "-na boda / -(u)nga boda",
+          "translationHr": "Izgleda da / Mora da...",
+          "exampleKorean": "집에 아무도 없나 봐요. 불이 꺼져 있어요.",
+          "exampleHr": "Izgleda da nema nikoga kod kuće. Svjetlo je ugašeno.",
+          "note": "Koristi se kad vidiš dokaz (ugašeno svjetlo) i iz toga izvučeš zaključak.",
+          "examples": [
+            {
+              "text": "집에 아무도 없나 봐요. 불이 꺼져 있어요.",
+              "hr": "Izgleda da nema nikoga kod kuće. Svjetlo je ugašeno."
+            },
+            {
+              "text": "다들 우산을 쓰고 다니는 걸 보니 비가 오나 봐요.",
+              "hr": "Svi nose kišobrane, mora da pada kiša."
+            },
+            {
+              "text": "지수 씨 표정이 밝은 걸 보니 좋은 일이 있나 봐요.",
+              "hr": "Sudeći po vedrom izrazu lica, mora da se Jisu dogodilo nešto lijepo."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-5",
+          "korean": "-(으)ㄹ지도 모르다",
+          "meta": "Mogućnost (možda / tko zna)",
+          "pronunciationHr": "-(u)ldžido moruda",
+          "translationHr": "Možda će / Moglo bi se dogoditi",
+          "exampleKorean": "내일 눈이 올지도 몰라요.",
+          "exampleHr": "Možda će sutra padati snijeg.",
+          "note": "Izražava nesigurnost (~50% šanse).",
+          "examples": [
+            {
+              "text": "내일 눈이 올지도 몰라요.",
+              "hr": "Možda će sutra padati snijeg."
+            },
+            {
+              "text": "길이 막혀서 예상보다 조금 늦을지도 몰라요.",
+              "hr": "Zbog gužve možda ću malo zakasniti u odnosu na plan."
+            },
+            {
+              "text": "이 결정이 앞으로 큰 기회를 가져올지도 몰라요.",
+              "hr": "Ova odluka možda donese veliku priliku u budućnosti."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-6",
+          "korean": "-(으)ㄹ 텐데",
+          "meta": "Pretpostavka + briga/prijedlog",
+          "pronunciationHr": "-(u)l tende",
+          "translationHr": "Sigurno je..., pa...",
+          "exampleKorean": "배고플 텐데 빨리 식사하세요.",
+          "exampleHr": "Sigurno si gladan, pa jedi odmah.",
+          "note": "Vrlo topao i empatičan B1 izraz (피곤할 텐데 좀 쉬세요 = Sigurno si umoran, odmori se).",
+          "examples": [
+            {
+              "text": "배고플 텐데 빨리 식사하세요.",
+              "hr": "Sigurno si gladan, pa jedi odmah."
+            },
+            {
+              "text": "멀리서 오느라 피곤할 텐데 먼저 좀 쉬세요.",
+              "hr": "Sigurno si umoran od dugog puta, prvo se malo odmori."
+            },
+            {
+              "text": "시험 준비로 바쁠 텐데 시간 내 줘서 정말 고마워요.",
+              "hr": "Sigurno si zauzet pripremom za ispit, hvala ti puno što si odvojio vrijeme."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-7",
+          "korean": "-(으)ㄹ 만하다",
+          "meta": "Vrijedno (učiniti nešto)",
+          "pronunciationHr": "-(u)l manhada",
+          "translationHr": "Vrijedi (pogledati / probati / posjetiti)",
+          "exampleKorean": "이 영화는 꼭 볼 만해요.",
+          "exampleHr": "Ovaj film stvarno vrijedi pogledati.",
+          "note": "먹을 만해요 = Sasvim je jestivo / vrijedi probati.",
+          "examples": [
+            {
+              "text": "이 영화는 꼭 볼 만해요.",
+              "hr": "Ovaj film stvarno vrijedi pogledati."
+            },
+            {
+              "text": "경주는 역사가 깊어서 외국인에게도 추천할 만해요.",
+              "hr": "Gyeongju ima bogatu povijest pa ga vrijedi preporučiti i strancima."
+            },
+            {
+              "text": "가격은 조금 비싸지만 품질을 생각하면 살 만해요.",
+              "hr": "Cijena je malo visoka, ali s obzirom na kvalitetu vrijedi kupiti."
+            }
+          ]
+        },
+        {
+          "id": "kr-m22-8",
+          "korean": "-는 척하다",
+          "meta": "Pretvarati se",
+          "pronunciationHr": "-nun čokada",
+          "translationHr": "Pretvarati se da...",
+          "exampleKorean": "그는 자는 척하고 있어요.",
+          "exampleHr": "On se pretvara da spava.",
+          "note": "모르는 척하다 = pretvarati se da ne znaš; 아는 척하다 = praviti se pametan.",
+          "examples": [
+            {
+              "text": "그는 자는 척하고 있어요.",
+              "hr": "On se pretvara da spava."
+            },
+            {
+              "text": "길에서 아는 사람을 봤는데 못 본 척하고 지나갔어요.",
+              "hr": "Vidio sam poznanika na ulici, ali sam prošao pretvarajući se da ga nisam vidio."
+            },
+            {
+              "text": "사실 잘 모르면서 다 아는 척하지 않는 게 좋아요.",
+              "hr": "Bolje je ne praviti se da sve znaš kad zapravo ne znaš dobro."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-kr-m22-1",
+          "type": "multiple_choice",
+          "question": "Kako kažeš 'Danas izgledaš jako umorno'?",
+          "options": [
+            "오늘 아주 피곤해 보여요.",
+            "오늘 아주 피곤할 만해요.",
+            "오늘 아주 피곤한 척해요.",
+            "오늘 아주 피곤하기 때문에요."
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-kr-m22-2",
+          "type": "multiple_choice",
+          "question": "Što znači '내일 눈이 올지도 몰라요'?",
+          "options": [
+            "Sutra sigurno pada snijeg",
+            "Možda će sutra padati snijeg",
+            "Jučer je pao snijeg",
+            "Ne volim snijeg"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m22-3",
+          "type": "listening",
+          "audioText": "밖에 비가 오는 것 같아요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Vani je jako hladno",
+            "Čini se da vani pada kiša",
+            "Ovaj film vrijedi pogledati",
+            "On se pretvara da spava"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m22-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ovaj film stvarno vrijedi pogledati'",
+          "blocks": [
+            "이",
+            "영화는",
+            "꼭",
+            "볼",
+            "만해요"
+          ],
+          "correctOrder": [
+            "이",
+            "영화는",
+            "꼭",
+            "볼",
+            "만해요"
+          ]
+        },
+        {
+          "id": "q-kr-m22-5",
+          "type": "multiple_choice",
+          "question": "Što znači '-는 척하다'?",
+          "options": [
+            "Namjeravati nešto",
+            "Pretvarati se da nešto radiš",
+            "Vrijediti truda",
+            "Zahvaljujući nekome"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m22-6",
+          "type": "multiple_choice",
+          "question": "Kada najprirodnije koristiš '-나 보다' (npr. '집에 아무도 없나 봐요')?",
+          "options": [
+            "Kad daješ strogu naredbu",
+            "Kad izvlačiš zaključak na temelju vidljivog dokaza (npr. ugašeno svjetlo)",
+            "Kad izražavaš žaljenje iz prošlosti",
+            "Kad uspoređuješ dvije suprotne osobine"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m22-7",
+          "type": "listening",
+          "audioText": "배고플 텐데 빨리 식사하세요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Sigurno si umoran, odmori se malo",
+            "Sigurno si gladan, pa jedi odmah",
+            "Danas izgledaš jako umorno",
+            "Možda će sutra padati snijeg"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-kr-m22-8",
+          "type": "listening",
+          "audioText": "그는 자는 척하고 있어요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Čini se da vani pada kiša",
+            "On stvarno duboko spava",
+            "On se pretvara da spava",
+            "Izgleda da nema nikoga kod kuće"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-kr-m22-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Danas izgledaš jako umorno'",
+          "blocks": [
+            "오늘",
+            "아주",
+            "피곤해",
+            "보여요"
+          ],
+          "correctOrder": [
+            "오늘",
+            "아주",
+            "피곤해",
+            "보여요"
+          ]
+        },
+        {
+          "id": "q-kr-m22-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Možda će sutra padati snijeg'",
+          "blocks": [
+            "내일",
+            "눈이",
+            "올지도",
+            "몰라요"
+          ],
+          "correctOrder": [
+            "내일",
+            "눈이",
+            "올지도",
+            "몰라요"
+          ]
+        }
+      ]
+    }
+  ]
+}

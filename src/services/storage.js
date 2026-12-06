@@ -1,0 +1,598 @@
+/**
+ * Višejezični servis za lokalnu pohranu (localStorage):
+ * - Sav napredak sprema se strogo odvojeno po jeziku: `progressByLanguage[languageId]` (`ko`, `de`...).
+ * - Automatski migrira postojeće podatke za korejski u `progressByLanguage.ko` bez gubitka napretka.
+ * - Svaki jezik ima vlastite razine (`levelProgress[levelId]`), `completedDialogues`, `activityDates` (`STREAK`),
+ *   `wrongAnswers` i `dailyMixDates`.
+ */
+(function (global) {
+  'use strict';
+
+  const SETTINGS_KEY = 'korak_hw_settings_v2';
+  const PROGRESS_KEY = 'korak_hw_progress_v2';
+  const SRS_KEY = 'srs_progress_v1';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const TEN_MIN_MS = 10 * 60 * 1000;
+  const QUIZ_PASS_THRESHOLD = 80;
+
+  const DEFAULT_SETTINGS = {
+    theme: 'light',
+    showRomanization: true,        // za Korejski (ko)
+    highlightGermanArticles: true, // ČLANOVI U BOJI ON/OFF za Njemački (de)
+    showDialogueTranslation: true,
+    autoAudio: false,
+    learnerNameKo: '토미슬라브',
+    selectedLanguageId: 'ko',
+    selectedLevelId: 'A1'
+  };
+
+  function createEmptyLangProgress() {
+    return {
+      levelProgress: {
+        A1: { masteredItems: {}, quizScores: {} },
+        A2: { masteredItems: {}, quizScores: {} },
+        B1: { masteredItems: {}, quizScores: {} }
+      },
+      completedDialogues: {},
+      activityDates: {},
+      wrongAnswers: {},
+      dailyMixDates: {}
+    };
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function safeRead(key, fallback) {
+    try {
+      const raw = global.localStorage.getItem(key);
+      if (!raw) return clone(fallback);
+      return Object.assign(clone(fallback), JSON.parse(raw));
+    } catch (_) {
+      return clone(fallback);
+    }
+  }
+
+  function safeWrite(key, value) {
+    try {
+      global.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) {}
+  }
+
+  function formatLocalDateKey(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function readRootProgress() {
+    let rawObj = {};
+    try {
+      const raw = global.localStorage.getItem(PROGRESS_KEY);
+      if (raw) rawObj = JSON.parse(raw) || {};
+    } catch (_) {
+      rawObj = {};
+    }
+
+    if (!rawObj.progressByLanguage) {
+      rawObj.progressByLanguage = {};
+    }
+
+    // Migracija ranijeg jednojezičnog formata u progressByLanguage.ko
+    if (!rawObj.progressByLanguage.ko) {
+      const koData = createEmptyLangProgress();
+      if (rawObj.levelProgress) {
+        koData.levelProgress = Object.assign(koData.levelProgress, rawObj.levelProgress);
+      } else if (rawObj.masteredItems || rawObj.quizScores) {
+        koData.levelProgress.A1.masteredItems = rawObj.masteredItems || {};
+        koData.levelProgress.A1.quizScores = rawObj.quizScores || {};
+      }
+      if (rawObj.completedDialogues) koData.completedDialogues = rawObj.completedDialogues;
+      if (rawObj.activityDates) koData.activityDates = rawObj.activityDates;
+      if (rawObj.wrongAnswers) koData.wrongAnswers = rawObj.wrongAnswers;
+      if (rawObj.dailyMixDates) koData.dailyMixDates = rawObj.dailyMixDates;
+      rawObj.progressByLanguage.ko = koData;
+
+      delete rawObj.levelProgress;
+      delete rawObj.masteredItems;
+      delete rawObj.quizScores;
+      delete rawObj.completedDialogues;
+      delete rawObj.activityDates;
+      delete rawObj.wrongAnswers;
+      delete rawObj.dailyMixDates;
+    }
+
+    if (!rawObj.progressByLanguage.de) {
+      rawObj.progressByLanguage.de = createEmptyLangProgress();
+    }
+
+    return rawObj;
+  }
+
+  function ensureLangBucket(root, langId) {
+    const lid = langId || 'ko';
+    root.progressByLanguage = root.progressByLanguage || {};
+    if (!root.progressByLanguage[lid]) {
+      root.progressByLanguage[lid] = createEmptyLangProgress();
+    }
+    const lp = root.progressByLanguage[lid];
+    lp.levelProgress = lp.levelProgress || {};
+    if (!lp.levelProgress.A1) lp.levelProgress.A1 = { masteredItems: {}, quizScores: {} };
+    if (!lp.levelProgress.A2) lp.levelProgress.A2 = { masteredItems: {}, quizScores: {} };
+    lp.completedDialogues = lp.completedDialogues || {};
+    lp.activityDates = lp.activityDates || {};
+    lp.wrongAnswers = lp.wrongAnswers || {};
+    lp.dailyMixDates = lp.dailyMixDates || {};
+    return lp;
+  }
+
+  function ensureLevelBucket(langProgress, levelId) {
+    const key = levelId || 'A1';
+    langProgress.levelProgress = langProgress.levelProgress || {};
+    if (!langProgress.levelProgress[key]) {
+      langProgress.levelProgress[key] = { masteredItems: {}, quizScores: {} };
+    }
+    langProgress.levelProgress[key].masteredItems = langProgress.levelProgress[key].masteredItems || {};
+    langProgress.levelProgress[key].quizScores = langProgress.levelProgress[key].quizScores || {};
+    return langProgress.levelProgress[key];
+  }
+
+  function computeStreak(activityDates) {
+    const map = activityDates || {};
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const cursor = new Date(today);
+    const todayKey = formatLocalDateKey(cursor);
+
+    if (!map[todayKey]) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!map[formatLocalDateKey(cursor)]) return 0;
+    }
+
+    let streak = 0;
+    while (map[formatLocalDateKey(cursor)]) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function computeWeekMatrix(activityDates) {
+    const map = activityDates || {};
+    const labels = ['P', 'U', 'S', 'Č', 'P', 'S', 'N'];
+    const dayNames = ['Ponedjeljak', 'Utorak', 'Srijeda', 'Četvrtak', 'Petak', 'Subota', 'Nedjelja'];
+
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const todayKey = formatLocalDateKey(now);
+
+    const dayOfWeek = (now.getDay() + 6) % 7;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() - dayOfWeek);
+
+    return labels.map((shortLabel, idx) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + idx);
+      const key = formatLocalDateKey(d);
+      return {
+        shortLabel,
+        fullName: dayNames[idx],
+        dateKey: key,
+        isActive: Boolean(map[key]),
+        isToday: key === todayKey
+      };
+    });
+  }
+
+  function readSrsRoot() {
+    try {
+      const raw = global.localStorage.getItem(SRS_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeSrsRoot(map) {
+    safeWrite(SRS_KEY, map || {});
+  }
+
+  function computeNextSrsState(prevEntry, rating, nowTs) {
+    const now = typeof nowTs === 'number' ? nowTs : Date.now();
+    const base = prevEntry && typeof prevEntry === 'object'
+      ? {
+          interval: Number(prevEntry.interval) || 0,
+          reps: Number(prevEntry.reps) || 0,
+          ease: Number(prevEntry.ease) || 2.5
+        }
+      : { interval: 0, reps: 0, ease: 2.5 };
+
+    let interval = base.interval;
+    let reps = base.reps;
+    let ease = base.ease;
+    let nextReview = now;
+
+    if (rating === 'again') {
+      reps = 0;
+      interval = 0;
+      ease = Math.max(1.3, Number((ease - 0.2).toFixed(2)));
+      nextReview = now + TEN_MIN_MS;
+    } else if (rating === 'hard') {
+      if (reps === 0) {
+        interval = 1;
+        reps = 1;
+      } else {
+        interval = Math.max(1, Math.round(interval * 1.2));
+        reps += 1;
+      }
+      ease = Math.max(1.3, Number((ease - 0.15).toFixed(2)));
+      nextReview = now + interval * DAY_MS;
+    } else if (rating === 'easy') {
+      if (reps === 0) {
+        interval = 4;
+      } else if (reps === 1) {
+        interval = 6;
+      } else {
+        interval = Math.max(interval + 2, Math.round(interval * ease * 1.3));
+      }
+      reps += 1;
+      ease = Math.min(3.0, Number((ease + 0.15).toFixed(2)));
+      nextReview = now + interval * DAY_MS;
+    } else {
+      // 'good' (zadano)
+      if (reps === 0) {
+        interval = 1;
+      } else if (reps === 1) {
+        interval = 3;
+      } else {
+        interval = Math.max(interval + 1, Math.round(interval * ease));
+      }
+      reps += 1;
+      nextReview = now + interval * DAY_MS;
+    }
+
+    return {
+      interval,
+      reps,
+      ease,
+      nextReview
+    };
+  }
+
+  function formatIntervalShort(days, isAgain) {
+    if (isAgain || days <= 0) return '10M';
+    if (days < 30) return `${days}D`;
+    const months = Math.round((days / 30) * 10) / 10;
+    return `${months % 1 === 0 ? months.toFixed(0) : months}MJ`;
+  }
+
+  const StorageService = {
+    QUIZ_PASS_THRESHOLD,
+    SRS_KEY,
+
+    getSettings() {
+      return safeRead(SETTINGS_KEY, DEFAULT_SETTINGS);
+    },
+
+    updateSettings(patch) {
+      const next = Object.assign(this.getSettings(), patch);
+      safeWrite(SETTINGS_KEY, next);
+      return next;
+    },
+
+    getProgress(langId) {
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
+      const root = readRootProgress();
+      return ensureLangBucket(root, activeLang);
+    },
+
+    getLevelBucket(langProgress, levelId) {
+      const lp = langProgress || this.getProgress();
+      return ensureLevelBucket(lp, levelId);
+    },
+
+    recordActivity(langId) {
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, activeLang);
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+      safeWrite(PROGRESS_KEY, root);
+      return lp;
+    },
+
+    toggleMasteredItem(langId, levelId, itemId, isMastered) {
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      const bucket = ensureLevelBucket(lp, levelId);
+      if (isMastered) {
+        bucket.masteredItems[itemId] = true;
+      } else {
+        delete bucket.masteredItems[itemId];
+      }
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+      safeWrite(PROGRESS_KEY, root);
+      return lp;
+    },
+
+    saveQuizResult(langId, levelId, moduleId, score, total, wrongIds = [], correctIds = []) {
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      const bucket = ensureLevelBucket(lp, levelId);
+      const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+      const prev = bucket.quizScores[moduleId];
+      const bestPercent = prev ? Math.max(prev.bestPercent, percent) : percent;
+      const bestScore = prev ? Math.max(prev.bestScore, score) : score;
+      const passed = bestPercent >= QUIZ_PASS_THRESHOLD;
+
+      bucket.quizScores[moduleId] = {
+        bestScore,
+        lastScore: score,
+        total,
+        bestPercent,
+        lastPercent: percent,
+        passed,
+        attempts: (prev ? prev.attempts : 0) + 1
+      };
+
+      (correctIds || []).forEach((qid) => delete lp.wrongAnswers[qid]);
+      (wrongIds || []).forEach((qid) => { lp.wrongAnswers[qid] = true; });
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+
+      safeWrite(PROGRESS_KEY, root);
+      return lp;
+    },
+
+    saveDailyMixResult(langId, score, total, wrongIds = [], correctIds = [], isFullMix = true) {
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      const todayKey = formatLocalDateKey(new Date());
+
+      (correctIds || []).forEach((qid) => delete lp.wrongAnswers[qid]);
+      (wrongIds || []).forEach((qid) => { lp.wrongAnswers[qid] = true; });
+
+      if (isFullMix) {
+        const prev = lp.dailyMixDates[todayKey];
+        lp.dailyMixDates[todayKey] = {
+          score: prev ? Math.max(prev.score, score) : score,
+          lastScore: score,
+          total
+        };
+      }
+
+      lp.activityDates[todayKey] = true;
+      safeWrite(PROGRESS_KEY, root);
+      return lp;
+    },
+
+    markDialogueCompleted(langId, dialogueId, completed = true) {
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      if (completed) {
+        lp.completedDialogues[dialogueId] = true;
+      } else {
+        delete lp.completedDialogues[dialogueId];
+      }
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+      safeWrite(PROGRESS_KEY, root);
+      return lp;
+    },
+
+    isDailyMixDoneToday(langProgress) {
+      const p = langProgress || this.getProgress();
+      const todayKey = formatLocalDateKey(new Date());
+      return Boolean(p.dailyMixDates && p.dailyMixDates[todayKey]);
+    },
+
+    getTodayDailyMixRecord(langProgress) {
+      const p = langProgress || this.getProgress();
+      const todayKey = formatLocalDateKey(new Date());
+      return (p.dailyMixDates && p.dailyMixDates[todayKey]) || null;
+    },
+
+    resetProgress(langId, itemIdsToClearSrs = []) {
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
+      const root = readRootProgress();
+      root.progressByLanguage[activeLang] = createEmptyLangProgress();
+      safeWrite(PROGRESS_KEY, root);
+
+      if (Array.isArray(itemIdsToClearSrs) && itemIdsToClearSrs.length > 0) {
+        const srsMap = readSrsRoot();
+        let changed = false;
+        itemIdsToClearSrs.forEach((id) => {
+          if (Object.prototype.hasOwnProperty.call(srsMap, id)) {
+            delete srsMap[id];
+            changed = true;
+          }
+        });
+        if (changed) writeSrsRoot(srsMap);
+      }
+
+      return root.progressByLanguage[activeLang];
+    },
+
+    getSrsMap() {
+      return readSrsRoot();
+    },
+
+    getSrsItem(itemId) {
+      if (!itemId) return null;
+      const map = readSrsRoot();
+      return map[itemId] || null;
+    },
+
+    previewSrsIntervals(itemId, nowTs) {
+      const prev = this.getSrsItem(itemId);
+      const now = typeof nowTs === 'number' ? nowTs : Date.now();
+      return {
+        again: formatIntervalShort(computeNextSrsState(prev, 'again', now).interval, true),
+        hard: formatIntervalShort(computeNextSrsState(prev, 'hard', now).interval, false),
+        good: formatIntervalShort(computeNextSrsState(prev, 'good', now).interval, false),
+        easy: formatIntervalShort(computeNextSrsState(prev, 'easy', now).interval, false)
+      };
+    },
+
+    reviewSrsItem(langId, levelId, itemId, rating) {
+      const now = Date.now();
+      const srsMap = readSrsRoot();
+      const nextEntry = computeNextSrsState(srsMap[itemId], rating, now);
+      srsMap[itemId] = nextEntry;
+      writeSrsRoot(srsMap);
+
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      const bucket = ensureLevelBucket(lp, levelId);
+      if (rating === 'again') {
+        delete bucket.masteredItems[itemId];
+      } else if (rating === 'easy' || (rating === 'good' && nextEntry.interval >= 3)) {
+        bucket.masteredItems[itemId] = true;
+      }
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+      safeWrite(PROGRESS_KEY, root);
+
+      return {
+        srsEntry: nextEntry,
+        langProgress: lp
+      };
+    },
+
+    getSrsStatsForCourses(coursesByLevel, nowTs) {
+      const now = typeof nowTs === 'number' ? nowTs : Date.now();
+      const srsMap = readSrsRoot();
+      let totalItems = 0;
+      let dueCount = 0;
+      let newCount = 0;
+      let learningCount = 0;
+      let matureCount = 0;
+      let nextDueAt = null;
+      const byLevel = {};
+
+      Object.keys(coursesByLevel || {}).forEach((lvlId) => {
+        const course = coursesByLevel[lvlId];
+        const lvlStat = { total: 0, due: 0, fresh: 0, learning: 0, mature: 0 };
+        if (course && Array.isArray(course.modules)) {
+          course.modules.forEach((mod) => {
+            (mod.items || []).forEach((item) => {
+              totalItems += 1;
+              lvlStat.total += 1;
+              const entry = srsMap[item.id];
+              if (!entry) {
+                newCount += 1;
+                lvlStat.fresh += 1;
+              } else {
+                const nextRev = Number(entry.nextReview) || 0;
+                const interval = Number(entry.interval) || 0;
+                if (nextRev <= now) {
+                  dueCount += 1;
+                  lvlStat.due += 1;
+                } else if (nextDueAt === null || nextRev < nextDueAt) {
+                  nextDueAt = nextRev;
+                }
+                if (interval >= 7) {
+                  matureCount += 1;
+                  lvlStat.mature += 1;
+                } else {
+                  learningCount += 1;
+                  lvlStat.learning += 1;
+                }
+              }
+            });
+          });
+        }
+        byLevel[lvlId] = lvlStat;
+      });
+
+      return {
+        totalItems,
+        dueCount,
+        newCount,
+        learningCount,
+        matureCount,
+        reviewedCount: learningCount + matureCount,
+        nextDueAt,
+        byLevel
+      };
+    },
+
+    calculateTelemetry(course, langProgress) {
+      const levelId = (course && course.level) || 'A1';
+      const bucket = ensureLevelBucket(langProgress, levelId);
+      const modules = (course && course.modules) ? course.modules : [];
+      const totalModules = modules.length;
+
+      let totalItems = 0;
+      let masteredCount = 0;
+      let passedQuizzesCount = 0;
+
+      const moduleStats = modules.map((mod) => {
+        const items = mod.items || [];
+        const modTotalItems = items.length;
+        const modMastered = items.filter((it) => Boolean(bucket.masteredItems[it.id])).length;
+        const quizEntry = bucket.quizScores[mod.id] || null;
+        const quizPassed = Boolean(quizEntry && quizEntry.passed);
+
+        totalItems += modTotalItems;
+        masteredCount += modMastered;
+        if (quizPassed) passedQuizzesCount += 1;
+
+        const modItemsRatio = modTotalItems > 0 ? modMastered / modTotalItems : 0;
+        const modPercent = Math.round(modItemsRatio * 60 + (quizPassed ? 40 : 0));
+
+        return {
+          moduleId: mod.id,
+          code: mod.code || `M_${String(mod.order).padStart(2, '0')}`,
+          order: mod.order,
+          title: mod.title,
+          totalItems: modTotalItems,
+          masteredItems: modMastered,
+          quizPassed,
+          bestQuizPercent: quizEntry ? quizEntry.bestPercent : null,
+          modulePercent: modPercent,
+          isFullyComplete: modMastered === modTotalItems && quizPassed,
+          itemDots: items.map((it) => ({
+            id: it.id,
+            done: Boolean(bucket.masteredItems[it.id]),
+            label: it.korean || it.german || ''
+          }))
+        };
+      });
+
+      const itemsRatio = totalItems > 0 ? masteredCount / totalItems : 0;
+      const quizzesRatio = totalModules > 0 ? passedQuizzesCount / totalModules : 0;
+      const overallPercent = Math.round(itemsRatio * 60 + quizzesRatio * 40);
+
+      let litSegments = Math.round((overallPercent / 100) * 20);
+      if (overallPercent > 0 && litSegments === 0) litSegments = 1;
+
+      const streakDays = computeStreak(langProgress.activityDates);
+      const weekMatrix = computeWeekMatrix(langProgress.activityDates);
+      const dailyMixDoneToday = this.isDailyMixDoneToday(langProgress);
+      const todayDailyMix = this.getTodayDailyMixRecord(langProgress);
+      const wrongCount = Object.keys(langProgress.wrongAnswers || {}).length;
+
+      return {
+        levelId,
+        overallPercent,
+        litSegments,
+        totalSegments: 20,
+        masteredCount,
+        totalItems,
+        passedQuizzesCount,
+        totalModules,
+        streakDays,
+        weekMatrix,
+        moduleStats,
+        dailyMixDoneToday,
+        todayDailyMix,
+        wrongCount
+      };
+    }
+  };
+
+  global.KorakServices = global.KorakServices || {};
+  global.KorakServices.storage = StorageService;
+})(window);

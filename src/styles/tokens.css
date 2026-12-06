@@ -1,0 +1,191 @@
+/* ==========================================================================
+   TOKENS // Industrijski Taktilni Hardver (Teenage Engineering / Braun stil)
+   Strogo bez generičkih gradijenata i mekih SaaS sjena.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-grid-base: #E8E8E3;
+  --grid-line-minor: rgba(20, 20, 20, 0.045);
+  --grid-line-major: rgba(20, 20, 20, 0.09);
+
+  --chassis-bg: #DFDFDA;
+  --panel-bg: #E5E5E0;
+  --card-bg: #ECECE7;
+  --fc-front-bg: #F5F5F1;
+  --fc-back-bg: #EAEAE3;
+  --well-bg: #D5D5CE;
+
+  --border-hairline: #BDBDB6;
+  --border-strong: #8F8F87;
+  --screw-bg: #CECEC7;
+  --screw-slot: #6E6E67;
+
+  --text-primary: #141414;
+  --text-secondary: #5A5A55;
+  --text-muted: #787870;
+
+  /* Mehaničke tipke */
+  --key-bg: #EAEAE5;
+  --key-bg-hover: #F2F2EE;
+  --key-border: #8E8E86;
+  --key-lip: #9A9A92;
+
+  --key-dark-bg: #1E1E1D;
+  --key-dark-text: #F0F0EC;
+  --key-dark-lip: #080808;
+
+  /* LCD udubljeni okviri i LED matrica */
+  --lcd-bg: #141514;
+  --lcd-border: #0A0A0A;
+  --lcd-text: #E8E8E3;
+  --lcd-dim: #6E706B;
+
+  --dot-off: #232321;
+  --dot-off-border: #141414;
+  --led-off: #2A2A28;
+
+  /* Signalna akcentna boja (isključivo aktivna stanja, LED i napredak) */
+  --signal-orange: #FF4500;
+  --signal-orange-lip: #B83200;
+  --signal-orange-tint: rgba(255, 69, 0, 0.10);
+
+  /* Funkcionalna stanja kviza */
+  --status-pass: #1F7A4C;
+  --status-pass-bg: rgba(31, 122, 76, 0.12);
+  --status-err: #C42B1C;
+  --status-err-bg: rgba(196, 43, 28, 0.12);
+
+  /* Suptilne tehničke boje za njemačke članove (der / die / das) */
+  --art-m: #1E5AA8;
+  --art-f: #B83227;
+  --art-n: #1E7A4B;
+
+  --backdrop-dim: rgba(20, 20, 20, 0.62);
+}
+
+[data-theme="dark"] {
+  --bg-grid-base: #121212;
+  --grid-line-minor: rgba(255, 255, 255, 0.028);
+  --grid-line-major: rgba(255, 255, 255, 0.06);
+
+  --chassis-bg: #161616;
+  --panel-bg: #1E1E1E;
+  --card-bg: #222222;
+  --fc-front-bg: #272726;
+  --fc-back-bg: #1B1B1A;
+  --well-bg: #111111;
+
+  --border-hairline: #2E2E2E;
+  --border-strong: #454545;
+  --screw-bg: #262626;
+  --screw-slot: #5C5C5C;
+
+  --text-primary: #E5E5E0;
+  --text-secondary: #9A9A93;
+  --text-muted: #6C6C66;
+
+  --key-bg: #252525;
+  --key-bg-hover: #2E2E2E;
+  --key-border: #3E3E3E;
+  --key-lip: #0B0B0B;
+
+  --key-dark-bg: #E5E5E0;
+  --key-dark-text: #141414;
+  --key-dark-lip: #969690;
+
+  --lcd-bg: #0D0E0D;
+  --lcd-border: #2E2E2E;
+  --lcd-text: #E5E5E0;
+  --lcd-dim: #62645F;
+
+  --dot-off: #0E0E0E;
+  --dot-off-border: #383838;
+  --led-off: #292929;
+
+  --signal-orange: #FF4500;
+  --signal-orange-lip: #AD2F00;
+  --signal-orange-tint: rgba(255, 69, 0, 0.15);
+
+  --status-pass: #38B273;
+  --status-pass-bg: rgba(56, 178, 115, 0.15);
+  --status-err: #E5534B;
+  --status-err-bg: rgba(229, 83, 75, 0.15);
+
+  --art-m: #63A4FF;
+  --art-f: #F2726F;
+  --art-n: #52C488;
+
+  --backdrop-dim: rgba(0, 0, 0, 0.78);
+}
+
+:root {
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-korean: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+
+  --radius-sharp: 2px;
+  --radius-key: 3px;
+  --radius-chassis: 4px;
+
+  --container-max: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background-color: var(--bg-grid-base);
+  /* Tehnička milimetarska mreža (24px glavna / 6px pomoćna) */
+  background-image:
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-minor) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal-orange);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.ko-script {
+  font-family: var(--font-korean);
+  word-break: keep-all;
+}

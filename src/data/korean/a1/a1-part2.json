@@ -1,0 +1,1555 @@
+{
+  "languageId": "ko",
+  "level": "A1",
+  "part": 2,
+  "modules": [
+    {
+      "id": "ko-a1-m05",
+      "code": "M_05",
+      "order": 5,
+      "title": "Obitelj, ljudi i svakodnevni predmeti",
+      "description": "Članovi obitelji, osnovne zamjenice i ključne imenice za kuću i grad.",
+      "introHr": "U korejskom se nazivi za stariju braću i sestre razlikuju ovisno o tome je li govornik muško ili žensko. Također, pokazne zamjenice (ovo, to, ono) vrlo su važne u svakodnevnom govoru.",
+      "items": [
+        {
+          "id": "m05-1",
+          "korean": "가족",
+          "romanization": "gajok",
+          "pronunciationHr": "kadžok",
+          "translationHr": "Obitelj",
+          "exampleKorean": "우리 가족은 네 명이에요.",
+          "exampleHr": "Moja (naša) obitelj ima četiri člana.",
+          "note": "Korejci često kažu 우리 (naš) umjesto 내 (moj) za obitelj i državu.",
+          "examples": [
+            {
+              "text": "우리 가족은 네 명이에요.",
+              "hr": "Moja (naša) obitelj ima četiri člana."
+            },
+            {
+              "text": "주말에 가족하고 외식해요.",
+              "hr": "Za vikend jedem vani s obitelji."
+            },
+            {
+              "text": "가족들이 다 한국에 살아요?",
+              "hr": "Živi li ti cijela obitelj u Koreji?"
+            }
+          ]
+        },
+        {
+          "id": "m05-2",
+          "korean": "어머니 / 아버지",
+          "romanization": "eomeoni / abeoji",
+          "pronunciationHr": "omoni / abodži",
+          "translationHr": "Majka / Otac",
+          "exampleKorean": "어머니는 집에 계세요.",
+          "exampleHr": "Majka je kod kuće.",
+          "note": "Neformalnije (mama/tata): 엄마 (omma) / 아빠 (appa).",
+          "examples": [
+            {
+              "text": "어머니는 집에 계세요.",
+              "hr": "Majka je kod kuće."
+            },
+            {
+              "text": "어머니는 요리를 아주 잘하세요.",
+              "hr": "Majka kuha jako dobro."
+            },
+            {
+              "text": "아버지는 매일 아침 신문을 읽으세요.",
+              "hr": "Otac svako jutro čita novine."
+            }
+          ]
+        },
+        {
+          "id": "m05-3",
+          "korean": "형 / 오빠",
+          "romanization": "hyeong / oppa",
+          "pronunciationHr": "hjong / oppa",
+          "translationHr": "Stariji brat (za muške / za ženske)",
+          "exampleKorean": "형은 대학생이에요.",
+          "exampleHr": "Stariji brat je student.",
+          "note": "Muškarci kažu 형, žene kažu 오빠. Za stariju sestru: 누나 (m) / 언니 (ž).",
+          "examples": [
+            {
+              "text": "형은 대학생이에요.",
+              "hr": "Stariji brat je student."
+            },
+            {
+              "text": "우리 형은 키가 아주 커요.",
+              "hr": "Moj stariji brat je jako visok."
+            },
+            {
+              "text": "오빠, 오늘 저녁에 집에 와요?",
+              "hr": "Brate (ženski govornik), dolaziš li večeras kući?"
+            }
+          ]
+        },
+        {
+          "id": "m05-4",
+          "korean": "동생",
+          "romanization": "dongsaeng",
+          "pronunciationHr": "tongseng",
+          "translationHr": "Mlađi brat ili mlađa sestra",
+          "exampleKorean": "남동생이 한 명 있어요.",
+          "exampleHr": "Imam jednog mlađeg brata.",
+          "note": "남동생 = mlađi brat, 여동생 = mlađa sestra.",
+          "examples": [
+            {
+              "text": "남동생이 한 명 있어요.",
+              "hr": "Imam jednog mlađeg brata."
+            },
+            {
+              "text": "제 여동생은 아직 고등학생이에요.",
+              "hr": "Moja mlađa sestra je još srednjoškolka."
+            },
+            {
+              "text": "남동생하고 자주 축구를 해요.",
+              "hr": "S mlađim bratom često igram nogomet."
+            }
+          ]
+        },
+        {
+          "id": "m05-5",
+          "korean": "친구 / 사람",
+          "romanization": "chingu / saram",
+          "pronunciationHr": "čhingu / saram",
+          "translationHr": "Prijatelj / Osoba",
+          "exampleKorean": "이 사람은 제 친구예요.",
+          "exampleHr": "Ova osoba je moj prijatelj.",
+          "note": "U Koreji je 'chingu' najčešće vršnjak (isto godište).",
+          "examples": [
+            {
+              "text": "이 사람은 제 친구예요.",
+              "hr": "Ova osoba je moj prijatelj."
+            },
+            {
+              "text": "오늘 새로운 친구를 사귀었어요.",
+              "hr": "Danas sam stekao novog prijatelja."
+            },
+            {
+              "text": "저기 서 있는 사람이 누구예요?",
+              "hr": "Tko je osoba koja stoji tamo?"
+            }
+          ]
+        },
+        {
+          "id": "m05-6",
+          "korean": "이것 / 그것 / 저것",
+          "romanization": "igeot / geugeot / jeogeot",
+          "pronunciationHr": "igot / kugot / čogot",
+          "translationHr": "Ovo / To / Ono",
+          "exampleKorean": "이것은 책이에요.",
+          "exampleHr": "Ovo je knjiga.",
+          "note": "이 (blizu mene), 그 (blizu tebe), 저 (daleko od oboje).",
+          "examples": [
+            {
+              "text": "이것은 책이에요.",
+              "hr": "Ovo je knjiga."
+            },
+            {
+              "text": "이것은 한국어 사전이에요.",
+              "hr": "Ovo je rječnik korejskog jezika."
+            },
+            {
+              "text": "저것은 뭐예요? 아주 예뻐요.",
+              "hr": "Što je ono tamo? Jako je lijepo."
+            }
+          ]
+        },
+        {
+          "id": "m05-7",
+          "korean": "집 / 방",
+          "romanization": "jip / bang",
+          "pronunciationHr": "čip / pang",
+          "translationHr": "Kuća (dom) / Soba",
+          "exampleKorean": "제 방은 작아요.",
+          "exampleHr": "Moja soba je mala.",
+          "note": "PC방 (PC bang) = internet caffe / igraonica.",
+          "examples": [
+            {
+              "text": "제 방은 작아요.",
+              "hr": "Moja soba je mala."
+            },
+            {
+              "text": "우리 집은 지하철역에서 가까워요.",
+              "hr": "Naša kuća je blizu stanice metroa."
+            },
+            {
+              "text": "제 방은 작지만 아주 깨끗해요.",
+              "hr": "Moja soba je mala, ali jako čista."
+            }
+          ]
+        },
+        {
+          "id": "m05-8",
+          "korean": "학교 / 회사",
+          "romanization": "hakgyo / hoesa",
+          "pronunciationHr": "hakkjo / hvesa",
+          "translationHr": "Škola / Tvrtka (posao)",
+          "exampleKorean": "내일 회사에 가요.",
+          "exampleHr": "Sutra idem na posao (u tvrtku).",
+          "note": "대학교 = sveučilište.",
+          "examples": [
+            {
+              "text": "내일 회사에 가요.",
+              "hr": "Sutra idem na posao (u tvrtku)."
+            },
+            {
+              "text": "회사에서 집까지 버스로 이십 분 걸려요.",
+              "hr": "Od posla do kuće autobusom treba 20 minuta."
+            },
+            {
+              "text": "내일 학교에 안 가요.",
+              "hr": "Sutra ne idem u školu."
+            }
+          ]
+        },
+        {
+          "id": "m05-9",
+          "korean": "책 / 가방 / 휴대폰",
+          "romanization": "chaek / gabang / hyudaepon",
+          "pronunciationHr": "čhek / kabang / hjudephon",
+          "translationHr": "Knjiga / Torba / Mobitel",
+          "exampleKorean": "가방 안에 휴대폰이 있어요.",
+          "exampleHr": "U torbi je mobitel.",
+          "note": "Mobitel se često kaže i 핸드폰 (handphone).",
+          "examples": [
+            {
+              "text": "가방 안에 휴대폰이 있어요.",
+              "hr": "U torbi je mobitel."
+            },
+            {
+              "text": "휴대폰을 집에 두고 왔어요.",
+              "hr": "Ostavio sam mobitel kod kuće."
+            },
+            {
+              "text": "이 가방 안에 책이 세 권 있어요.",
+              "hr": "U ovoj torbi su tri knjige."
+            }
+          ]
+        },
+        {
+          "id": "m05-10",
+          "korean": "돈 / 시간",
+          "romanization": "don / sigan",
+          "pronunciationHr": "ton / šigan",
+          "translationHr": "Novac / Vrijeme",
+          "exampleKorean": "오늘은 시간이 없어요.",
+          "exampleHr": "Danas nemam vremena.",
+          "note": "Dvije najčešće imenice u svakodnevnom govoru.",
+          "examples": [
+            {
+              "text": "오늘은 시간이 없어요.",
+              "hr": "Danas nemam vremena."
+            },
+            {
+              "text": "이번 주말에 시간 있어요?",
+              "hr": "Imaš li vremena ovaj vikend?"
+            },
+            {
+              "text": "지갑에 현금이 없어요.",
+              "hr": "Nemam gotovine u novčaniku."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-m05-1",
+          "type": "multiple_choice",
+          "question": "Što znači riječ '가방'?",
+          "options": [
+            "Knjiga",
+            "Torba",
+            "Soba",
+            "Novac"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m05-2",
+          "type": "multiple_choice",
+          "question": "Kako muškarac zove svog starijeg brata?",
+          "options": [
+            "오빠 (oppa)",
+            "형 (hyeong)",
+            "동생 (dongsaeng)",
+            "친구 (chingu)"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m05-3",
+          "type": "listening",
+          "audioText": "이것은 책이에요",
+          "question": "Poslušaj rečenicu i odaberi točan prijevod:",
+          "options": [
+            "Ovo je knjiga",
+            "Ono je torba",
+            "Moja soba je mala",
+            "Danas nemam vremena"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m05-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ova osoba je moj prijatelj'",
+          "blocks": [
+            "이",
+            "사람은",
+            "제",
+            "친구예요"
+          ],
+          "correctOrder": [
+            "이",
+            "사람은",
+            "제",
+            "친구예요"
+          ]
+        },
+        {
+          "id": "q-m05-5",
+          "type": "multiple_choice",
+          "question": "Koji izraz označava nešto što je daleko od oba sugovornika ('ono')?",
+          "options": [
+            "이것",
+            "그것",
+            "저것",
+            "우리"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-m05-6",
+          "type": "multiple_choice",
+          "question": "Kako ženska osoba zove svog starijeg brata na korejskom?",
+          "options": [
+            "형",
+            "오빠",
+            "동생",
+            "누나"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m05-7",
+          "type": "listening",
+          "audioText": "우리 집은 지하철역에서 가까워요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Moja soba je mala ali čista",
+            "Naša kuća je blizu stanice metroa",
+            "Sutra ne idem u školu",
+            "Ostavio sam mobitel kod kuće"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m05-8",
+          "type": "listening",
+          "audioText": "이번 주말에 시간 있어요?",
+          "question": "Poslušaj pitanje i odaberi značenje:",
+          "options": [
+            "Imaš li gotovine u novčaniku?",
+            "Imaš li vremena ovaj vikend?",
+            "Tko je osoba koja stoji tamo?",
+            "Što je ono tamo?"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m05-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Sutra ne idem u školu'",
+          "blocks": [
+            "내일",
+            "학교에",
+            "안",
+            "가요"
+          ],
+          "correctOrder": [
+            "내일",
+            "학교에",
+            "안",
+            "가요"
+          ]
+        },
+        {
+          "id": "q-m05-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ovo je rječnik korejskog jezika'",
+          "blocks": [
+            "이것은",
+            "한국어",
+            "사전이에요"
+          ],
+          "correctOrder": [
+            "이것은",
+            "한국어",
+            "사전이에요"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ko-a1-m06",
+      "code": "M_06",
+      "order": 6,
+      "title": "Hrana, kafić, restoran i kupovina",
+      "description": "Naručivanje, okusi, cijene i praktične fraze u restoranu i trgovini.",
+      "introHr": "U Koreji je naručivanje jednostavno: imenica + broj/brojač + 주세요 (molim vas). Kad želiš privući pažnju konobara, sasvim je pristojno glasno reći 여기요! (Ovdje!).",
+      "items": [
+        {
+          "id": "m06-1",
+          "korean": "물 / 커피 / 차",
+          "romanization": "mul / keopi / cha",
+          "pronunciationHr": "mul / khophi / čha",
+          "translationHr": "Voda / Kava / Čaj",
+          "exampleKorean": "아이스 아메리카노 한 잔 주세요.",
+          "exampleHr": "Molim jedan ledeni americano.",
+          "note": "Ledeni americano je neslužbeno nacionalno piće u Koreji.",
+          "examples": [
+            {
+              "text": "아이스 아메리카노 한 잔 주세요.",
+              "hr": "Molim jedan ledeni americano."
+            },
+            {
+              "text": "저는 커피보다 녹차를 더 좋아해요.",
+              "hr": "Više volim zeleni čaj nego kavu."
+            },
+            {
+              "text": "따뜻한 물 좀 주시겠어요?",
+              "hr": "Možete li mi dati malo tople vode?"
+            }
+          ]
+        },
+        {
+          "id": "m06-2",
+          "korean": "밥 / 고기 / 김치",
+          "romanization": "bap / gogi / gimchi",
+          "pronunciationHr": "pap / kogi / kimči",
+          "translationHr": "Riža (obrok) / Meso / Kimchi",
+          "exampleKorean": "불고기하고 밥 주세요.",
+          "exampleHr": "Molim bulgogi i rižu.",
+          "note": "고기 znači meso općenito (소고기 govedina, 돼지고기 svinjetina).",
+          "examples": [
+            {
+              "text": "불고기하고 밥 주세요.",
+              "hr": "Molim bulgogi i rižu."
+            },
+            {
+              "text": "저는 매운 김치를 잘 먹어요.",
+              "hr": "Dobro jedem (podnosim) ljuti kimchi."
+            },
+            {
+              "text": "오늘 저녁은 삼겹살 어때요?",
+              "hr": "Što kažeš na pečenu svinjetinu za večeru?"
+            }
+          ]
+        },
+        {
+          "id": "m06-3",
+          "korean": "주세요",
+          "romanization": "juseyo",
+          "pronunciationHr": "čusejo",
+          "translationHr": "Molim vas / Dajte mi",
+          "exampleKorean": "메뉴판 좀 주세요.",
+          "exampleHr": "Molim vas jelovnik.",
+          "note": "좀 (malo) čini zahtjev još mekšim i pristojnijim.",
+          "examples": [
+            {
+              "text": "메뉴판 좀 주세요.",
+              "hr": "Molim vas jelovnik."
+            },
+            {
+              "text": "비빔밥 하나하고 콜라 하나 주세요.",
+              "hr": "Molim jedan bibimbap i jednu colu."
+            },
+            {
+              "text": "메뉴판 좀 주세요.",
+              "hr": "Molim jelovnik."
+            }
+          ]
+        },
+        {
+          "id": "m06-4",
+          "korean": "여기요",
+          "romanization": "yeogiyo",
+          "pronunciationHr": "jogijo",
+          "translationHr": "Oprostite! (dozivanje konobara)",
+          "exampleKorean": "여기요, 물 좀 주세요!",
+          "exampleHr": "Oprostite, molim vas malo vode!",
+          "note": "Doslovno znači 'Ovdje!'.",
+          "examples": [
+            {
+              "text": "여기요, 물 좀 주세요!",
+              "hr": "Oprostite, molim vas malo vode!"
+            },
+            {
+              "text": "여기요, 물 좀 더 주세요!",
+              "hr": "Oprostite (konobar), molim još malo vode!"
+            },
+            {
+              "text": "여기요, 계산해 주세요.",
+              "hr": "Oprostite, molim račun."
+            }
+          ]
+        },
+        {
+          "id": "m06-5",
+          "korean": "맛있어요 / 맛없어요",
+          "romanization": "masisseoyo / maseopseoyo",
+          "pronunciationHr": "mašisojo / madopsojo",
+          "translationHr": "Ukusno je / Nije ukusno",
+          "exampleKorean": "이 김치는 정말 맛있어요.",
+          "exampleHr": "Ovaj kimchi je stvarno ukusan.",
+          "note": "맛 = okus; 있어요 = ima; 없어요 = nema.",
+          "examples": [
+            {
+              "text": "이 김치는 정말 맛있어요.",
+              "hr": "Ovaj kimchi je stvarno ukusan."
+            },
+            {
+              "text": "이 식당 떡볶이가 정말 맛있어요!",
+              "hr": "Tteokbokki u ovom restoranu je stvarno ukusan!"
+            },
+            {
+              "text": "이 과일은 조금 맛없어요.",
+              "hr": "Ovo voće nije baš ukusno."
+            }
+          ]
+        },
+        {
+          "id": "m06-6",
+          "korean": "매워요 / 달아요 / 짜요",
+          "romanization": "maewoyo / darayo / jjayo",
+          "pronunciationHr": "mevojo / tarajo / ččajo",
+          "translationHr": "Ljuto je / Slatko je / Slano je",
+          "exampleKorean": "안 매워요?",
+          "exampleHr": "Nije ljuto?",
+          "note": "Korisna fraza za restorane: 안 맵게 해 주세요 (Molim da ne bude ljuto).",
+          "examples": [
+            {
+              "text": "안 매워요?",
+              "hr": "Nije ljuto?"
+            },
+            {
+              "text": "이 음식은 안 매워요?",
+              "hr": "Nije li ova hrana ljuta?"
+            },
+            {
+              "text": "케이크가 아주 달고 부드러워요.",
+              "hr": "Torta je jako slatka i mekana."
+            }
+          ]
+        },
+        {
+          "id": "m06-7",
+          "korean": "얼마예요?",
+          "romanization": "eolmayeyo?",
+          "pronunciationHr": "olmajejo?",
+          "translationHr": "Koliko košta?",
+          "exampleKorean": "이거 얼마예요?",
+          "exampleHr": "Koliko ovo košta?",
+          "note": "이거 je skraćeni govorni oblik od 이것은.",
+          "examples": [
+            {
+              "text": "이거 얼마예요?",
+              "hr": "Koliko ovo košta?"
+            },
+            {
+              "text": "이 모자는 얼마예요?",
+              "hr": "Koliko košta ova kapa?"
+            },
+            {
+              "text": "다 합해서 얼마예요?",
+              "hr": "Koliko je sve ukupno?"
+            }
+          ]
+        },
+        {
+          "id": "m06-8",
+          "korean": "비싸요 / 싸요",
+          "romanization": "bissayo / ssayo",
+          "pronunciationHr": "pissajo / ssajo",
+          "translationHr": "Skupo je / Jeftino je",
+          "exampleKorean": "조금 비싸요.",
+          "exampleHr": "Malo je skupo.",
+          "note": "조금 = malo.",
+          "examples": [
+            {
+              "text": "조금 비싸요.",
+              "hr": "Malo je skupo."
+            },
+            {
+              "text": "이 신발은 예쁘지만 너무 비싸요.",
+              "hr": "Ove cipele su lijepe, ali su preskupe."
+            },
+            {
+              "text": "시장은 마트보다 채소가 싸요.",
+              "hr": "Na tržnici je povrće jeftinije nego u supermarketu."
+            }
+          ]
+        },
+        {
+          "id": "m06-9",
+          "korean": "카드로 계산할게요",
+          "romanization": "kadeuro gyesanhalgeyo",
+          "pronunciationHr": "khaduro kjesanhalgejo",
+          "translationHr": "Platit ću karticom",
+          "exampleKorean": "영수증 주세요.",
+          "exampleHr": "Molim vas račun.",
+          "note": "U Koreji se kartice primaju gotovo svugdje.",
+          "examples": [
+            {
+              "text": "영수증 주세요.",
+              "hr": "Molim vas račun."
+            },
+            {
+              "text": "여기 카드 결제 되나요?",
+              "hr": "Može li se ovdje platiti karticom?"
+            },
+            {
+              "text": "영수증은 괜찮아요.",
+              "hr": "Račun ne treba (u redu je)."
+            }
+          ]
+        },
+        {
+          "id": "m06-10",
+          "korean": "포장해 주세요",
+          "romanization": "pojanghae juseyo",
+          "pronunciationHr": "phodžanghe čusejo",
+          "translationHr": "Molim za van (takeout)",
+          "exampleKorean": "여기서 먹고 갈게요.",
+          "exampleHr": "Jest ću ovdje.",
+          "note": "포장 = pakiranje za van.",
+          "examples": [
+            {
+              "text": "여기서 먹고 갈게요.",
+              "hr": "Jest ću ovdje."
+            },
+            {
+              "text": "남은 음식 좀 포장해 주세요.",
+              "hr": "Molim vas zapakirajte ostatak hrane za van."
+            },
+            {
+              "text": "여기서 안 먹고 포장해 갈게요.",
+              "hr": "Neću jesti ovdje, uzet ću za van."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-m06-1",
+          "type": "multiple_choice",
+          "question": "Što znači '매워요'?",
+          "options": [
+            "Slatko je",
+            "Slano je",
+            "Ljuto je",
+            "Skupo je"
+          ],
+          "correctIndex": 2
+        },
+        {
+          "id": "q-m06-2",
+          "type": "multiple_choice",
+          "question": "Kako pitaš 'Koliko ovo košta?'",
+          "options": [
+            "이거 맛있어요?",
+            "이거 얼마예요?",
+            "이거 주세요",
+            "이거 싸요?"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m06-3",
+          "type": "listening",
+          "audioText": "포장해 주세요",
+          "question": "Poslušaj frazu i odaberi značenje:",
+          "options": [
+            "Molim vas račun",
+            "Molim za van",
+            "Platit ću karticom",
+            "Malo je skupo"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m06-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ovaj kimchi je stvarno ukusan'",
+          "blocks": [
+            "이",
+            "김치는",
+            "정말",
+            "맛있어요"
+          ],
+          "correctOrder": [
+            "이",
+            "김치는",
+            "정말",
+            "맛있어요"
+          ]
+        },
+        {
+          "id": "q-m06-5",
+          "type": "multiple_choice",
+          "question": "Koja je suprotnost od '비싸요' (skupo je)?",
+          "options": [
+            "싸요",
+            "짜요",
+            "달아요",
+            "맛없어요"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m06-6",
+          "type": "multiple_choice",
+          "question": "Što znači '포장해 주세요' u restoranu ili kafiću?",
+          "options": [
+            "Molim jelovnik",
+            "Molim zapakirajte za van",
+            "Molim račun",
+            "Platit ću karticom"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m06-7",
+          "type": "listening",
+          "audioText": "다 합해서 얼마예요?",
+          "question": "Poslušaj pitanje i odaberi prijevod:",
+          "options": [
+            "Koliko košta ova kapa?",
+            "Koliko je sve ukupno?",
+            "Može li se platiti karticom?",
+            "Nije li ova hrana ljuta?"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m06-8",
+          "type": "listening",
+          "audioText": "이 신발은 예쁘지만 너무 비싸요",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Ove cipele su lijepe, ali su preskupe",
+            "Torta je jako slatka i mekana",
+            "Molim još malo vode",
+            "Na tržnici je povrće jeftinije"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m06-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Molim jelovnik'",
+          "blocks": [
+            "메뉴판",
+            "좀",
+            "주세요"
+          ],
+          "correctOrder": [
+            "메뉴판",
+            "좀",
+            "주세요"
+          ]
+        },
+        {
+          "id": "q-m06-10",
+          "type": "sentence_build",
+          "question": "Složi pitanje: 'Koliko košta ova kapa?'",
+          "blocks": [
+            "이",
+            "모자는",
+            "얼마예요?"
+          ],
+          "correctOrder": [
+            "이",
+            "모자는",
+            "얼마예요?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ko-a1-m07",
+      "code": "M_07",
+      "order": 7,
+      "title": "Osnovni glagoli, pridjevi i sadašnje vrijeme",
+      "description": "Najčešći A1 glagoli i pridjevi te pravilo konjugacije u -아요 / -어요 / -해요.",
+      "introHr": "Svi glagoli i pridjevi u rječniku završavaju na 다 (npr. 먹다 = jesti). Da bi ih stavio u pristojno sadašnje vrijeme, makni 다 i dodaj: 1) -아요 ako je zadnji samoglasnik osnove ㅏ ili ㅗ; 2) -어요 za sve ostale samoglasnike; 3) -해요 ako glagol završava na 하다. Prošlo vrijeme koristi isto pravilo s -았어요 / -었어요 / -했어요.",
+      "items": [
+        {
+          "id": "m07-1",
+          "korean": "가다 → 가요",
+          "romanization": "gada → gayo",
+          "pronunciationHr": "kada → kajo",
+          "translationHr": "Ići → Idem/Ideš/Ide",
+          "exampleKorean": "지금 집에 가요.",
+          "exampleHr": "Sada idem kući.",
+          "note": "가 + 아요 spaja se u 가요. Prošlo: 갔어요 (išao sam).",
+          "examples": [
+            {
+              "text": "지금 집에 가요.",
+              "hr": "Sada idem kući."
+            },
+            {
+              "text": "지금 어디에 가요?",
+              "hr": "Kamo sada ideš?"
+            },
+            {
+              "text": "주말에 친구와 공원에 가요.",
+              "hr": "Za vikend idem s prijateljem u park."
+            }
+          ]
+        },
+        {
+          "id": "m07-2",
+          "korean": "오다 → 와요",
+          "romanization": "oda → wayo",
+          "pronunciationHr": "oda → vajo",
+          "translationHr": "Doći → Dolazim",
+          "exampleKorean": "친구가 집에 와요.",
+          "exampleHr": "Prijatelj dolazi kući.",
+          "note": "오 + 아요 spaja se u 와요. Prošlo: 왔어요.",
+          "examples": [
+            {
+              "text": "친구가 집에 와요.",
+              "hr": "Prijatelj dolazi kući."
+            },
+            {
+              "text": "몇 시에 집에 와요?",
+              "hr": "U koliko sati dolaziš kući?"
+            },
+            {
+              "text": "밖에 비가 많이 와요.",
+              "hr": "Vani pada jaka kiša."
+            }
+          ]
+        },
+        {
+          "id": "m07-3",
+          "korean": "먹다 → 먹어요",
+          "romanization": "meokda → meogeoyo",
+          "pronunciationHr": "mokta → mogojo",
+          "translationHr": "Jesti → Jedem",
+          "exampleKorean": "아침에 빵을 먹어요.",
+          "exampleHr": "Ujutro jedem kruh.",
+          "note": "Osnova ima ㅓ pa dobiva -어요. Prošlo: 먹었어요.",
+          "examples": [
+            {
+              "text": "아침에 빵을 먹어요.",
+              "hr": "Ujutro jedem kruh."
+            },
+            {
+              "text": "점심에 보통 뭘 먹어요?",
+              "hr": "Što obično jedeš za ručak?"
+            },
+            {
+              "text": "저는 아침을 꼭 먹어요.",
+              "hr": "Ja obavezno doručkujem."
+            }
+          ]
+        },
+        {
+          "id": "m07-4",
+          "korean": "마시다 → 마셔요",
+          "romanization": "masida → masyeoyo",
+          "pronunciationHr": "mašida → mašojo",
+          "translationHr": "Piti → Pijem",
+          "exampleKorean": "매일 커피를 마셔요.",
+          "exampleHr": "Svaki dan pijem kavu.",
+          "note": "시 + 어요 spaja se u 셔요.",
+          "examples": [
+            {
+              "text": "매일 커피를 마셔요.",
+              "hr": "Svaki dan pijem kavu."
+            },
+            {
+              "text": "하루에 커피를 두 잔 마셔요.",
+              "hr": "Dnevno pijem dvije šalice kave."
+            },
+            {
+              "text": "밤에는 커피를 안 마셔요.",
+              "hr": "Navečer ne pijem kavu."
+            }
+          ]
+        },
+        {
+          "id": "m07-5",
+          "korean": "보다 → 봐요",
+          "romanization": "boda → bwayo",
+          "pronunciationHr": "poda → pvajo",
+          "translationHr": "Gledati / Vidjeti → Gledam",
+          "exampleKorean": "주말에 영화를 봐요.",
+          "exampleHr": "Vikendom gledam filmove.",
+          "note": "보 + 아요 spaja se u 봐요.",
+          "examples": [
+            {
+              "text": "주말에 영화를 봐요.",
+              "hr": "Vikendom gledam filmove."
+            },
+            {
+              "text": "주말에 한국 드라마를 봐요.",
+              "hr": "Vikendom gledam korejske serije."
+            },
+            {
+              "text": "지금 무슨 영화를 봐요?",
+              "hr": "Koji film sada gledaš?"
+            }
+          ]
+        },
+        {
+          "id": "m07-6",
+          "korean": "하다 → 해요",
+          "romanization": "hada → haeyo",
+          "pronunciationHr": "hada → hejo",
+          "translationHr": "Raditi / Činiti → Radim",
+          "exampleKorean": "한국어를 공부해요.",
+          "exampleHr": "Učim korejski (공부하다 = učiti).",
+          "note": "Mnogi glagoli su imenica + 하다 (일하다 = raditi, 운동하다 = vježbati).",
+          "examples": [
+            {
+              "text": "한국어를 공부해요.",
+              "hr": "Učim korejski (공부하다 = učiti)."
+            },
+            {
+              "text": "매일 저녁에 삼십 분 운동해요.",
+              "hr": "Svaku večer vježbam trideset minuta."
+            },
+            {
+              "text": "지금 뭐 해요? – 숙제를 해요.",
+              "hr": "Što sada radiš? – Radim zadaću."
+            }
+          ]
+        },
+        {
+          "id": "m07-7",
+          "korean": "있다 / 없다 → 있어요 / 없어요",
+          "romanization": "itda / eopda",
+          "pronunciationHr": "itta / opta",
+          "translationHr": "Imati (postojati) / Nemati",
+          "exampleKorean": "시간이 있어요? 아니요, 없어요.",
+          "exampleHr": "Imaš li vremena? Ne, nemam.",
+          "note": "Koristi se i za lokaciju: 집에 있어요 (Kod kuće sam).",
+          "examples": [
+            {
+              "text": "시간이 있어요? 아니요, 없어요.",
+              "hr": "Imaš li vremena? Ne, nemam."
+            },
+            {
+              "text": "근처에 약국이 있어요?",
+              "hr": "Ima li u blizini ljekarna?"
+            },
+            {
+              "text": "오늘은 시간이 없어서 못 가요.",
+              "hr": "Danas nemam vremena pa ne mogu ići."
+            }
+          ]
+        },
+        {
+          "id": "m07-8",
+          "korean": "좋다 → 좋아요",
+          "romanization": "jota → joayo",
+          "pronunciationHr": "čotha → čoajo",
+          "translationHr": "Biti dobar / Sviđati se",
+          "exampleKorean": "오늘 날씨가 아주 좋아요.",
+          "exampleHr": "Danas je vrijeme jako lijepo.",
+          "note": "U korejskom se pridjevi konjugiraju isto kao glagoli!",
+          "examples": [
+            {
+              "text": "오늘 날씨가 아주 좋아요.",
+              "hr": "Danas je vrijeme jako lijepo."
+            },
+            {
+              "text": "오늘 날씨가 정말 좋아요!",
+              "hr": "Danas je vrijeme stvarno lijepo!"
+            },
+            {
+              "text": "이 노래가 아주 좋아요.",
+              "hr": "Ova pjesma je jako dobra."
+            }
+          ]
+        },
+        {
+          "id": "m07-9",
+          "korean": "크다 / 작다 → 커요 / 작아요",
+          "romanization": "keuda / jakda",
+          "pronunciationHr": "khuda / čakta",
+          "translationHr": "Biti velik / Biti malen",
+          "exampleKorean": "이 커피는 커요.",
+          "exampleHr": "Ova kava je velika.",
+          "note": "크다 gubi 'ㅡ' ispred 어요 pa postaje 커요.",
+          "examples": [
+            {
+              "text": "이 커피는 커요.",
+              "hr": "Ova kava je velika."
+            },
+            {
+              "text": "이 옷은 저한테 조금 작아요.",
+              "hr": "Ova odjeća mi je malo premala."
+            },
+            {
+              "text": "서울은 정말 큰 도시예요.",
+              "hr": "Seul je stvarno velik grad."
+            }
+          ]
+        },
+        {
+          "id": "m07-10",
+          "korean": "자다 / 사다 → 자요 / 사요",
+          "romanization": "jada / sada",
+          "pronunciationHr": "čada / sada",
+          "translationHr": "Spavati / Kupiti",
+          "exampleKorean": "어제 새 가방을 샀어요.",
+          "exampleHr": "Jučer sam kupio/kupila novu torbu.",
+          "note": "샀어요 je prošlo vrijeme od 사다 (kupiti).",
+          "examples": [
+            {
+              "text": "어제 새 가방을 샀어요.",
+              "hr": "Jučer sam kupio/kupila novu torbu."
+            },
+            {
+              "text": "어젯밤에 몇 시에 잤어요?",
+              "hr": "U koliko sati si sinoć legao spavati?"
+            },
+            {
+              "text": "마트에서 과일과 우유를 사요.",
+              "hr": "U supermarketu kupujem voće i mlijeko."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-m07-1",
+          "type": "multiple_choice",
+          "question": "Kako glasi pristojno sadašnje vrijeme glagola '먹다' (jesti)?",
+          "options": [
+            "먹아요",
+            "먹어요",
+            "먹해요",
+            "먹요"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-2",
+          "type": "multiple_choice",
+          "question": "Što znači '공부해요'?",
+          "options": [
+            "Spavam",
+            "Učim",
+            "Kupujem",
+            "Dolazim"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-3",
+          "type": "listening",
+          "audioText": "어제 새 가방을 샀어요",
+          "question": "Poslušaj rečenicu u prošlom vremenu i odaberi prijevod:",
+          "options": [
+            "Sutra idem u školu",
+            "Jučer sam kupio novu torbu",
+            "Svaki dan pijem kavu",
+            "Vikendom gledam filmove"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Sada idem kući'",
+          "blocks": [
+            "지금",
+            "집에",
+            "가요"
+          ],
+          "correctOrder": [
+            "지금",
+            "집에",
+            "가요"
+          ]
+        },
+        {
+          "id": "q-m07-5",
+          "type": "multiple_choice",
+          "question": "Koji je točan oblik sadašnjeg vremena za '보다' (gledati)?",
+          "options": [
+            "보어요",
+            "봐요",
+            "보해요",
+            "바요"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-6",
+          "type": "multiple_choice",
+          "question": "Kako glasi sadašnje vrijeme glagola '마시다' (piti)?",
+          "options": [
+            "마시아요",
+            "마셔요",
+            "마시어요",
+            "마사요"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-7",
+          "type": "listening",
+          "audioText": "밖에 비가 많이 와요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Vani pada jaka kiša",
+            "Danas je vrijeme jako lijepo",
+            "Navečer ne pijem kavu",
+            "Vikendom gledam korejske serije"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m07-8",
+          "type": "listening",
+          "audioText": "근처에 약국이 있어요?",
+          "question": "Poslušaj pitanje i odaberi značenje:",
+          "options": [
+            "Kamo sada ideš?",
+            "Ima li u blizini ljekarna?",
+            "U koliko sati dolaziš kući?",
+            "Koji film sada gledaš?"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m07-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Navečer ne pijem kavu'",
+          "blocks": [
+            "밤에는",
+            "커피를",
+            "안",
+            "마셔요"
+          ],
+          "correctOrder": [
+            "밤에는",
+            "커피를",
+            "안",
+            "마셔요"
+          ]
+        },
+        {
+          "id": "q-m07-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Seul je stvarno velik grad'",
+          "blocks": [
+            "서울은",
+            "정말",
+            "큰",
+            "도시예요"
+          ],
+          "correctOrder": [
+            "서울은",
+            "정말",
+            "큰",
+            "도시예요"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ko-a1-m08",
+      "code": "M_08",
+      "order": 8,
+      "title": "Ključna A1 gramatika (Čestice, pitanja i negacija)",
+      "description": "Red riječi SOV, čestice teme/subjekta/objekta/lokacije, upitne riječi i negacija.",
+      "introHr": "Korejska rečenica uvijek završava glagolom ili pridjevom (Subjekt – Objekt – Glagol). Ulogu svake imenice u rečenici određuju kratke čestice koje se lijepe na njezin kraj (bez razmaka).",
+      "items": [
+        {
+          "id": "m08-1",
+          "korean": "은 / 는",
+          "romanization": "eun / neun",
+          "pronunciationHr": "un / nun",
+          "translationHr": "Čestica teme ('što se tiče...')",
+          "exampleKorean": "저는 학생이에요.",
+          "exampleHr": "Ja sam student.",
+          "note": "은 nakon suglasnika (학생은), 는 nakon samoglasnika (저는).",
+          "examples": [
+            {
+              "text": "저는 학생이에요.",
+              "hr": "Ja sam student."
+            },
+            {
+              "text": "저는 크로아티아 사람이에요.",
+              "hr": "Ja sam Hrvat / iz Hrvatske."
+            },
+            {
+              "text": "고양이는 좋아하지만 개는 무서워요.",
+              "hr": "Mačke volim, ali pasa se bojim."
+            }
+          ]
+        },
+        {
+          "id": "m08-2",
+          "korean": "이 / 가",
+          "romanization": "i / ga",
+          "pronunciationHr": "i / ka",
+          "translationHr": "Čestica subjekta (tko/što)",
+          "exampleKorean": "날씨가 좋아요.",
+          "exampleHr": "Vrijeme je lijepo.",
+          "note": "이 nakon suglasnika (책이), 가 nakon samoglasnika (날씨가).",
+          "examples": [
+            {
+              "text": "날씨가 좋아요.",
+              "hr": "Vrijeme je lijepo."
+            },
+            {
+              "text": "오늘 바람이 많이 불어요.",
+              "hr": "Danas jako puše vjetar."
+            },
+            {
+              "text": "누가 이 케이크를 만들었어요?",
+              "hr": "Tko je napravio ovu tortu?"
+            }
+          ]
+        },
+        {
+          "id": "m08-3",
+          "korean": "을 / 를",
+          "romanization": "eul / reul",
+          "pronunciationHr": "ul / rul",
+          "translationHr": "Čestica objekta (koga/što)",
+          "exampleKorean": "저는 한국어를 배워요.",
+          "exampleHr": "Ja učim korejski.",
+          "note": "을 nakon suglasnika (밥을), 를 nakon samoglasnika (커피를).",
+          "examples": [
+            {
+              "text": "저는 한국어를 배워요.",
+              "hr": "Ja učim korejski."
+            },
+            {
+              "text": "저는 한국 음악을 자주 들어요.",
+              "hr": "Često slušam korejsku glazbu."
+            },
+            {
+              "text": "지금 무슨 책을 읽고 있어요?",
+              "hr": "Koju knjigu sada čitaš?"
+            }
+          ]
+        },
+        {
+          "id": "m08-4",
+          "korean": "에",
+          "romanization": "e",
+          "pronunciationHr": "e",
+          "translationHr": "U / Na / Prema (odredište, vrijeme, statična lokacija)",
+          "exampleKorean": "학교에 가요. / 일곱 시에 일어나요.",
+          "exampleHr": "Idem u školu. / Budim se u 7 sati.",
+          "note": "Koristi se uz glagole kretanja (가다, 오다), postojanja (있다) i za vrijeme.",
+          "examples": [
+            {
+              "text": "학교에 가요. / 일곱 시에 일어나요.",
+              "hr": "Idem u školu. / Budim se u 7 sati."
+            },
+            {
+              "text": "책상 위에 노트북이 있어요.",
+              "hr": "Na radnom stolu je laptop."
+            },
+            {
+              "text": "토요일 오후 세 시에 만나요.",
+              "hr": "Nalazimo se u subotu u tri popodne."
+            }
+          ]
+        },
+        {
+          "id": "m08-5",
+          "korean": "에서",
+          "romanization": "eseo",
+          "pronunciationHr": "eso",
+          "translationHr": "U / Na (mjesto radnje) ili 'Iz'",
+          "exampleKorean": "카페에서 커피를 마셔요.",
+          "exampleHr": "Pijem kavu u kafiću.",
+          "note": "Razlika: 집에 있어요 (statično: kod kuće sam) vs 집에서 공부해요 (radnja: učim kod kuće).",
+          "examples": [
+            {
+              "text": "카페에서 커피를 마셔요.",
+              "hr": "Pijem kavu u kafiću."
+            },
+            {
+              "text": "도서관에서 친구와 같이 공부해요.",
+              "hr": "U knjižnici učim zajedno s prijateljem."
+            },
+            {
+              "text": "어느 나라에서 오셨어요?",
+              "hr": "Iz koje zemlje dolazite?"
+            }
+          ]
+        },
+        {
+          "id": "m08-6",
+          "korean": "하고 / 와 / 과",
+          "romanization": "hago / wa / gwa",
+          "pronunciationHr": "hago / va / kva",
+          "translationHr": "I / S (povezivanje imenica)",
+          "exampleKorean": "친구하고 같이 영화를 봐요.",
+          "exampleHr": "Gledam film zajedno s prijateljem.",
+          "note": "하고 je najčešći u govoru i ne ovisi o tome završava li riječ na suglasnik ili samoglasnik.",
+          "examples": [
+            {
+              "text": "친구하고 같이 영화를 봐요.",
+              "hr": "Gledam film zajedno s prijateljem."
+            },
+            {
+              "text": "빵하고 우유를 샀어요.",
+              "hr": "Kupio sam kruh i mlijeko."
+            },
+            {
+              "text": "친구와 함께 부산에 가요.",
+              "hr": "S prijateljem idem u Busan."
+            }
+          ]
+        },
+        {
+          "id": "m08-7",
+          "korean": "뭐 / 어디 / 언제",
+          "romanization": "mwo / eodi / eonje",
+          "pronunciationHr": "mvo / odi / ondže",
+          "translationHr": "Što / Gdje / Kada",
+          "exampleKorean": "어디에 가요?",
+          "exampleHr": "Kamo ideš?",
+          "note": "U korejskom upitna rečenica ima isti red riječi kao izjavna, samo se intonacija podigne na kraju.",
+          "examples": [
+            {
+              "text": "어디에 가요?",
+              "hr": "Kamo ideš?"
+            },
+            {
+              "text": "언제 한국에 갈 거예요?",
+              "hr": "Kada ćeš ići u Koreju?"
+            },
+            {
+              "text": "가장 가까운 지하철역이 어디예요?",
+              "hr": "Gdje je najbliža stanica metroa?"
+            }
+          ]
+        },
+        {
+          "id": "m08-8",
+          "korean": "누구 / 왜 / 어떻게",
+          "romanization": "nugu / wae / eotteoke",
+          "pronunciationHr": "nugu / ve / otokhe",
+          "translationHr": "Tko / Zašto / Kako",
+          "exampleKorean": "이 사람은 누구예요?",
+          "exampleHr": "Tko je ova osoba?",
+          "note": "누구 + 가 (subjekt) skraćuje se u 누가.",
+          "examples": [
+            {
+              "text": "이 사람은 누구예요?",
+              "hr": "Tko je ova osoba?"
+            },
+            {
+              "text": "왜 한국어를 배우고 싶어요?",
+              "hr": "Zašto želiš učiti korejski?"
+            },
+            {
+              "text": "시청에 어떻게 가요?",
+              "hr": "Kako se dolazi do gradske vijećnice?"
+            }
+          ]
+        },
+        {
+          "id": "m08-9",
+          "korean": "안 + glagol/pridjev",
+          "romanization": "an",
+          "pronunciationHr": "an",
+          "translationHr": "Ne (negacija radnje ili stanja)",
+          "exampleKorean": "저는 고기를 안 먹어요.",
+          "exampleHr": "Ja ne jedem meso.",
+          "note": "Kod 하다 glagola, 안 ide ispred 하다: 공부 안 해요 (Ne učim).",
+          "examples": [
+            {
+              "text": "저는 고기를 안 먹어요.",
+              "hr": "Ja ne jedem meso."
+            },
+            {
+              "text": "오늘은 커피를 안 마셔요.",
+              "hr": "Danas ne pijem kavu."
+            },
+            {
+              "text": "이 문제는 안 어려워요.",
+              "hr": "Ovaj zadatak nije težak."
+            }
+          ]
+        },
+        {
+          "id": "m08-10",
+          "korean": "이/가 아니에요",
+          "romanization": "i/ga anieyo",
+          "pronunciationHr": "i/ka anijejo",
+          "translationHr": "Nije / Nisam (negacija imenice)",
+          "exampleKorean": "저는 학생이 아니에요.",
+          "exampleHr": "Ja nisam student.",
+          "note": "Negacija od 이에요/예요 (biti).",
+          "examples": [
+            {
+              "text": "저는 학생이 아니에요.",
+              "hr": "Ja nisam student."
+            },
+            {
+              "text": "저는 선생님이 아니에요. 학생이에요.",
+              "hr": "Ja nisam učitelj. Student sam."
+            },
+            {
+              "text": "이것은 제 가방이 아니에요.",
+              "hr": "Ovo nije moja torba."
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q-m08-1",
+          "type": "multiple_choice",
+          "question": "Koju česticu koristiš za mjesto gdje se odvija neka AKTIVNOST (npr. 'Pijem kavu u kafiću')?",
+          "options": [
+            "에",
+            "에서",
+            "을/를",
+            "은/는"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m08-2",
+          "type": "multiple_choice",
+          "question": "Kako kažeš 'Ja ne jedem meso'?",
+          "options": [
+            "저는 고기를 먹어요 안",
+            "저는 고기를 안 먹어요",
+            "저는 고기가 아니에요",
+            "안 저는 고기를 먹어요"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m08-3",
+          "type": "listening",
+          "audioText": "어디에 가요?",
+          "question": "Što znači pitanje koje si čuo/čula?",
+          "options": [
+            "Što jedeš?",
+            "Kamo ideš?",
+            "Kada dolaziš?",
+            "Tko je ovo?"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m08-4",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Pijem kavu u kafiću'",
+          "blocks": [
+            "카페에서",
+            "커피를",
+            "마셔요"
+          ],
+          "correctOrder": [
+            "카페에서",
+            "커피를",
+            "마셔요"
+          ]
+        },
+        {
+          "id": "q-m08-5",
+          "type": "multiple_choice",
+          "question": "Što znači rečenica '저는 학생이 아니에요'?",
+          "options": [
+            "Ja sam student",
+            "Ja nisam student",
+            "On je moj prijatelj",
+            "Idem u školu"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m08-6",
+          "type": "multiple_choice",
+          "question": "Koja čestica označava mjesto GDJE SE ODVIJA RADNJA (npr. 'učim u knjižnici')?",
+          "options": [
+            "에",
+            "에서",
+            "을",
+            "은"
+          ],
+          "correctIndex": 1
+        },
+        {
+          "id": "q-m08-7",
+          "type": "listening",
+          "audioText": "이것은 제 가방이 아니에요",
+          "question": "Poslušaj rečenicu i odaberi prijevod:",
+          "options": [
+            "Ovo nije moja torba",
+            "Ja nisam učitelj",
+            "Ovaj zadatak nije težak",
+            "Kupio sam kruh i mlijeko"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m08-8",
+          "type": "listening",
+          "audioText": "저는 한국 음악을 자주 들어요",
+          "question": "Poslušaj rečenicu i odaberi značenje:",
+          "options": [
+            "Često slušam korejsku glazbu",
+            "Danas jako puše vjetar",
+            "Kada ćeš ići u Koreju?",
+            "S prijateljem idem u Busan"
+          ],
+          "correctIndex": 0
+        },
+        {
+          "id": "q-m08-9",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Kupio sam kruh i mlijeko'",
+          "blocks": [
+            "빵하고",
+            "우유를",
+            "샀어요"
+          ],
+          "correctOrder": [
+            "빵하고",
+            "우유를",
+            "샀어요"
+          ]
+        },
+        {
+          "id": "q-m08-10",
+          "type": "sentence_build",
+          "question": "Složi rečenicu: 'Ovaj zadatak nije težak'",
+          "blocks": [
+            "이",
+            "문제는",
+            "안",
+            "어려워요"
+          ],
+          "correctOrder": [
+            "이",
+            "문제는",
+            "안",
+            "어려워요"
+          ]
+        }
+      ]
+    }
+  ]
+}
