@@ -1,6 +1,6 @@
 {
-  "buildCommand": "",
-  "outputDirectory": ".",
+  "buildCommand": "mkdir -p dist && cp -r index.html sw.js src public dist/",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/(.*)",
