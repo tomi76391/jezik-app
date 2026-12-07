@@ -25,6 +25,8 @@
       sysHeader: 'SYS // KOREAN',
       dialoguesPath: './src/data/korean/dialogues.json',
       dialoguesRegistryKey: 'ko-dialogues',
+      vocabPacksPath: './src/data/korean/vocab-packs.json',
+      vocabPacksRegistryKey: 'ko-vocab-packs',
       descriptionHr: 'Potpuni instrument za učenje korejskog jezika (A1, A2 i B1) s kratkim razgovorima, karticama, rječnikom i dnevnim miksom.',
       levels: [
         {

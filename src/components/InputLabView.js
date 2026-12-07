@@ -136,41 +136,47 @@
   /**
    * Izvlači kratke korejske riječi iz A1 i A2 za vježbu pisanja u WRITE_PAD-u.
    */
-  function extractKoreanWords(coursesByLevel, levelId) {
+  function extractKoreanWords(coursesByLevel, levelId, vocabPacks = []) {
     const course = coursesByLevel && coursesByLevel[levelId];
-    if (!course) return [];
     const out = [];
     const seen = new Set();
 
-    (course.modules || []).forEach((mod) => {
-      (mod.items || []).forEach((item) => {
-        const rawKo = String(item.korean || '');
-        const rawHr = String(item.translationHr || '');
-        const koParts = rawKo.split('/').map((s) => s.trim()).filter(Boolean);
-        const hrParts = rawHr.split('/').map((s) => s.trim()).filter(Boolean);
+    function processKoItem(moduleCode, item) {
+      const rawKo = String(item.korean || item.word || '');
+      const rawHr = String(item.translationHr || '');
+      const koParts = rawKo.split('/').map((s) => s.trim()).filter(Boolean);
+      const hrParts = rawHr.split('/').map((s) => s.trim()).filter(Boolean);
 
-        koParts.forEach((part, idx) => {
-          // Očisti zagrade i strelice te zadrži čisti Hangul
-          let clean = part.replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, '').trim();
-          if (/[→~+]/.test(clean)) return;
-          clean = clean.replace(/[^가-힣\s]/g, '').replace(/\s+/g, ' ').trim();
-          // Samo kratke riječi/izrazi (1 do 5 Hangul slogova) prikladni za pisanje na platnu
-          const hangulOnly = clean.replace(/\s/g, '');
-          if (!hangulOnly || hangulOnly.length < 1 || hangulOnly.length > 5) return;
-          if (seen.has(clean)) return;
-          seen.add(clean);
+      koParts.forEach((part, idx) => {
+        let clean = part.replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]/g, '').trim();
+        if (/[→~+]/.test(clean)) return;
+        clean = clean.replace(/[^가-힣\s]/g, '').replace(/\s+/g, ' ').trim();
+        const hangulOnly = clean.replace(/\s/g, '');
+        if (!hangulOnly || hangulOnly.length < 1 || hangulOnly.length > 5) return;
+        if (seen.has(clean)) return;
+        seen.add(clean);
 
-          const hr = (hrParts.length === koParts.length && hrParts[idx]) ? hrParts[idx] : rawHr;
-          out.push({
-            char: clean,
-            hr,
-            romanization: item.romanization || '',
-            pronunciationHr: item.pronunciationHr || item.romanization || '',
-            audioKey: `${item.id}_word`,
-            moduleCode: mod.code
-          });
+        const hr = (hrParts.length === koParts.length && hrParts[idx]) ? hrParts[idx] : rawHr;
+        out.push({
+          char: clean,
+          hr,
+          romanization: item.romanization || '',
+          pronunciationHr: item.pronunciationHr || item.romanization || '',
+          audioKey: `${item.id}_word`,
+          moduleCode
         });
       });
+    }
+
+    if (course) {
+      (course.modules || []).forEach((mod) => {
+        (mod.items || []).forEach((item) => processKoItem(mod.code, item));
+      });
+    }
+
+    (vocabPacks || []).forEach((vp) => {
+      if (!vp || (vp.level || 'A1') !== levelId) return;
+      processKoItem(`VP_${levelId}`, vp);
     });
 
     return out;
@@ -424,13 +430,13 @@
      2. KOREJSKI TRENING: WRITE_PAD ([ VJEŽBA ] & [ DIKTAT ])
      ======================================================================== */
   function renderKoreanWritePad(container, props) {
-    const { coursesByLevel, onPlayAudio, onStopAudio, onBackToDashboard } = props;
+    const { coursesByLevel, vocabPacks = [], onPlayAudio, onStopAudio, onBackToDashboard } = props;
 
     cleanupInputLabListeners();
 
-    const wordsA1 = extractKoreanWords(coursesByLevel, 'A1');
-    const wordsA2 = extractKoreanWords(coursesByLevel, 'A2');
-    const wordsB1 = extractKoreanWords(coursesByLevel, 'B1');
+    const wordsA1 = extractKoreanWords(coursesByLevel, 'A1', vocabPacks);
+    const wordsA2 = extractKoreanWords(coursesByLevel, 'A2', vocabPacks);
+    const wordsB1 = extractKoreanWords(coursesByLevel, 'B1', vocabPacks);
 
     let labMode = 'practice'; // 'practice' (VJEŽBA) | 'dictation' (DIKTAT)
     let contentFilter = 'letters'; // 'letters' | 'a1' | 'a2' | 'b1'

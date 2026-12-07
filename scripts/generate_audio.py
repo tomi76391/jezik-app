@@ -348,6 +348,27 @@ def collect_audio_jobs(ko_dir: pathlib.Path, out_dir: pathlib.Path):
                 if l_text:
                     jobs.append((f"de/{line_id}.mp3", de_out_dir / f"{line_id}.mp3", l_text, voice))
 
+    ko_vp_path = ko_dir / "vocab-packs.json"
+    if ko_vp_path.exists():
+        ko_vp_data = json.loads(ko_vp_path.read_text(encoding="utf-8"))
+        ko_vp_items = ko_vp_data if isinstance(ko_vp_data, list) else ko_vp_data.get("items", [])
+        (ko_dir / "vocab-packs.js").write_text(
+            "(function (global) {\n  'use strict';\n  global.KorakData = global.KorakData || {};\n"
+            + "  global.KorakData.vocabPacks = global.KorakData.vocabPacks || {};\n"
+            + "  global.KorakData.vocabPacks['ko-vocab-packs'] = "
+            + json.dumps(ko_vp_items, ensure_ascii=False, indent=2)
+            + ";\n})(window);\n",
+            encoding="utf-8",
+        )
+        for vp in ko_vp_items:
+            vp_id = vp["id"]
+            w_text = clean_korean_text(vp.get("word", ""))
+            if w_text:
+                jobs.append((f"{vp_id}_word.mp3", out_dir / f"{vp_id}_word.mp3", w_text, VOICE_FEMALE))
+            e_text = clean_korean_text(vp.get("example", ""))
+            if e_text:
+                jobs.append((f"{vp_id}_example.mp3", out_dir / f"{vp_id}_example.mp3", e_text, VOICE_FEMALE))
+
     de_vp_path = de_dir / "vocab-packs.json"
     if de_vp_path.exists():
         de_vp_data = json.loads(de_vp_path.read_text(encoding="utf-8"))

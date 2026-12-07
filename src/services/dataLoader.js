@@ -8,7 +8,7 @@
   const cache = {};
   const dialoguesCache = {};
   const vocabPacksCache = {};
-  const ASSET_VER = '20261207c';
+  const ASSET_VER = '20261207d';
 
   function withVer(url) {
     return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VER}`;
@@ -134,15 +134,25 @@
       const lang = this.getLanguageById(langId);
 
       function normalizePackItems(rawList) {
-        return (rawList || []).map((it) => Object.assign({}, it, {
-          german: it.german || it.word || '',
-          meta: it.meta || it.topic || 'VOCAB_PACK',
-          exampleGerman: it.exampleGerman || it.example || '',
-          examples: Array.isArray(it.examples) && it.examples.length
-            ? it.examples
-            : (it.example ? [{ text: it.example, hr: it.exampleHr || '' }] : []),
-          isVocabPack: true
-        }));
+        const isKo = langId === 'ko';
+        return (rawList || []).map((it) => {
+          const base = {
+            meta: it.meta || it.topic || 'VOCAB_PACK',
+            examples: Array.isArray(it.examples) && it.examples.length
+              ? it.examples
+              : (it.example ? [{ text: it.example, hr: it.exampleHr || '' }] : []),
+            isVocabPack: true
+          };
+          if (isKo) {
+            base.korean = it.korean || it.word || '';
+            base.romanization = it.romanization || it.topic || '';
+            base.exampleKorean = it.exampleKorean || it.example || '';
+          } else {
+            base.german = it.german || it.word || '';
+            base.exampleGerman = it.exampleGerman || it.example || '';
+          }
+          return Object.assign({}, it, base);
+        });
       }
 
       if (lang && lang.vocabPacksPath && global.location.protocol !== 'file:') {
