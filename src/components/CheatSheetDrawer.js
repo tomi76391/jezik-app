@@ -443,7 +443,7 @@
                 <span class="hw-led is-on"></span>
                 <span>${shortLang} // GRAMMAR_REF</span>
               </div>
-              <button type="button" class="hw-key hw-key--sm" data-action="ref-close" aria-label="Zatvori šalabahter">
+              <button type="button" class="hw-key hw-key--sm ref-close-btn" data-action="ref-close" aria-label="Zatvori šalabahter">
                 ${Icons.close}
                 <span>ZATVORI</span>
               </button>
@@ -468,7 +468,20 @@
       }
 
       const closeBtn = container.querySelector('[data-action="ref-close"]');
-      if (closeBtn) closeBtn.addEventListener('click', onClose);
+      if (closeBtn) {
+        let closedHandled = false;
+        const triggerClose = (e) => {
+          if (closedHandled) return;
+          closedHandled = true;
+          if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          onClose();
+        };
+        closeBtn.addEventListener('touchend', triggerClose, { passive: false });
+        closeBtn.addEventListener('click', triggerClose);
+      }
 
       container.querySelectorAll('[data-ref-tab]').forEach((btn) => {
         btn.addEventListener('click', () => {

@@ -7,7 +7,7 @@
 
   const cache = {};
   const dialoguesCache = {};
-  const ASSET_VER = '20261207a';
+  const ASSET_VER = '20261207b';
 
   function withVer(url) {
     return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VER}`;

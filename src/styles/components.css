@@ -1627,7 +1627,7 @@
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: 900;
   background-color: var(--backdrop-dim);
   display: flex;
   justify-content: flex-end;
@@ -1643,7 +1643,7 @@
   border-left: 2px solid var(--border-strong);
   display: flex;
   flex-direction: column;
-  padding: 18px 18px 20px;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
   overflow: hidden;
   animation: refSlideIn 180ms cubic-bezier(0.22, 0.88, 0.36, 1);
 }
@@ -1660,13 +1660,26 @@
 }
 
 .ref-drawer-head {
+  position: relative;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding-top: 4px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
+}
+
+.ref-close-btn {
+  position: relative;
+  z-index: 1000;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ref-tabs-bar {
@@ -1774,7 +1787,21 @@
   .ref-drawer {
     max-width: 100%;
     border-left: none;
-    padding: 14px 12px 18px;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  }
+
+  .lesson-nav-bar {
+    position: relative;
+    z-index: 20;
+    padding-top: 4px;
+  }
+
+  .lesson-nav-bar > .hw-key:first-child {
+    position: relative;
+    z-index: 1000;
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
   }
 
   .ref-table {
