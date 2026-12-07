@@ -460,7 +460,7 @@
       };
     },
 
-    getSrsStatsForCourses(coursesByLevel, nowTs) {
+    getSrsStatsForCourses(coursesByLevel, nowTs, vocabPacks = []) {
       const now = typeof nowTs === 'number' ? nowTs : Date.now();
       const srsMap = readSrsRoot();
       let totalItems = 0;
@@ -470,40 +470,54 @@
       let matureCount = 0;
       let nextDueAt = null;
       const byLevel = {};
+      const countedIds = new Set();
+
+      function countItem(lvlId, itemId) {
+        if (!itemId || countedIds.has(itemId)) return;
+        countedIds.add(itemId);
+        if (!byLevel[lvlId]) {
+          byLevel[lvlId] = { total: 0, due: 0, fresh: 0, learning: 0, mature: 0 };
+        }
+        const lvlStat = byLevel[lvlId];
+        totalItems += 1;
+        lvlStat.total += 1;
+        const entry = srsMap[itemId];
+        if (!entry) {
+          newCount += 1;
+          lvlStat.fresh += 1;
+        } else {
+          const nextRev = Number(entry.nextReview) || 0;
+          const interval = Number(entry.interval) || 0;
+          if (nextRev <= now) {
+            dueCount += 1;
+            lvlStat.due += 1;
+          } else if (nextDueAt === null || nextRev < nextDueAt) {
+            nextDueAt = nextRev;
+          }
+          if (interval >= 7) {
+            matureCount += 1;
+            lvlStat.mature += 1;
+          } else {
+            learningCount += 1;
+            lvlStat.learning += 1;
+          }
+        }
+      }
 
       Object.keys(coursesByLevel || {}).forEach((lvlId) => {
         const course = coursesByLevel[lvlId];
-        const lvlStat = { total: 0, due: 0, fresh: 0, learning: 0, mature: 0 };
+        if (!byLevel[lvlId]) {
+          byLevel[lvlId] = { total: 0, due: 0, fresh: 0, learning: 0, mature: 0 };
+        }
         if (course && Array.isArray(course.modules)) {
           course.modules.forEach((mod) => {
-            (mod.items || []).forEach((item) => {
-              totalItems += 1;
-              lvlStat.total += 1;
-              const entry = srsMap[item.id];
-              if (!entry) {
-                newCount += 1;
-                lvlStat.fresh += 1;
-              } else {
-                const nextRev = Number(entry.nextReview) || 0;
-                const interval = Number(entry.interval) || 0;
-                if (nextRev <= now) {
-                  dueCount += 1;
-                  lvlStat.due += 1;
-                } else if (nextDueAt === null || nextRev < nextDueAt) {
-                  nextDueAt = nextRev;
-                }
-                if (interval >= 7) {
-                  matureCount += 1;
-                  lvlStat.mature += 1;
-                } else {
-                  learningCount += 1;
-                  lvlStat.learning += 1;
-                }
-              }
-            });
+            (mod.items || []).forEach((item) => countItem(lvlId, item.id));
           });
         }
-        byLevel[lvlId] = lvlStat;
+      });
+
+      (vocabPacks || []).forEach((vp) => {
+        if (vp && vp.id) countItem(vp.level || 'A1', vp.id);
       });
 
       return {

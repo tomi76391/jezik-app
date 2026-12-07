@@ -19,10 +19,12 @@
     progress: storage.getProgress(initialSettings.selectedLanguageId),
     coursesByLevel: {},
     dialogues: [],
+    vocabPacks: [],
     activeView: 'dashboard', // 'dashboard' | 'lesson' | 'daily_mix' | 'lexicon' | 'dialogues' | 'flashcards' | 'settings'
     activeModuleId: null,
     activeTab: 'review',
     flashcardsInitialSource: null,
+    flashcardsInitialModule: null,
     refOpen: false,
     toastTimer: null
   };
@@ -134,6 +136,7 @@
       state.activeView = 'flashcards';
       state.activeModuleId = null;
       state.flashcardsInitialSource = null;
+      state.flashcardsInitialModule = null;
       global.location.hash = 'flashcards';
     } else if (tabId === 'dialogues') {
       state.activeView = 'dialogues';
@@ -211,10 +214,29 @@
   function navigateToSrsReview() {
     speech.stop();
     if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
+    if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
     state.activeView = 'flashcards';
     state.activeModuleId = null;
-    const srsStats = storage.getSrsStatsForCourses(state.coursesByLevel);
+    const srsStats = storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks);
     state.flashcardsInitialSource = srsStats.dueCount > 0 ? 'srs_due' : 'new';
+    state.flashcardsInitialModule = null;
+    global.location.hash = 'flashcards';
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+    renderHeader();
+    renderMain();
+  }
+
+  function navigateToVocabPackCards(levelId) {
+    speech.stop();
+    if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
+    if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+    if (levelId && levelId !== state.settings.selectedLevelId && state.coursesByLevel[levelId]) {
+      state.settings = storage.updateSettings({ selectedLevelId: levelId });
+    }
+    state.activeView = 'flashcards';
+    state.activeModuleId = null;
+    state.flashcardsInitialSource = 'all';
+    state.flashcardsInitialModule = '__vocab_packs__';
     global.location.hash = 'flashcards';
     global.scrollTo({ top: 0, behavior: 'smooth' });
     renderHeader();
@@ -230,6 +252,9 @@
           if (it && it.id) ids.push(it.id);
         });
       });
+    });
+    (state.vocabPacks || []).forEach((vp) => {
+      if (vp && vp.id) ids.push(vp.id);
     });
     return ids;
   }
@@ -393,12 +418,16 @@
 
     if (state.activeView === 'flashcards') {
       const initSrc = state.flashcardsInitialSource;
+      const initMod = state.flashcardsInitialModule;
       state.flashcardsInitialSource = null;
+      state.flashcardsInitialModule = null;
       UI.renderFlashcardsDeckView(mainRoot, {
         languageConfig,
         coursesByLevel: state.coursesByLevel,
+        vocabPacks: state.vocabPacks,
         initialLevelFilter: selectedLvl,
         initialDeckSource: initSrc,
+        initialModuleFilter: initMod,
         settings: state.settings,
         getProgress: () => state.progress,
         getTelemetryByLevel: () => getAllTelemetryByLevel(),
@@ -452,6 +481,7 @@
       UI.renderInputLabView(mainRoot, {
         languageConfig,
         coursesByLevel: state.coursesByLevel,
+        vocabPacks: state.vocabPacks,
         initialLevelFilter: selectedLvl,
         onPlayAudio: handlePlayAudio,
         onStopAudio: () => speech.stop(),
@@ -479,6 +509,7 @@
       UI.renderLexiconView(mainRoot, {
         languageConfig,
         coursesByLevel: state.coursesByLevel,
+        vocabPacks: state.vocabPacks,
         initialLevelFilter: selectedLvl,
         settings: state.settings,
         getProgress: () => state.progress,
@@ -530,6 +561,16 @@
       }
     }
 
+    const lvlVocabItems = (state.vocabPacks || []).filter((vp) => (vp.level || 'A1') === activeCourse.level);
+    const lvlBucket = storage.getLevelBucket(state.progress, activeCourse.level);
+    const vocabPackSummary = lvlVocabItems.length > 0
+      ? {
+          total: lvlVocabItems.length,
+          mastered: lvlVocabItems.filter((vp) => Boolean(lvlBucket.masteredItems[vp.id])).length,
+          topics: Array.from(new Set(lvlVocabItems.map((vp) => vp.topic).filter(Boolean)))
+        }
+      : null;
+
     state.activeView = 'dashboard';
     state.activeModuleId = null;
     UI.renderCourseOverview(mainRoot, {
@@ -537,12 +578,14 @@
       course: activeCourse,
       selectedLevelId: activeCourse.level,
       telemetry: activeTelemetry,
-      srsStats: storage.getSrsStatsForCourses(state.coursesByLevel),
+      srsStats: storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks),
+      vocabPackSummary,
       onOpenModule: navigateToModule,
       onOpenDailyMix: navigateToDailyMix,
       onOpenInputLab: navigateToInputLab,
       onOpenSrsReview: navigateToSrsReview,
-      onOpenAudioDeck: navigateToAudioDeck
+      onOpenAudioDeck: navigateToAudioDeck,
+      onOpenVocabPack: navigateToVocabPackCards
     });
   }
 
@@ -590,12 +633,14 @@
     state.progress = storage.getProgress(langId);
 
     try {
-      const [coursesByLevel, dialogues] = await Promise.all([
+      const [coursesByLevel, dialogues, vocabPacks] = await Promise.all([
         dataLoader.loadAllEnabledLevels(langId),
-        dataLoader.loadDialogues(langId)
+        dataLoader.loadDialogues(langId),
+        dataLoader.loadVocabPacks(langId)
       ]);
       state.coursesByLevel = coursesByLevel;
       state.dialogues = dialogues || [];
+      state.vocabPacks = vocabPacks || [];
 
       if (!state.coursesByLevel[state.settings.selectedLevelId]) {
         state.settings = storage.updateSettings({ selectedLevelId: 'A1' });

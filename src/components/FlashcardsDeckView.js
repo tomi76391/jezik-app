@@ -37,8 +37,10 @@
     const {
       languageConfig,
       coursesByLevel,
+      vocabPacks = [],
       initialLevelFilter,
       initialDeckSource,
+      initialModuleFilter,
       settings,
       getProgress,
       getTelemetryByLevel,
@@ -55,16 +57,18 @@
     const storage = global.KorakServices.storage;
     const allModules = [];
     const allEntries = [];
+    const hasVocabPacks = Array.isArray(vocabPacks) && vocabPacks.length > 0;
 
     enabledLevelIds.forEach((lvlId) => {
       const course = coursesByLevel && coursesByLevel[lvlId];
       if (!course) return;
       const mods = (course.modules || []).slice().sort((a, b) => a.order - b.order);
       mods.forEach((mod) => {
-        allModules.push({ levelId: lvlId, mod });
+        allModules.push({ levelId: lvlId, isVocabPack: false, mod });
         (mod.items || []).forEach((item) => {
           allEntries.push({
             levelId: lvlId,
+            isVocabPack: false,
             moduleId: mod.id,
             moduleCode: mod.code || `M_${String(mod.order).padStart(2, '0')}`,
             moduleTitle: mod.title,
@@ -74,9 +78,38 @@
       });
     });
 
-    const initialSrsStats = storage.getSrsStatsForCourses(coursesByLevel);
+    if (hasVocabPacks) {
+      const vpTopicsMap = {};
+      vocabPacks.forEach((vp) => {
+        const lvlId = vp.level || 'A1';
+        const topic = vp.topic || 'Vokabular';
+        const topicModId = `vp::${lvlId}::${topic}`;
+        if (!vpTopicsMap[topicModId]) {
+          vpTopicsMap[topicModId] = {
+            levelId: lvlId,
+            isVocabPack: true,
+            mod: {
+              id: topicModId,
+              code: `VP_${lvlId}`,
+              title: topic
+            }
+          };
+          allModules.push(vpTopicsMap[topicModId]);
+        }
+        allEntries.push({
+          levelId: lvlId,
+          isVocabPack: true,
+          moduleId: topicModId,
+          moduleCode: `VP_${lvlId}`,
+          moduleTitle: topic,
+          item: vp
+        });
+      });
+    }
+
+    const initialSrsStats = storage.getSrsStatsForCourses(coursesByLevel, Date.now(), vocabPacks);
     const defaultSource = initialDeckSource
-      || (initialSrsStats.dueCount > 0 ? 'srs_due' : 'all');
+      || (initialModuleFilter ? 'all' : (initialSrsStats.dueCount > 0 ? 'srs_due' : 'all'));
 
     const config = {
       levelFilter: initialDeckSource === 'srs_due'
@@ -84,7 +117,7 @@
         : ((initialLevelFilter && enabledLevelIds.includes(initialLevelFilter))
           ? initialLevelFilter
           : (enabledLevelIds.length > 1 ? 'all' : (enabledLevelIds[0] || 'A1'))),
-      moduleFilter: 'all',
+      moduleFilter: initialModuleFilter || 'all',
       deckSource: defaultSource, // 'srs_due' | 'new' | 'all'
       mode: 'hangul' // 'hangul' (KR/DE -> HR) | 'audio' (AUDIO -> HR)
     };
@@ -98,6 +131,7 @@
     function getScopeEntries() {
       return allEntries.filter((entry) => {
         if (config.levelFilter !== 'all' && entry.levelId !== config.levelFilter) return false;
+        if (config.moduleFilter === '__vocab_packs__') return Boolean(entry.isVocabPack);
         if (config.moduleFilter !== 'all' && entry.moduleId !== config.moduleFilter) return false;
         return true;
       });
@@ -293,14 +327,20 @@
         (m) => config.levelFilter === 'all' || m.levelId === config.levelFilter
       );
       const validModIds = new Set(visibleMods.map((m) => m.mod.id));
-      if (config.moduleFilter !== 'all' && !validModIds.has(config.moduleFilter)) {
+      if (config.moduleFilter !== 'all' && config.moduleFilter !== '__vocab_packs__' && !validModIds.has(config.moduleFilter)) {
         config.moduleFilter = 'all';
       }
 
       const scopeCounts = computeScopeCounts();
-      const globalSrs = storage.getSrsStatsForCourses(coursesByLevel);
+      const globalSrs = storage.getSrsStatsForCourses(coursesByLevel, Date.now(), vocabPacks);
+      const vpInScopeCount = allEntries.filter(
+        (e) => e.isVocabPack && (config.levelFilter === 'all' || e.levelId === config.levelFilter)
+      ).length;
 
-      const moduleOptionsHtml = `<option value="all">SVI MODULI (${config.levelFilter === 'all' ? enabledLevelIds.join('+') : config.levelFilter})</option>` +
+      const moduleOptionsHtml = `<option value="all">SVI MODULI I PAKETI (${config.levelFilter === 'all' ? enabledLevelIds.join('+') : config.levelFilter})</option>` +
+        (vpInScopeCount > 0
+          ? `<option value="__vocab_packs__" ${config.moduleFilter === '__vocab_packs__' ? 'selected' : ''}>★ VOCAB_PACKS (${vpInScopeCount} RIJEČI · ${config.levelFilter === 'all' ? enabledLevelIds.join('+') : config.levelFilter})</option>`
+          : '') +
         visibleMods.map((m) => `
           <option value="${escapeHtml(m.mod.id)}" ${m.mod.id === config.moduleFilter ? 'selected' : ''}>
             [${escapeHtml(m.levelId)}] ${escapeHtml(m.mod.code)} — ${escapeHtml(m.mod.title)}

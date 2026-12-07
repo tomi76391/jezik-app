@@ -2236,3 +2236,58 @@
     font-size: 0.58rem;
   }
 }
+
+/* ==========================================================================
+   VOCAB_PACK // KOMPAKTNA KARTICA NA POČETNOJ STRANICI
+   ========================================================================== */
+
+.vp-dash-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--signal-orange);
+  border-radius: var(--radius-sharp);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vp-dash-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.vp-dash-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.vp-dash-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.vp-dash-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 600px) {
+  .vp-dash-card .hw-key {
+    width: 100%;
+    justify-content: center;
+  }
+}

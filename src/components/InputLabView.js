@@ -74,56 +74,60 @@
    * Izvlači sve pojedinačne njemačke imenice koje počinju s der / die / das iz A1 i A2,
    * uklanja oznake množine (, -e, , -̈er, , -n, ...) i ignorira množine (Pl.).
    */
-  function extractGermanNouns(coursesByLevel) {
+  function extractGermanNouns(coursesByLevel, vocabPacks = []) {
     const out = [];
     const seen = new Set();
+
+    function processItem(lvlId, moduleCode, item) {
+      const rawDe = String(item.german || item.word || '');
+      const rawHr = String(item.translationHr || '');
+      const deParts = rawDe.split('/').map((s) => s.trim()).filter(Boolean);
+      const hrParts = rawHr.split('/').map((s) => s.trim()).filter(Boolean);
+
+      deParts.forEach((part, idx) => {
+        if (/\(Pl\.?\)/i.test(part) || /→/.test(part) || /\|/.test(part)) return;
+        const match = part.match(/^(der|die|das)\s+(.+)$/i);
+        if (!match) return;
+
+        const article = match[1].toLowerCase();
+        let noun = match[2].trim();
+        noun = noun.replace(/,\s*[-–—\u0308a-zA-ZäöüÄÖÜß]+.*$/, '').trim();
+        noun = noun.replace(/\s*\([^)]*\)\s*/g, '').trim();
+        if (!noun || !/^[A-ZÄÖÜ]/.test(noun) || /[?!.]/.test(noun) || noun.includes(' ')) return;
+
+        const dedupKey = `${article}:${noun.toLowerCase()}`;
+        if (seen.has(dedupKey)) return;
+        seen.add(dedupKey);
+
+        const translationHr = (hrParts.length === deParts.length && hrParts[idx])
+          ? hrParts[idx]
+          : rawHr;
+
+        out.push({
+          id: `${item.id}-n${idx}`,
+          levelId: lvlId,
+          moduleCode,
+          article,
+          noun,
+          translationHr,
+          audioKey: `${item.id}_word`,
+          fallbackText: `${article} ${noun}`
+        });
+      });
+    }
 
     Object.keys(coursesByLevel || {}).forEach((lvlId) => {
       const course = coursesByLevel[lvlId];
       if (!course) return;
       (course.modules || []).forEach((mod) => {
-        (mod.items || []).forEach((item) => {
-          const rawDe = String(item.german || '');
-          const rawHr = String(item.translationHr || '');
-          const deParts = rawDe.split('/').map((s) => s.trim()).filter(Boolean);
-          const hrParts = rawHr.split('/').map((s) => s.trim()).filter(Boolean);
-
-          deParts.forEach((part, idx) => {
-            // Ignoriraj množine (Pl.) i oblike sa strelicom/promjenom padeža
-            if (/\(Pl\.?\)/i.test(part) || /→/.test(part) || /\|/.test(part)) return;
-            const match = part.match(/^(der|die|das)\s+(.+)$/i);
-            if (!match) return;
-
-            const article = match[1].toLowerCase();
-            let noun = match[2].trim();
-            // Ukloni oznake množine nakon zareza (npr. ", -e", ", -̈er", ", -nen", ", -")
-            noun = noun.replace(/,\s*[-–—\u0308a-zA-ZäöüÄÖÜß]+.*$/, '').trim();
-            // Ukloni eventualne zagrade na kraju
-            noun = noun.replace(/\s*\([^)]*\)\s*/g, '').trim();
-            // Mora počinjati velikim slovom (njemačka imenica) i ne smije biti puna fraza s upitnikom/točkom
-            if (!noun || !/^[A-ZÄÖÜ]/.test(noun) || /[?!.]/.test(noun) || noun.includes(' ')) return;
-
-            const dedupKey = `${article}:${noun.toLowerCase()}`;
-            if (seen.has(dedupKey)) return;
-            seen.add(dedupKey);
-
-            const translationHr = (hrParts.length === deParts.length && hrParts[idx])
-              ? hrParts[idx]
-              : rawHr;
-
-            out.push({
-              id: `${item.id}-n${idx}`,
-              levelId: lvlId,
-              moduleCode: mod.code,
-              article,
-              noun,
-              translationHr,
-              audioKey: `${item.id}_word`,
-              fallbackText: `${article} ${noun}`
-            });
-          });
-        });
+        (mod.items || []).forEach((item) => processItem(lvlId, mod.code, item));
       });
+    });
+
+    (vocabPacks || []).forEach((vp) => {
+      if (!vp) return;
+      const lvlId = vp.level || 'A1';
+      processItem(lvlId, `VP_${lvlId}`, vp);
     });
 
     return out;
@@ -176,9 +180,9 @@
      1. NJEMAČKI TRENING: DER / DIE / DAS BLITZ-KVIZ
      ======================================================================== */
   function renderGermanArticleBlitz(container, props) {
-    const { coursesByLevel, initialLevelFilter, onPlayAudio, onStopAudio, onBackToDashboard } = props;
+    const { coursesByLevel, vocabPacks = [], initialLevelFilter, onPlayAudio, onStopAudio, onBackToDashboard } = props;
 
-    const allNouns = extractGermanNouns(coursesByLevel);
+    const allNouns = extractGermanNouns(coursesByLevel, vocabPacks);
     const courseLevels = Object.keys(coursesByLevel || {});
     const availableLevels = courseLevels.length ? courseLevels : Array.from(new Set(allNouns.map((n) => n.levelId))).sort();
     let levelFilter = (initialLevelFilter && availableLevels.includes(initialLevelFilter)) ? initialLevelFilter : 'all';

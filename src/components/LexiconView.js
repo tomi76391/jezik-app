@@ -18,6 +18,7 @@
     const {
       languageConfig,
       coursesByLevel,
+      vocabPacks = [],
       initialLevelFilter,
       settings,
       getProgress,
@@ -33,16 +34,18 @@
     const storage = global.KorakServices.storage;
     const allModules = [];
     const allEntries = [];
+    const hasVocabPacks = Array.isArray(vocabPacks) && vocabPacks.length > 0;
 
     enabledLevelIds.forEach((lvlId) => {
       const course = coursesByLevel && coursesByLevel[lvlId];
       if (!course) return;
       const mods = (course.modules || []).slice().sort((a, b) => a.order - b.order);
       mods.forEach((mod) => {
-        allModules.push({ levelId: lvlId, mod });
+        allModules.push({ levelId: lvlId, isVocabPack: false, mod });
         (mod.items || []).forEach((item) => {
           allEntries.push({
             levelId: lvlId,
+            isVocabPack: false,
             moduleId: mod.id,
             moduleCode: mod.code || `M_${String(mod.order).padStart(2, '0')}`,
             moduleTitle: mod.title,
@@ -52,9 +55,39 @@
       });
     });
 
+    if (hasVocabPacks) {
+      const vpTopicsMap = {};
+      vocabPacks.forEach((vp) => {
+        const lvlId = vp.level || 'A1';
+        const topic = vp.topic || 'Vokabular';
+        const topicModId = `vp::${lvlId}::${topic}`;
+        if (!vpTopicsMap[topicModId]) {
+          vpTopicsMap[topicModId] = {
+            levelId: lvlId,
+            isVocabPack: true,
+            mod: {
+              id: topicModId,
+              code: `VP_${lvlId}`,
+              title: topic
+            }
+          };
+          allModules.push(vpTopicsMap[topicModId]);
+        }
+        allEntries.push({
+          levelId: lvlId,
+          isVocabPack: true,
+          moduleId: topicModId,
+          moduleCode: `VP_${lvlId}`,
+          moduleTitle: topic,
+          item: vp
+        });
+      });
+    }
+
     const uiState = {
       query: '',
       levelFilter: enabledLevelIds.length > 1 ? (initialLevelFilter || 'all') : (enabledLevelIds[0] || 'A1'),
+      sourceFilter: 'all',
       statusFilter: 'all',
       moduleFilter: 'all'
     };
@@ -92,6 +125,14 @@
         <div class="lexicon-controls">
           <div class="lexicon-filter-row">
             ${levelFilterButtonsHtml}
+
+            ${hasVocabPacks ? `
+              <div class="mode-key-group" role="group" aria-label="Izvor riječi">
+                <button type="button" class="hw-key hw-key--sm hw-key--accent" data-lex-source="all">SVE</button>
+                <button type="button" class="hw-key hw-key--sm" data-lex-source="modules">MODULI</button>
+                <button type="button" class="hw-key hw-key--sm" data-lex-source="vocab_packs">VOCAB_PACKS (${vocabPacks.length})</button>
+              </div>
+            ` : ''}
 
             <div class="mode-key-group" role="group" aria-label="Filtriraj po statusu učenja">
               <button type="button" class="hw-key hw-key--sm hw-key--accent" data-lex-filter="all">SVE</button>
@@ -132,21 +173,29 @@
     const clearBtn = container.querySelector('#lex-clear-btn');
     const moduleSelect = container.querySelector('#lex-module-select');
     const levelButtons = container.querySelectorAll('[data-lex-level]');
+    const sourceButtons = container.querySelectorAll('[data-lex-source]');
     const filterButtons = container.querySelectorAll('[data-lex-filter]');
     const listSlot = container.querySelector('#lex-list-slot');
     const counterEl = container.querySelector('#lex-entries-counter');
     const lvlReadoutEl = container.querySelector('#lex-lvl-readout');
 
     function rebuildModuleDropdown() {
-      const visibleMods = allModules.filter(
-        (m) => uiState.levelFilter === 'all' || m.levelId === uiState.levelFilter
-      );
+      const visibleMods = allModules.filter((m) => {
+        if (uiState.levelFilter !== 'all' && m.levelId !== uiState.levelFilter) return false;
+        if (uiState.sourceFilter === 'modules' && m.isVocabPack) return false;
+        if (uiState.sourceFilter === 'vocab_packs' && !m.isVocabPack) return false;
+        return true;
+      });
       const validIds = new Set(visibleMods.map((m) => m.mod.id));
       if (uiState.moduleFilter !== 'all' && !validIds.has(uiState.moduleFilter)) {
         uiState.moduleFilter = 'all';
       }
 
-      moduleSelect.innerHTML = `<option value="all">SVI MODULI (${uiState.levelFilter === 'all' ? 'M_01–M_18' : uiState.levelFilter})</option>` +
+      const allLabel = uiState.sourceFilter === 'vocab_packs'
+        ? `SVE TEME VOCAB_PACKS (${uiState.levelFilter === 'all' ? enabledLevelIds.join('+') : uiState.levelFilter})`
+        : `SVI MODULI I TEME (${uiState.levelFilter === 'all' ? enabledLevelIds.join('+') : uiState.levelFilter})`;
+
+      moduleSelect.innerHTML = `<option value="all">${escapeHtml(allLabel)}</option>` +
         visibleMods.map((entry) => `
           <option value="${escapeHtml(entry.mod.id)}" ${entry.mod.id === uiState.moduleFilter ? 'selected' : ''}>
             [${escapeHtml(entry.levelId)}] ${escapeHtml(entry.mod.code)} — ${escapeHtml(entry.mod.title)}
@@ -157,6 +206,9 @@
     function updateToggleButtons() {
       levelButtons.forEach((btn) => {
         btn.classList.toggle('hw-key--accent', btn.getAttribute('data-lex-level') === uiState.levelFilter);
+      });
+      sourceButtons.forEach((btn) => {
+        btn.classList.toggle('hw-key--accent', btn.getAttribute('data-lex-source') === uiState.sourceFilter);
       });
       filterButtons.forEach((btn) => {
         btn.classList.toggle('hw-key--accent', btn.getAttribute('data-lex-filter') === uiState.statusFilter);
@@ -175,6 +227,8 @@
 
       const filtered = allEntries.filter((entry) => {
         if (uiState.levelFilter !== 'all' && entry.levelId !== uiState.levelFilter) return false;
+        if (uiState.sourceFilter === 'modules' && entry.isVocabPack) return false;
+        if (uiState.sourceFilter === 'vocab_packs' && !entry.isVocabPack) return false;
         if (uiState.moduleFilter !== 'all' && entry.moduleId !== uiState.moduleFilter) return false;
 
         const bucket = storage.getLevelBucket(progress, entry.levelId);
@@ -337,6 +391,16 @@
     levelButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         uiState.levelFilter = btn.getAttribute('data-lex-level');
+        updateToggleButtons();
+        rebuildModuleDropdown();
+        renderRows();
+      });
+    });
+
+    sourceButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        uiState.sourceFilter = btn.getAttribute('data-lex-source') || 'all';
+        uiState.moduleFilter = 'all';
         updateToggleButtons();
         rebuildModuleDropdown();
         renderRows();

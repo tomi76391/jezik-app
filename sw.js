@@ -10,7 +10,7 @@
  * - Auto-update: skipWaiting() + clients.claim() + automatsko čišćenje starih shell cacheova.
  */
 
-const SHELL_CACHE = 'korak-shell-v20261207b';
+const SHELL_CACHE = 'korak-shell-v20261207c';
 const AUDIO_CACHE = 'audio-cache';
 const AUDIO_META_CACHE = 'audio-cache-meta';
 const AUDIO_MAX_ENTRIES = 2000;
@@ -37,6 +37,7 @@ const SHELL_PRECACHE_URLS = [
   '/src/data/german/a2.js',
   '/src/data/german/b1.js',
   '/src/data/german/dialogues.js',
+  '/src/data/german/vocab-packs.js',
   '/src/services/storage.js',
   '/src/services/speech.js',
   '/src/services/dataLoader.js',

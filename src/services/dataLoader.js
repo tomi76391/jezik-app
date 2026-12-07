@@ -7,7 +7,8 @@
 
   const cache = {};
   const dialoguesCache = {};
-  const ASSET_VER = '20261207b';
+  const vocabPacksCache = {};
+  const ASSET_VER = '20261207c';
 
   function withVer(url) {
     return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VER}`;
@@ -126,6 +127,42 @@
 
       dialoguesCache[langId] = fallback || [];
       return dialoguesCache[langId];
+    },
+
+    async loadVocabPacks(langId) {
+      if (vocabPacksCache[langId]) return vocabPacksCache[langId];
+      const lang = this.getLanguageById(langId);
+
+      function normalizePackItems(rawList) {
+        return (rawList || []).map((it) => Object.assign({}, it, {
+          german: it.german || it.word || '',
+          meta: it.meta || it.topic || 'VOCAB_PACK',
+          exampleGerman: it.exampleGerman || it.example || '',
+          examples: Array.isArray(it.examples) && it.examples.length
+            ? it.examples
+            : (it.example ? [{ text: it.example, hr: it.exampleHr || '' }] : []),
+          isVocabPack: true
+        }));
+      }
+
+      if (lang && lang.vocabPacksPath && global.location.protocol !== 'file:') {
+        try {
+          const response = await global.fetch(withVer(lang.vocabPacksPath), { cache: 'no-store' });
+          if (response.ok) {
+            const json = await response.json();
+            const rawItems = Array.isArray(json) ? json : (json.items || []);
+            vocabPacksCache[langId] = normalizePackItems(rawItems);
+            return vocabPacksCache[langId];
+          }
+        } catch (_) {}
+      }
+
+      const fallback = global.KorakData &&
+        global.KorakData.vocabPacks &&
+        global.KorakData.vocabPacks[(lang && lang.vocabPacksRegistryKey) || `${langId}-vocab-packs`];
+
+      vocabPacksCache[langId] = normalizePackItems(fallback || []);
+      return vocabPacksCache[langId];
     }
   };
 

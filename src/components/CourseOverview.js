@@ -18,11 +18,13 @@
       selectedLevelId,
       telemetry,
       srsStats,
+      vocabPackSummary,
       onOpenModule,
       onOpenDailyMix,
       onOpenInputLab,
       onOpenSrsReview,
-      onOpenAudioDeck
+      onOpenAudioDeck,
+      onOpenVocabPack
     } = props;
 
     const isGerman = languageConfig && languageConfig.id === 'de';
@@ -256,6 +258,28 @@
         <div class="modules-rack">
           ${moduleCardsHtml}
         </div>
+
+        ${vocabPackSummary && vocabPackSummary.total > 0 ? `
+          <div class="vp-dash-card">
+            <div class="vp-dash-info">
+              <div class="mono vp-dash-tag">
+                <span class="hw-led is-on"></span>
+                VOCAB_PACK // ${vocabPackSummary.total} RIJEČI (${escapeHtml(languageConfig.shortCode)} ${escapeHtml(activeLvl)})
+              </div>
+              <div class="vp-dash-desc">
+                Tematski paketi: ${escapeHtml(vocabPackSummary.topics.join(' · '))}
+              </div>
+              <div class="mono vp-dash-meta">
+                SAVLADANO: <strong style="color: var(--signal-orange);">${vocabPackSummary.mastered}/${vocabPackSummary.total}</strong>
+                &nbsp;·&nbsp; SRS + AUDIO + DER/DIE/DAS
+              </div>
+            </div>
+            <button type="button" class="hw-key hw-key--accent" data-action="open-vocab-pack">
+              ${Icons.cards}
+              <span>OTVORI KARTICE (${vocabPackSummary.total}) →</span>
+            </button>
+          </div>
+        ` : ''}
       </section>
     `;
 
@@ -277,6 +301,11 @@
     const audioDeckBtn = container.querySelector('[data-action="open-audio-deck"]');
     if (audioDeckBtn && onOpenAudioDeck) {
       audioDeckBtn.addEventListener('click', onOpenAudioDeck);
+    }
+
+    const vocabPackBtn = container.querySelector('[data-action="open-vocab-pack"]');
+    if (vocabPackBtn && onOpenVocabPack) {
+      vocabPackBtn.addEventListener('click', () => onOpenVocabPack(activeLvl));
     }
 
     container.querySelectorAll('[data-open-module]').forEach((btn) => {
