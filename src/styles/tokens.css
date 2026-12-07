@@ -137,6 +137,16 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -144,8 +154,6 @@ html {
 }
 
 body {
-  margin: 0;
-  padding: 0;
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.5;
@@ -160,9 +168,19 @@ body {
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font-family: inherit;
   color: inherit;
+}
+
+@media (max-width: 780px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 button {

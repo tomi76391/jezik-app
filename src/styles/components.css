@@ -2118,3 +2118,94 @@
     min-height: 68px;
   }
 }
+
+/* ==========================================================================
+   iOS SAFARI / PWA (< 480px) ZAŠTITA OD HORIZONTALNOG OVERFLOWA
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .dash-action-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .dash-action-pair .hw-key {
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.64rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .dash-srs-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .dash-srs-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .dash-srs-actions .hw-key {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 6px;
+    font-size: 0.65rem;
+    justify-content: center;
+  }
+
+  .dash-srs-counters {
+    gap: 8px;
+    font-size: 0.68rem;
+  }
+
+  .mode-key-group,
+  .srs-source-strip,
+  .audio-pair {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hw-select,
+  .lexicon-search-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .example-well {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fc-deck-stack,
+  .fc-scene,
+  .fc-card-3d,
+  .fc-face,
+  .audiodeck-lcd,
+  .ad-controls-rack,
+  .module-unit,
+  .vocab-hw-card {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .audiodeck-lcd {
+    padding: 12px 12px;
+  }
+
+  .ad-transport-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .ad-transport-sub {
+    font-size: 0.58rem;
+  }
+}
