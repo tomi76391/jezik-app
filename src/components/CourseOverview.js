@@ -19,12 +19,14 @@
       telemetry,
       srsStats,
       vocabPackSummary,
+      examResult,
       onOpenModule,
       onOpenDailyMix,
       onOpenInputLab,
       onOpenSrsReview,
       onOpenAudioDeck,
-      onOpenVocabPack
+      onOpenVocabPack,
+      onOpenLevelExam
     } = props;
 
     const isGerman = languageConfig && languageConfig.id === 'de';
@@ -125,7 +127,10 @@
           <!-- BLOK 1: Segmentirani LED mjerač napretka -->
           <div class="dash-card-block">
             <div class="dash-block-head">
-              <span class="mono">${escapeHtml(languageConfig.shortCode)}_${escapeHtml(activeLvl)}_LVL</span>
+              <span class="mono" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span>${escapeHtml(languageConfig.shortCode)}_${escapeHtml(activeLvl)}_LVL</span>
+                ${examResult && examResult.certified ? `<span class="cert-mini-pill">${escapeHtml(activeLvl)} ✓</span>` : ''}
+              </span>
               <span class="mono" style="color: var(--signal-orange); font-weight: 700;">${telemetry.overallPercent}%</span>
             </div>
 
@@ -280,6 +285,32 @@
             </button>
           </div>
         ` : ''}
+
+        <div class="exam-dash-card ${examResult && examResult.certified ? 'is-certified' : ''}">
+          <div class="vp-dash-info">
+            <div class="mono vp-dash-tag">
+              <span class="hw-led ${examResult && examResult.certified ? 'exam-led-pass' : 'is-on'}"></span>
+              ZAVRŠNI ISPIT // ${escapeHtml(languageConfig.shortCode)}_${escapeHtml(activeLvl)}
+              ${examResult && examResult.certified
+                ? `<span class="cert-mini-pill">${escapeHtml(activeLvl)}_CERTIFIED</span>`
+                : ''}
+            </div>
+            <div class="vp-dash-desc">
+              25 nasumičnih pitanja iz svih modula razine ${escapeHtml(activeLvl)} · Tajmer 15:00 min · Prolaz 80%
+            </div>
+            <div class="mono vp-dash-meta">
+              ${examResult && examResult.certified
+                ? `STATUS: <strong style="color: var(--status-pass);">${escapeHtml(activeLvl)}_CERTIFIED</strong> &nbsp;·&nbsp; BEST: <strong>${examResult.bestScore}%</strong>`
+                : (examResult
+                  ? `STATUS: <strong style="color: var(--signal-orange);">NIJE POLOŽENO</strong> &nbsp;·&nbsp; BEST: <strong>${examResult.bestScore}%</strong>`
+                  : `STATUS: <strong>NIJE POLOŽENO</strong> &nbsp;·&nbsp; LEVEL_EXAM`)}
+            </div>
+          </div>
+          <button type="button" class="hw-key ${examResult && examResult.certified ? '' : 'hw-key--dark'}" data-action="open-level-exam">
+            ${Icons.play}
+            <span>${examResult && examResult.certified ? 'PONOVI ISPIT →' : 'POKRENI ISPIT →'}</span>
+          </button>
+        </div>
       </section>
     `;
 
@@ -306,6 +337,11 @@
     const vocabPackBtn = container.querySelector('[data-action="open-vocab-pack"]');
     if (vocabPackBtn && onOpenVocabPack) {
       vocabPackBtn.addEventListener('click', () => onOpenVocabPack(activeLvl));
+    }
+
+    const levelExamBtn = container.querySelector('[data-action="open-level-exam"]');
+    if (levelExamBtn && onOpenLevelExam) {
+      levelExamBtn.addEventListener('click', onOpenLevelExam);
     }
 
     container.querySelectorAll('[data-open-module]').forEach((btn) => {

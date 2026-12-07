@@ -11,6 +11,7 @@
   const SETTINGS_KEY = 'korak_hw_settings_v2';
   const PROGRESS_KEY = 'korak_hw_progress_v2';
   const SRS_KEY = 'srs_progress_v1';
+  const EXAM_RESULTS_KEY = 'exam_results_v1';
   const DAY_MS = 24 * 60 * 60 * 1000;
   const TEN_MIN_MS = 10 * 60 * 1000;
   const QUIZ_PASS_THRESHOLD = 80;
@@ -271,9 +272,25 @@
     return `${months % 1 === 0 ? months.toFixed(0) : months}MJ`;
   }
 
+  function readExamResultsRoot() {
+    try {
+      const raw = global.localStorage.getItem(EXAM_RESULTS_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeExamResultsRoot(map) {
+    safeWrite(EXAM_RESULTS_KEY, map || {});
+  }
+
   const StorageService = {
     QUIZ_PASS_THRESHOLD,
     SRS_KEY,
+    EXAM_RESULTS_KEY,
 
     getSettings() {
       return safeRead(SETTINGS_KEY, DEFAULT_SETTINGS);
@@ -412,7 +429,53 @@
         if (changed) writeSrsRoot(srsMap);
       }
 
+      const examMap = readExamResultsRoot();
+      let examChanged = false;
+      Object.keys(examMap).forEach((k) => {
+        if (k.startsWith(`${activeLang}-`)) {
+          delete examMap[k];
+          examChanged = true;
+        }
+      });
+      if (examChanged) writeExamResultsRoot(examMap);
+
       return root.progressByLanguage[activeLang];
+    },
+
+    getExamResultsMap() {
+      return readExamResultsRoot();
+    },
+
+    getExamResult(langId, levelId) {
+      const map = readExamResultsRoot();
+      const key = `${langId || 'ko'}-${levelId || 'A1'}`;
+      return map[key] || null;
+    },
+
+    saveExamResult(langId, levelId, correctCount, totalCount) {
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
+      const activeLvl = levelId || 'A1';
+      const key = `${activeLang}-${activeLvl}`;
+      const map = readExamResultsRoot();
+      const prev = map[key] || null;
+      const percent = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+      const passedNow = percent >= QUIZ_PASS_THRESHOLD;
+
+      const nextRecord = {
+        bestScore: prev ? Math.max(Number(prev.bestScore) || 0, percent) : percent,
+        bestCorrect: prev ? Math.max(Number(prev.bestCorrect) || 0, correctCount) : correctCount,
+        lastScore: percent,
+        lastCorrect: correctCount,
+        total: totalCount,
+        certified: Boolean((prev && prev.certified) || passedNow),
+        date: new Date().toISOString(),
+        attempts: (prev ? (Number(prev.attempts) || 0) : 0) + 1
+      };
+
+      map[key] = nextRecord;
+      writeExamResultsRoot(map);
+      this.recordActivity(activeLang);
+      return nextRecord;
     },
 
     getSrsMap() {

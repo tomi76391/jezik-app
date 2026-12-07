@@ -94,6 +94,7 @@
     if (state.activeView === 'daily_mix') return `${shortLang} // ${lvl} // DAILY_MIX`;
     if (state.activeView === 'input_lab') return `${shortLang} // INPUT_LAB`;
     if (state.activeView === 'audio_deck') return `${shortLang} // AUDIO_DECK`;
+    if (state.activeView === 'level_exam') return `${shortLang} // ${lvl} // LEVEL_EXAM`;
     if (state.activeView === 'flashcards') return `${shortLang} // ${lvl} // KARTICE`;
     if (state.activeView === 'dialogues') return `${shortLang} // ${lvl} // RAZGOVORI`;
     if (state.activeView === 'lexicon') return `${shortLang} // ${lvl} // RJEČNIK`;
@@ -203,9 +204,23 @@
     speech.stop();
     if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
     if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+    if (UI.cleanupLevelExam) UI.cleanupLevelExam();
     state.activeView = 'audio_deck';
     state.activeModuleId = null;
     global.location.hash = 'audio-deck';
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+    renderHeader();
+    renderMain();
+  }
+
+  function navigateToLevelExam() {
+    speech.stop();
+    if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
+    if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+    if (UI.cleanupLevelExam) UI.cleanupLevelExam();
+    state.activeView = 'level_exam';
+    state.activeModuleId = null;
+    global.location.hash = 'level-exam';
     global.scrollTo({ top: 0, behavior: 'smooth' });
     renderHeader();
     renderMain();
@@ -266,7 +281,8 @@
         exportedAt: new Date().toISOString(),
         settings: JSON.parse(global.localStorage.getItem('korak_hw_settings_v2') || '{}'),
         progress: JSON.parse(global.localStorage.getItem('korak_hw_progress_v2') || '{}'),
-        srs: JSON.parse(global.localStorage.getItem(storage.SRS_KEY || 'srs_progress_v1') || '{}')
+        srs: JSON.parse(global.localStorage.getItem(storage.SRS_KEY || 'srs_progress_v1') || '{}'),
+        examResults: JSON.parse(global.localStorage.getItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1') || '{}')
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -294,6 +310,9 @@
       global.localStorage.setItem('korak_hw_progress_v2', JSON.stringify(parsed.progress));
       if (parsed.srs && typeof parsed.srs === 'object' && !Array.isArray(parsed.srs)) {
         global.localStorage.setItem(storage.SRS_KEY || 'srs_progress_v1', JSON.stringify(parsed.srs));
+      }
+      if (parsed.examResults && typeof parsed.examResults === 'object' && !Array.isArray(parsed.examResults)) {
+        global.localStorage.setItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1', JSON.stringify(parsed.examResults));
       }
       state.settings = storage.getSettings();
       applyTheme(state.settings.theme);
@@ -343,6 +362,7 @@
         if (!lang || !lang.enabled || langId === getActiveLangId()) return;
         speech.stop();
         if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+        if (UI.cleanupLevelExam) UI.cleanupLevelExam();
         // Zadrži razinu ako postoji u novom jeziku, inače prebaci na A1
         const currentLvl = state.settings.selectedLevelId || 'A1';
         const hasCurrentLvl = (lang.levels || []).some((lv) => lv.id === currentLvl && lv.enabled);
@@ -386,6 +406,9 @@
     }
     if (state.activeView !== 'audio_deck' && UI.cleanupAudioDeck) {
       UI.cleanupAudioDeck();
+    }
+    if (state.activeView !== 'level_exam' && UI.cleanupLevelExam) {
+      UI.cleanupLevelExam();
     }
 
     const langId = getActiveLangId();
@@ -459,6 +482,22 @@
         },
         onPlayAudio: handlePlayAudio,
         onStopAudio: () => speech.stop(),
+        onBackToDashboard: navigateToDashboard
+      });
+      return;
+    }
+
+    if (state.activeView === 'level_exam') {
+      UI.renderLevelExamView(mainRoot, {
+        languageConfig,
+        course: activeCourse,
+        levelId: activeCourse.level,
+        existingResult: storage.getExamResult(langId, activeCourse.level),
+        onPlayAudio: handlePlayAudio,
+        onStopAudio: () => speech.stop(),
+        onSaveExamResult(levelId, correctCount, totalCount) {
+          return storage.saveExamResult(langId, levelId, correctCount, totalCount);
+        },
         onBackToDashboard: navigateToDashboard
       });
       return;
@@ -580,12 +619,14 @@
       telemetry: activeTelemetry,
       srsStats: storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks),
       vocabPackSummary,
+      examResult: storage.getExamResult(langId, activeCourse.level),
       onOpenModule: navigateToModule,
       onOpenDailyMix: navigateToDailyMix,
       onOpenInputLab: navigateToInputLab,
       onOpenSrsReview: navigateToSrsReview,
       onOpenAudioDeck: navigateToAudioDeck,
-      onOpenVocabPack: navigateToVocabPackCards
+      onOpenVocabPack: navigateToVocabPackCards,
+      onOpenLevelExam: navigateToLevelExam
     });
   }
 
@@ -603,6 +644,9 @@
       state.activeModuleId = null;
     } else if (hashId === 'audio-deck') {
       state.activeView = 'audio_deck';
+      state.activeModuleId = null;
+    } else if (hashId === 'level-exam') {
+      state.activeView = 'level_exam';
       state.activeModuleId = null;
     } else if (hashId === 'lexicon') {
       state.activeView = 'lexicon';
