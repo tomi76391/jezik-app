@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const { escapeHtml, shuffleArray, renderScrews, renderHardwareToggle, Icons } = global.KorakUtils;
+  const { escapeHtml, shuffleArray, renderScrews, renderHardwareToggle, getItemExamples, playSfx, Icons } = global.KorakUtils;
 
   const BEST_STORAGE_KEY = 'korak_hw_de_article_best_v1';
 
@@ -885,13 +885,648 @@
     draw();
   }
 
+  /* ========================================================================
+     3. BESKONAČNI TRENING REČENICA (SLAGANJE / DOPUNI / DIKTAT / TIPKAJ)
+     ======================================================================== */
+
+  function stripPunct(token) {
+    return String(token || '').replace(/^[.,?!;:"'„“()\[\]]+|[.,?!;:"'„“()\[\]]+$/g, '').trim();
+  }
+
+  function normalizeSentenceForCheck(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[.,?!;:"'„“()\[\]—–-]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function extractSentencePairs(coursesByLevel, vocabPacks = []) {
+    const out = [];
+    const seen = new Set();
+
+    function pushSentence(levelId, moduleCode, text, hr, audioKey) {
+      const cleanText = String(text || '').trim();
+      const cleanHr = String(hr || '').trim();
+      if (!cleanText || !cleanHr || !audioKey) return;
+      const tokens = cleanText.split(/\s+/).map(stripPunct).filter(Boolean);
+      if (tokens.length < 2) return;
+
+      const dedupKey = normalizeSentenceForCheck(cleanText);
+      if (!dedupKey || seen.has(dedupKey)) return;
+      seen.add(dedupKey);
+
+      out.push({
+        id: audioKey,
+        levelId: levelId || 'A1',
+        moduleCode: moduleCode || levelId || 'A1',
+        text: cleanText,
+        hr: cleanHr,
+        audioKey,
+        tokens
+      });
+    }
+
+    Object.keys(coursesByLevel || {}).forEach((lvlId) => {
+      const course = coursesByLevel[lvlId];
+      if (!course) return;
+      (course.modules || []).forEach((mod) => {
+        const modCode = mod.code || `M_${String(mod.order).padStart(2, '0')}`;
+        (mod.items || []).forEach((item) => {
+          const exs = getItemExamples(item);
+          exs.forEach((ex) => pushSentence(lvlId, modCode, ex.text, ex.hr, ex.audioKey));
+        });
+      });
+    });
+
+    (vocabPacks || []).forEach((vp) => {
+      if (!vp) return;
+      const lvlId = vp.level || 'A1';
+      const exs = getItemExamples(vp);
+      exs.forEach((ex) => pushSentence(lvlId, `VP_${lvlId}`, ex.text, ex.hr, ex.audioKey));
+    });
+
+    return out;
+  }
+
+  function renderEndlessSentenceDrills(stageEl, props, initialMode) {
+    cleanupInputLabListeners();
+
+    const {
+      languageConfig,
+      coursesByLevel,
+      vocabPacks = [],
+      initialLevelFilter,
+      onPlayAudio,
+      onStopAudio
+    } = props;
+
+    const langId = (languageConfig && languageConfig.id) || 'ko';
+    const allSentences = extractSentencePairs(coursesByLevel, vocabPacks);
+    const enabledLevels = Object.keys(coursesByLevel || {});
+    let levelFilter = (initialLevelFilter && enabledLevels.includes(initialLevelFilter)) ? initialLevelFilter : 'all';
+    let drillMode = initialMode || 'slag'; // 'slag' | 'dopuni' | 'diktat' | 'tipkaj'
+
+    let queue = [];
+    let queueIdx = 0;
+    let streak = 0;
+    let solvedCount = 0;
+
+    // Stanje za trenutnu rečenicu
+    let currentChallenge = null;
+    let selectedIndices = [];
+    let typedValue = '';
+    let resultState = null; // null | { isCorrect, userText, correctText }
+
+    function getFilteredPool() {
+      return allSentences.filter((s) => levelFilter === 'all' || s.levelId === levelFilter);
+    }
+
+    function pickDistractorWords(pool, excludeSet, count) {
+      const candidates = [];
+      const seen = new Set(excludeSet);
+      const shuffledPool = shuffleArray(pool);
+      for (let i = 0; i < shuffledPool.length && candidates.length < count * 3; i += 1) {
+        const toks = shuffledPool[i].tokens || [];
+        for (let j = 0; j < toks.length; j += 1) {
+          const w = toks[j];
+          const norm = w.toLowerCase();
+          if (w.length >= 2 && !seen.has(norm)) {
+            seen.add(norm);
+            candidates.push(w);
+          }
+        }
+      }
+      return shuffleArray(candidates).slice(0, count);
+    }
+
+    function prepareChallenge(sentence) {
+      if (!sentence) return null;
+      const pool = getFilteredPool();
+      const tokens = sentence.tokens.slice();
+
+      if (drillMode === 'slag') {
+        const excludeSet = new Set(tokens.map((t) => t.toLowerCase()));
+        const trapCount = tokens.length <= 4 ? 3 : 2;
+        const traps = pickDistractorWords(pool, excludeSet, trapCount);
+        const bank = shuffleArray(
+          tokens.map((w) => ({ word: w, isTrap: false }))
+            .concat(traps.map((w) => ({ word: w, isTrap: true })))
+        );
+        return { sentence, bank };
+      }
+
+      if (drillMode === 'dopuni') {
+        const rawWords = sentence.text.split(/\s+/);
+        // Odaberi najprikladniju ključnu riječ (preferira >= 3 znaka)
+        const goodIndices = rawWords
+          .map((rw, idx) => ({ idx, clean: stripPunct(rw) }))
+          .filter((o) => o.clean.length >= 3);
+        const pickPool = goodIndices.length ? goodIndices : rawWords.map((rw, idx) => ({ idx, clean: stripPunct(rw) })).filter((o) => o.clean.length > 0);
+        const chosen = pickPool[Math.floor(Math.random() * pickPool.length)] || { idx: 0, clean: tokens[0] };
+        const maskedSentence = rawWords
+          .map((rw, idx) => (idx === chosen.idx ? '[ _____ ]' : rw))
+          .join(' ');
+        const distractors = pickDistractorWords(pool, new Set([chosen.clean.toLowerCase()]), 3);
+        const options = shuffleArray([chosen.clean, ...distractors]);
+        return {
+          sentence,
+          maskedSentence,
+          targetWord: chosen.clean,
+          options
+        };
+      }
+
+      if (drillMode === 'diktat') {
+        const bank = shuffleArray(tokens.map((w) => ({ word: w, isTrap: false })));
+        return { sentence, bank };
+      }
+
+      // 'tipkaj'
+      return { sentence };
+    }
+
+    function autoPlayDictationIfNeeded() {
+      if (drillMode !== 'diktat' || !currentChallenge || resultState) return;
+      setTimeout(() => {
+        if (!stageEl.isConnected || drillMode !== 'diktat' || resultState) return;
+        const btn = stageEl.querySelector('[data-sd-audio="1"]');
+        onPlayAudio({
+          audioKey: currentChallenge.sentence.audioKey,
+          fallbackText: currentChallenge.sentence.text,
+          rate: 1.0,
+          buttonEl: btn
+        });
+      }, 80);
+    }
+
+    function loadCurrentFromQueue() {
+      const pool = getFilteredPool();
+      if (!pool.length) {
+        currentChallenge = null;
+        return;
+      }
+      if (!queue.length || queueIdx >= queue.length) {
+        queue = shuffleArray(pool);
+        queueIdx = 0;
+      }
+      currentChallenge = prepareChallenge(queue[queueIdx]);
+      selectedIndices = [];
+      typedValue = '';
+      resultState = null;
+    }
+
+    function resetQueue() {
+      onStopAudio();
+      const pool = getFilteredPool();
+      queue = shuffleArray(pool);
+      queueIdx = 0;
+      loadCurrentFromQueue();
+      draw();
+      autoPlayDictationIfNeeded();
+    }
+
+    function advanceNext() {
+      onStopAudio();
+      queueIdx += 1;
+      loadCurrentFromQueue();
+      draw();
+      autoPlayDictationIfNeeded();
+    }
+
+    function applyResult(isCorrect, userText, correctText) {
+      if (!currentChallenge || resultState) return;
+      resultState = { isCorrect, userText, correctText };
+
+      if (isCorrect) {
+        streak += 1;
+        solvedCount += 1;
+        playSfx('easy');
+      } else {
+        streak = 0;
+        playSfx('again');
+        // Ubaci pogriješenu rečenicu ponovno 3-4 mjesta kasnije u red
+        const remaining = queue.length - 1 - queueIdx;
+        const offset = remaining >= 4 ? 4 : Math.max(1, remaining + 1);
+        const insertAt = Math.min(queueIdx + offset, queue.length);
+        queue.splice(insertAt, 0, currentChallenge.sentence);
+      }
+
+      draw();
+
+      if (isCorrect) {
+        setTimeout(() => {
+          if (!stageEl.isConnected || !currentChallenge) return;
+          const btn = stageEl.querySelector('[data-sd-audio="1"]');
+          onPlayAudio({
+            audioKey: currentChallenge.sentence.audioKey,
+            fallbackText: currentChallenge.sentence.text,
+            rate: 1.0,
+            buttonEl: btn
+          });
+        }, 70);
+      }
+    }
+
+    function checkCurrentAnswer() {
+      if (!currentChallenge || resultState) return;
+      const sent = currentChallenge.sentence;
+
+      if (drillMode === 'slag' || drillMode === 'diktat') {
+        if (!selectedIndices.length) return;
+        const built = selectedIndices.map((idx) => currentChallenge.bank[idx].word).join(' ');
+        const ok = normalizeSentenceForCheck(built) === normalizeSentenceForCheck(sent.text);
+        applyResult(ok, built, sent.text);
+      } else if (drillMode === 'tipkaj') {
+        const trimmed = typedValue.trim();
+        if (!trimmed) return;
+        const ok = normalizeSentenceForCheck(trimmed) === normalizeSentenceForCheck(sent.text);
+        applyResult(ok, trimmed, sent.text);
+      }
+    }
+
+    function bindEnterKey() {
+      cleanupInputLabListeners();
+      activeKeyHandler = (e) => {
+        if (!stageEl.isConnected) {
+          cleanupInputLabListeners();
+          return;
+        }
+        if (e.key === 'Enter' && !e.repeat) {
+          if (resultState) {
+            e.preventDefault();
+            advanceNext();
+          } else if (drillMode === 'tipkaj' && typedValue.trim()) {
+            e.preventDefault();
+            checkCurrentAnswer();
+          } else if ((drillMode === 'slag' || drillMode === 'diktat') && selectedIndices.length > 0) {
+            e.preventDefault();
+            checkCurrentAnswer();
+          }
+        }
+      };
+      global.document.addEventListener('keydown', activeKeyHandler);
+    }
+
+    function draw() {
+      const poolCount = getFilteredPool().length;
+
+      let drillBodyHtml = '';
+      if (!currentChallenge) {
+        drillBodyHtml = `
+          <div class="sub-panel mono" style="text-align:center; padding: 26px;">
+            NEMA REČENICA ZA ODABRANU RAZINU.
+          </div>
+        `;
+      } else {
+        const sent = currentChallenge.sentence;
+
+        if (drillMode === 'slag') {
+          const chosenHtml = selectedIndices.length
+            ? selectedIndices.map((bIdx, pos) => `
+                <button type="button" class="hw-key hw-key--sm hw-key--accent" data-sd-rem="${pos}" ${resultState ? 'disabled' : ''}>
+                  ${escapeHtml(currentChallenge.bank[bIdx].word)}
+                </button>
+              `).join('')
+            : `<span class="mono" style="font-size: 0.72rem; color: var(--text-muted);">KLIKNI BLOKOVE ISPOD (PAZI NA ZAMKE!)</span>`;
+
+          const bankHtml = currentChallenge.bank.map((blk, bIdx) => {
+            const used = selectedIndices.includes(bIdx);
+            return `
+              <button type="button" class="hw-key hw-key--sm" data-sd-add="${bIdx}" ${used || resultState ? 'disabled' : ''}>
+                ${escapeHtml(blk.word)}
+              </button>
+            `;
+          }).join('');
+
+          drillBodyHtml = `
+            <div class="sd-prompt-lcd">
+              <div class="mono sd-prompt-tag">SLAGANJE // ${escapeHtml(sent.levelId)} · ${escapeHtml(sent.moduleCode)}</div>
+              <div class="sd-prompt-hr">${escapeHtml(sent.hr)}</div>
+            </div>
+
+            <div class="exam-sb-tray sd-wrap-tray">${chosenHtml}</div>
+            <div class="exam-sb-bank sd-wrap-bank">${bankHtml}</div>
+
+            ${!resultState ? `
+              <div class="sd-action-row">
+                ${selectedIndices.length > 0 ? `<button type="button" class="hw-key hw-key--sm" data-sd-clear>PONIŠTI</button>` : '<span></span>'}
+                <button type="button" class="hw-key hw-key--accent" data-sd-check ${selectedIndices.length === 0 ? 'disabled' : ''}>
+                  PROVJERI [ENTER]
+                </button>
+              </div>
+            ` : ''}
+          `;
+        } else if (drillMode === 'dopuni') {
+          drillBodyHtml = `
+            <div class="sd-prompt-lcd">
+              <div class="mono sd-prompt-tag">DOPUNI // ${escapeHtml(sent.levelId)} · ${escapeHtml(sent.moduleCode)}</div>
+              <div class="sd-cloze-sentence" lang="${escapeHtml(langId)}" style="${langId === 'de' ? 'font-family: var(--font-sans);' : ''}">
+                ${escapeHtml(currentChallenge.maskedSentence)}
+              </div>
+              <div class="sd-prompt-hr-sub">${escapeHtml(sent.hr)}</div>
+            </div>
+
+            <div class="sd-cloze-grid">
+              ${currentChallenge.options.map((opt) => {
+                let extraClass = '';
+                if (resultState) {
+                  if (opt.toLowerCase() === currentChallenge.targetWord.toLowerCase()) extraClass = 'is-cloze-right';
+                  else if (opt === resultState.userText) extraClass = 'is-cloze-wrong';
+                }
+                return `
+                  <button type="button" class="hw-key sd-cloze-btn ${extraClass}" data-sd-cloze="${escapeHtml(opt)}" ${resultState ? 'disabled' : ''}>
+                    ${escapeHtml(opt)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (drillMode === 'diktat') {
+          const chosenHtml = selectedIndices.length
+            ? selectedIndices.map((bIdx, pos) => `
+                <button type="button" class="hw-key hw-key--sm hw-key--accent" data-sd-rem="${pos}" ${resultState ? 'disabled' : ''}>
+                  ${escapeHtml(currentChallenge.bank[bIdx].word)}
+                </button>
+              `).join('')
+            : `<span class="mono" style="font-size: 0.72rem; color: var(--text-muted);">POSLUŠAJ I SLOŽI TOČNO ONO ŠTO ČUJEŠ...</span>`;
+
+          const bankHtml = currentChallenge.bank.map((blk, bIdx) => {
+            const used = selectedIndices.includes(bIdx);
+            return `
+              <button type="button" class="hw-key hw-key--sm" data-sd-add="${bIdx}" ${used || resultState ? 'disabled' : ''}>
+                ${escapeHtml(blk.word)}
+              </button>
+            `;
+          }).join('');
+
+          drillBodyHtml = `
+            <div class="sd-prompt-lcd">
+              <div class="mono sd-prompt-tag">DIKTAT // ${escapeHtml(sent.levelId)} · ${escapeHtml(sent.moduleCode)}</div>
+              <div class="audio-pair" style="justify-content:center; margin: 10px 0 4px;">
+                <button type="button" class="hw-key hw-key--accent sd-big-audio" data-sd-audio="1">
+                  <span class="hw-led is-audio-led"></span>
+                  ${Icons.speaker} <span>POSLUŠAJ 1.0x</span>
+                </button>
+                <button type="button" class="hw-key" data-sd-audio="0.75" style="background:#2A2A28; color:#E8E8E3; border-color:#555;">
+                  <span class="hw-led is-audio-led"></span>
+                  ${Icons.speaker} <span>0.75x</span>
+                </button>
+              </div>
+              ${resultState ? `<div class="sd-prompt-hr-sub" style="margin-top: 8px; color: #E8E8E3;">${escapeHtml(sent.hr)}</div>` : ''}
+            </div>
+
+            <div class="exam-sb-tray sd-wrap-tray">${chosenHtml}</div>
+            <div class="exam-sb-bank sd-wrap-bank">${bankHtml}</div>
+
+            ${!resultState ? `
+              <div class="sd-action-row">
+                ${selectedIndices.length > 0 ? `<button type="button" class="hw-key hw-key--sm" data-sd-clear>PONIŠTI</button>` : '<span></span>'}
+                <button type="button" class="hw-key hw-key--accent" data-sd-check ${selectedIndices.length === 0 ? 'disabled' : ''}>
+                  PROVJERI [ENTER]
+                </button>
+              </div>
+            ` : ''}
+          `;
+        } else {
+          // 'tipkaj'
+          drillBodyHtml = `
+            <div class="sd-prompt-lcd">
+              <div class="mono sd-prompt-tag">TIPKAJ // HARDCORE PRIJEVOD · ${escapeHtml(sent.levelId)} · ${escapeHtml(sent.moduleCode)}</div>
+              <div class="sd-prompt-hr">${escapeHtml(sent.hr)}</div>
+            </div>
+
+            <div class="sd-type-box">
+              <input
+                type="text"
+                id="sd-type-input"
+                class="sd-type-input"
+                value="${escapeHtml(typedValue)}"
+                placeholder="${langId === 'de' ? 'Upiši njemački prijevod...' : 'Upiši korejski prijevod (Hangul)...'}"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                ${resultState ? 'disabled' : ''}
+              />
+            </div>
+
+            ${!resultState ? `
+              <div class="sd-action-row">
+                <span class="mono" style="font-size: 0.68rem; color: var(--text-muted);">INTERPUNKCIJA I VELIKA SLOVA SE IGNORIRAJU</span>
+                <button type="button" class="hw-key hw-key--accent" data-sd-check>
+                  PROVJERI [ENTER]
+                </button>
+              </div>
+            ` : ''}
+          `;
+        }
+
+        if (resultState) {
+          drillBodyHtml += `
+            <div class="sd-feedback-box ${resultState.isCorrect ? 'is-ok' : 'is-err'}">
+              <div class="sd-feedback-head">
+                <span class="mono" style="font-weight: 700;">
+                  ${resultState.isCorrect ? '✓ TOČNO!' : '✕ NETOČNO · VRAĆENO U RED ZA PONAVLJANJE'}
+                </span>
+                <button type="button" class="hw-key hw-key--sm" data-sd-audio="1">
+                  <span class="hw-led is-audio-led"></span>
+                  ${Icons.speaker} <span>SLUŠAJ</span>
+                </button>
+              </div>
+              ${!resultState.isCorrect ? `
+                <div class="exam-mistake-compare" style="margin-top: 6px;">
+                  <div class="exam-ans-wrong"><span class="mono">TVOJ UNOS:</span> ${escapeHtml(resultState.userText)}</div>
+                  <div class="exam-ans-right"><span class="mono">TOČAN ODGOVOR:</span> ${escapeHtml(resultState.correctText)}</div>
+                </div>
+              ` : `
+                <div style="font-size: 0.96rem; font-weight: 600; margin-top: 4px;" lang="${escapeHtml(langId)}">
+                  ${escapeHtml(sent.text)}
+                </div>
+              `}
+              <div style="display: flex; justify-content: flex-end; margin-top: 10px;">
+                <button type="button" class="hw-key hw-key--accent" data-sd-next>
+                  SLJEDEĆA → [ENTER]
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      stageEl.innerHTML = `
+        <section class="hw-chassis" style="padding: 16px;">
+          ${renderScrews()}
+          <div class="sd-top-bar">
+            <div class="mode-key-group" role="group" aria-label="Filter razine rečenica">
+              ${enabledLevels.map((lv) => `
+                <button type="button" class="hw-key hw-key--sm ${levelFilter === lv ? 'hw-key--accent' : ''}" data-sd-lvl="${escapeHtml(lv)}">[ ${escapeHtml(lv)} ]</button>
+              `).join('')}
+              <button type="button" class="hw-key hw-key--sm ${levelFilter === 'all' ? 'hw-key--accent' : ''}" data-sd-lvl="all">[ SVE ]</button>
+            </div>
+
+            <div class="mono sd-counters">
+              <span>STREAK: <strong style="color: ${streak > 0 ? 'var(--signal-orange)' : 'var(--text-primary)'};">${String(streak).padStart(2, '0')}</strong></span>
+              <span>RIJEŠENO: <strong>${String(solvedCount).padStart(2, '0')}</strong></span>
+              <span style="color: var(--text-muted);">BAZA: ${poolCount}</span>
+            </div>
+          </div>
+
+          ${drillBodyHtml}
+        </section>
+      `;
+
+      stageEl.querySelectorAll('[data-sd-lvl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playSfx('click');
+          levelFilter = btn.getAttribute('data-sd-lvl') || 'all';
+          resetQueue();
+        });
+      });
+
+      stageEl.querySelectorAll('[data-sd-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (resultState) return;
+          const bIdx = Number(btn.getAttribute('data-sd-add'));
+          if (!selectedIndices.includes(bIdx)) {
+            playSfx('click');
+            selectedIndices.push(bIdx);
+            draw();
+          }
+        });
+      });
+
+      stageEl.querySelectorAll('[data-sd-rem]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (resultState) return;
+          const pos = Number(btn.getAttribute('data-sd-rem'));
+          playSfx('click');
+          selectedIndices.splice(pos, 1);
+          draw();
+        });
+      });
+
+      const clearBtn = stageEl.querySelector('[data-sd-clear]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          playSfx('click');
+          selectedIndices = [];
+          draw();
+        });
+      }
+
+      stageEl.querySelectorAll('[data-sd-cloze]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (resultState || !currentChallenge) return;
+          const chosen = btn.getAttribute('data-sd-cloze') || '';
+          const ok = chosen.toLowerCase() === currentChallenge.targetWord.toLowerCase();
+          applyResult(ok, chosen, currentChallenge.sentence.text);
+        });
+      });
+
+      const typeInput = stageEl.querySelector('#sd-type-input');
+      if (typeInput) {
+        typeInput.addEventListener('input', () => {
+          typedValue = typeInput.value;
+        });
+        if (!resultState) {
+          setTimeout(() => {
+            try { typeInput.focus(); } catch (_) {}
+          }, 30);
+        }
+      }
+
+      const checkBtn = stageEl.querySelector('[data-sd-check]');
+      if (checkBtn) checkBtn.addEventListener('click', checkCurrentAnswer);
+
+      const nextBtn = stageEl.querySelector('[data-sd-next]');
+      if (nextBtn) nextBtn.addEventListener('click', advanceNext);
+
+      stageEl.querySelectorAll('[data-sd-audio]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!currentChallenge) return;
+          onPlayAudio({
+            audioKey: currentChallenge.sentence.audioKey,
+            fallbackText: currentChallenge.sentence.text,
+            rate: Number(btn.getAttribute('data-sd-audio')) || 1.0,
+            buttonEl: btn
+          });
+        });
+      });
+    }
+
+    bindEnterKey();
+    resetQueue();
+  }
+
   function renderInputLabView(container, props) {
     const langId = (props.languageConfig && props.languageConfig.id) || 'ko';
-    if (langId === 'de') {
-      renderGermanArticleBlitz(container, props);
-    } else {
-      renderKoreanWritePad(container, props);
+    const shortCode = (props.languageConfig && props.languageConfig.shortCode) || 'KR';
+    const classicLabel = langId === 'de' ? 'DER/DIE/DAS' : 'WRITE_PAD';
+    let activeLabTab = 'classic'; // 'classic' | 'slag' | 'dopuni' | 'diktat' | 'tipkaj'
+
+    function drawShell() {
+      cleanupInputLabListeners();
+      if (props.onStopAudio) props.onStopAudio();
+
+      container.innerHTML = `
+        <div class="il-safe-header">
+          <button type="button" class="hw-key exam-exit-btn" data-il-action="back">
+            ${Icons.arrowLeft}
+            <span>NAZAD</span>
+          </button>
+          <span class="mono" style="font-size: 0.76rem; font-weight: 700;">
+            ${escapeHtml(shortCode)} // INPUT_LAB
+          </span>
+        </div>
+
+        <section class="hw-chassis il-mode-switcher-chassis" style="padding: 12px 14px; margin-bottom: 14px;">
+          <div class="mode-key-group il-mode-tabs" role="tablist" aria-label="Načini vježbanja u INPUT_LAB">
+            <button type="button" class="hw-key hw-key--sm ${activeLabTab === 'classic' ? 'hw-key--accent' : ''}" data-il-tab="classic">[ ${escapeHtml(classicLabel)} ]</button>
+            <button type="button" class="hw-key hw-key--sm ${activeLabTab === 'slag' ? 'hw-key--accent' : ''}" data-il-tab="slag">[ SLAGANJE ]</button>
+            <button type="button" class="hw-key hw-key--sm ${activeLabTab === 'dopuni' ? 'hw-key--accent' : ''}" data-il-tab="dopuni">[ DOPUNI ]</button>
+            <button type="button" class="hw-key hw-key--sm ${activeLabTab === 'diktat' ? 'hw-key--accent' : ''}" data-il-tab="diktat">[ DIKTAT ]</button>
+            <button type="button" class="hw-key hw-key--sm ${activeLabTab === 'tipkaj' ? 'hw-key--accent' : ''}" data-il-tab="tipkaj">[ TIPKAJ ]</button>
+          </div>
+        </section>
+
+        <div id="il-stage-root"></div>
+      `;
+
+      const backBtn = container.querySelector('[data-il-action="back"]');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          cleanupInputLabListeners();
+          if (props.onStopAudio) props.onStopAudio();
+          if (props.onBackToDashboard) props.onBackToDashboard();
+        });
+      }
+
+      container.querySelectorAll('[data-il-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextTab = btn.getAttribute('data-il-tab');
+          if (!nextTab || nextTab === activeLabTab) return;
+          playSfx('click');
+          activeLabTab = nextTab;
+          drawShell();
+        });
+      });
+
+      const stageRoot = container.querySelector('#il-stage-root');
+      if (!stageRoot) return;
+
+      if (activeLabTab === 'classic') {
+        if (langId === 'de') {
+          renderGermanArticleBlitz(stageRoot, props);
+        } else {
+          renderKoreanWritePad(stageRoot, props);
+        }
+      } else {
+        renderEndlessSentenceDrills(stageRoot, props, activeLabTab);
+      }
     }
+
+    drawShell();
   }
 
   global.KorakComponents = global.KorakComponents || {};
