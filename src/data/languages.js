@@ -75,6 +75,8 @@
       dialoguesRegistryKey: 'de-dialogues',
       vocabPacksPath: './src/data/german/vocab-packs.json',
       vocabPacksRegistryKey: 'de-vocab-packs',
+      readingPath: './src/data/german/reading.json',
+      readingRegistryKey: 'de-reading',
       descriptionHr: 'Potpuni tečaj njemačkog jezika (razine A1, A2 i B1) s članovima u boji, glagolskim oblicima, dijalozima, karticama i adaptivnim ponavljanjem.',
       levels: [
         {
@@ -124,5 +126,6 @@
   global.KorakData.courses = global.KorakData.courses || {};
   global.KorakData.dialogues = global.KorakData.dialogues || {};
   global.KorakData.vocabPacks = global.KorakData.vocabPacks || {};
+  global.KorakData.reading = global.KorakData.reading || {};
   global.KorakData.koreanA1Parts = global.KorakData.koreanA1Parts || [];
 })(window);

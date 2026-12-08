@@ -37,6 +37,7 @@
         B1: { masteredItems: {}, quizScores: {} }
       },
       completedDialogues: {},
+      completedReadings: {},
       activityDates: {},
       wrongAnswers: {},
       dailyMixDates: {}
@@ -125,6 +126,7 @@
     if (!lp.levelProgress.A1) lp.levelProgress.A1 = { masteredItems: {}, quizScores: {} };
     if (!lp.levelProgress.A2) lp.levelProgress.A2 = { masteredItems: {}, quizScores: {} };
     lp.completedDialogues = lp.completedDialogues || {};
+    lp.completedReadings = lp.completedReadings || {};
     lp.activityDates = lp.activityDates || {};
     lp.wrongAnswers = lp.wrongAnswers || {};
     lp.dailyMixDates = lp.dailyMixDates || {};
@@ -489,6 +491,26 @@
       lp.activityDates[formatLocalDateKey(new Date())] = true;
       safeWrite(PROGRESS_KEY, root);
       if (completed) this.logActivityPoints(3);
+      return lp;
+    },
+
+    getCompletedReadings(langId) {
+      const lp = this.getProgress(langId);
+      return (lp && lp.completedReadings) ? lp.completedReadings : {};
+    },
+
+    markReadingCompleted(langId, readingId, completed = true) {
+      const root = readRootProgress();
+      const lp = ensureLangBucket(root, langId);
+      lp.completedReadings = lp.completedReadings || {};
+      if (completed) {
+        lp.completedReadings[readingId] = true;
+      } else {
+        delete lp.completedReadings[readingId];
+      }
+      lp.activityDates[formatLocalDateKey(new Date())] = true;
+      safeWrite(PROGRESS_KEY, root);
+      if (completed) this.logActivityPoints(5);
       return lp;
     },
 

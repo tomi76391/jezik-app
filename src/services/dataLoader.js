@@ -8,7 +8,8 @@
   const cache = {};
   const dialoguesCache = {};
   const vocabPacksCache = {};
-  const ASSET_VER = '20261208c';
+  const readingCache = {};
+  const ASSET_VER = '20261208d';
 
   function withVer(url) {
     return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VER}`;
@@ -173,6 +174,30 @@
 
       vocabPacksCache[langId] = normalizePackItems(fallback || []);
       return vocabPacksCache[langId];
+    },
+
+    async loadReadingTexts(langId) {
+      if (readingCache[langId]) return readingCache[langId];
+      const lang = this.getLanguageById(langId);
+
+      if (lang && lang.readingPath && global.location.protocol !== 'file:') {
+        try {
+          const response = await global.fetch(withVer(lang.readingPath), { cache: 'no-store' });
+          if (response.ok) {
+            const json = await response.json();
+            const list = Array.isArray(json) ? json : (json.texts || []);
+            readingCache[langId] = list;
+            return readingCache[langId];
+          }
+        } catch (_) {}
+      }
+
+      const fallback = global.KorakData &&
+        global.KorakData.reading &&
+        global.KorakData.reading[(lang && lang.readingRegistryKey) || `${langId}-reading`];
+
+      readingCache[langId] = fallback || [];
+      return readingCache[langId];
     }
   };
 

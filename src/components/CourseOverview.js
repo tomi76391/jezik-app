@@ -20,6 +20,7 @@
       srsStats,
       habitStats,
       vaultCount = 0,
+      readingStats,
       vocabPackSummary,
       examResult,
       onOpenModule,
@@ -28,6 +29,7 @@
       onOpenSrsReview,
       onOpenAudioDeck,
       onOpenErrorVault,
+      onOpenReadingLab,
       onOpenVocabPack,
       onOpenLevelExam,
       onChangeDailyGoal
@@ -259,6 +261,18 @@
                 <span class="hw-led ${vaultCount > 0 ? 'daily-mix-led-active' : ''}"></span>
                 <span>VAULT (${vaultCount})</span>
               </button>
+              ${readingStats && readingStats.total > 0 ? `
+                <button
+                  type="button"
+                  class="hw-key hw-key--sm"
+                  data-action="open-reading-lab"
+                  title="Kratki tekstovi za čitanje s audiom (READING_LAB)"
+                >
+                  <span class="hw-led ${readingStats.done >= readingStats.total ? 'exam-led-pass' : 'is-on'}"></span>
+                  ${Icons.book}
+                  <span>READ: ${readingStats.done}/${readingStats.total}</span>
+                </button>
+              ` : ''}
             </div>
           </div>
         ` : ''}
@@ -400,6 +414,11 @@
     const vaultBtn = container.querySelector('[data-action="open-error-vault"]');
     if (vaultBtn && onOpenErrorVault) {
       vaultBtn.addEventListener('click', onOpenErrorVault);
+    }
+
+    const readingBtn = container.querySelector('[data-action="open-reading-lab"]');
+    if (readingBtn && onOpenReadingLab) {
+      readingBtn.addEventListener('click', onOpenReadingLab);
     }
 
     const vocabPackBtn = container.querySelector('[data-action="open-vocab-pack"]');

@@ -20,6 +20,7 @@
     coursesByLevel: {},
     dialogues: [],
     vocabPacks: [],
+    readingTexts: [],
     activeView: 'dashboard', // 'dashboard' | 'lesson' | 'daily_mix' | 'lexicon' | 'dialogues' | 'flashcards' | 'settings'
     activeModuleId: null,
     activeTab: 'review',
@@ -96,6 +97,7 @@
     if (state.activeView === 'audio_deck') return `${shortLang} // AUDIO_DECK`;
     if (state.activeView === 'level_exam') return `${shortLang} // ${lvl} // LEVEL_EXAM`;
     if (state.activeView === 'error_vault') return `${shortLang} // ERROR_VAULT`;
+    if (state.activeView === 'reading_lab') return `${shortLang} // READING_LAB`;
     if (state.activeView === 'flashcards') return `${shortLang} // ${lvl} // KARTICE`;
     if (state.activeView === 'dialogues') return `${shortLang} // ${lvl} // RAZGOVORI`;
     if (state.activeView === 'lexicon') return `${shortLang} // ${lvl} // RJEČNIK`;
@@ -232,9 +234,24 @@
     if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
     if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
     if (UI.cleanupLevelExam) UI.cleanupLevelExam();
+    if (UI.cleanupReadingLab) UI.cleanupReadingLab();
     state.activeView = 'error_vault';
     state.activeModuleId = null;
     global.location.hash = 'error-vault';
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+    renderHeader();
+    renderMain();
+  }
+
+  function navigateToReadingLab() {
+    speech.stop();
+    if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
+    if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+    if (UI.cleanupLevelExam) UI.cleanupLevelExam();
+    if (UI.cleanupReadingLab) UI.cleanupReadingLab();
+    state.activeView = 'reading_lab';
+    state.activeModuleId = null;
+    global.location.hash = 'reading-lab';
     global.scrollTo({ top: 0, behavior: 'smooth' });
     renderHeader();
     renderMain();
@@ -432,6 +449,9 @@
     if (state.activeView !== 'level_exam' && UI.cleanupLevelExam) {
       UI.cleanupLevelExam();
     }
+    if (state.activeView !== 'reading_lab' && UI.cleanupReadingLab) {
+      UI.cleanupReadingLab();
+    }
 
     const langId = getActiveLangId();
     const languageConfig = getActiveLangConfig();
@@ -504,6 +524,20 @@
         },
         onPlayAudio: handlePlayAudio,
         onStopAudio: () => speech.stop(),
+        onBackToDashboard: navigateToDashboard
+      });
+      return;
+    }
+
+    if (state.activeView === 'reading_lab') {
+      UI.renderReadingLabView(mainRoot, {
+        languageConfig,
+        readingTexts: state.readingTexts,
+        initialLevelFilter: selectedLvl,
+        onStopAudio: () => speech.stop(),
+        onMarkReadingCompleted(readingId, done) {
+          state.progress = storage.markReadingCompleted(langId, readingId, done);
+        },
         onBackToDashboard: navigateToDashboard
       });
       return;
@@ -642,6 +676,12 @@
         }
       : null;
 
+    const completedReadMap = storage.getCompletedReadings(langId);
+    const readingStats = {
+      total: (state.readingTexts || []).length,
+      done: (state.readingTexts || []).filter((t) => Boolean(completedReadMap[t.id])).length
+    };
+
     state.activeView = 'dashboard';
     state.activeModuleId = null;
     UI.renderCourseOverview(mainRoot, {
@@ -652,6 +692,7 @@
       srsStats: storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks),
       habitStats: storage.getHabitStats(),
       vaultCount: storage.getErrorVaultForLang(langId).length,
+      readingStats,
       vocabPackSummary,
       examResult: storage.getExamResult(langId, activeCourse.level),
       onOpenModule: navigateToModule,
@@ -660,6 +701,7 @@
       onOpenSrsReview: navigateToSrsReview,
       onOpenAudioDeck: navigateToAudioDeck,
       onOpenErrorVault: navigateToErrorVault,
+      onOpenReadingLab: navigateToReadingLab,
       onOpenVocabPack: navigateToVocabPackCards,
       onOpenLevelExam: navigateToLevelExam,
       onChangeDailyGoal(nextGoal) {
@@ -691,6 +733,9 @@
     } else if (hashId === 'error-vault') {
       state.activeView = 'error_vault';
       state.activeModuleId = null;
+    } else if (hashId === 'reading-lab') {
+      state.activeView = 'reading_lab';
+      state.activeModuleId = null;
     } else if (hashId === 'lexicon') {
       state.activeView = 'lexicon';
       state.activeModuleId = null;
@@ -720,14 +765,16 @@
     state.progress = storage.getProgress(langId);
 
     try {
-      const [coursesByLevel, dialogues, vocabPacks] = await Promise.all([
+      const [coursesByLevel, dialogues, vocabPacks, readingTexts] = await Promise.all([
         dataLoader.loadAllEnabledLevels(langId),
         dataLoader.loadDialogues(langId),
-        dataLoader.loadVocabPacks(langId)
+        dataLoader.loadVocabPacks(langId),
+        dataLoader.loadReadingTexts(langId)
       ]);
       state.coursesByLevel = coursesByLevel;
       state.dialogues = dialogues || [];
       state.vocabPacks = vocabPacks || [];
+      state.readingTexts = readingTexts || [];
 
       if (!state.coursesByLevel[state.settings.selectedLevelId]) {
         state.settings = storage.updateSettings({ selectedLevelId: 'A1' });
