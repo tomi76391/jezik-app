@@ -14,6 +14,7 @@
   const EXAM_RESULTS_KEY = 'exam_results_v1';
   const ACTIVITY_LOG_KEY = 'activity_log_v1';
   const ERROR_VAULT_KEY = 'error_vault_v1';
+  const READING_PROGRESS_KEY = 'reading_progress_v1';
   const DAY_MS = 24 * 60 * 60 * 1000;
   const TEN_MIN_MS = 10 * 60 * 1000;
   const QUIZ_PASS_THRESHOLD = 80;
@@ -382,6 +383,7 @@
     EXAM_RESULTS_KEY,
     ACTIVITY_LOG_KEY,
     ERROR_VAULT_KEY,
+    READING_PROGRESS_KEY,
 
     getSettings() {
       return safeRead(SETTINGS_KEY, DEFAULT_SETTINGS);
@@ -495,13 +497,23 @@
     },
 
     getCompletedReadings(langId) {
-      const lp = this.getProgress(langId);
-      return (lp && lp.completedReadings) ? lp.completedReadings : {};
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
+      const lp = this.getProgress(activeLang);
+      const fromProgress = (lp && lp.completedReadings) ? lp.completedReadings : {};
+      let fromKey = {};
+      try {
+        const raw = JSON.parse(global.localStorage.getItem(READING_PROGRESS_KEY) || '{}');
+        if (raw && typeof raw === 'object' && raw[activeLang] && typeof raw[activeLang] === 'object') {
+          fromKey = raw[activeLang];
+        }
+      } catch (_) {}
+      return Object.assign({}, fromProgress, fromKey);
     },
 
     markReadingCompleted(langId, readingId, completed = true) {
+      const activeLang = langId || this.getSettings().selectedLanguageId || 'ko';
       const root = readRootProgress();
-      const lp = ensureLangBucket(root, langId);
+      const lp = ensureLangBucket(root, activeLang);
       lp.completedReadings = lp.completedReadings || {};
       if (completed) {
         lp.completedReadings[readingId] = true;
@@ -510,6 +522,13 @@
       }
       lp.activityDates[formatLocalDateKey(new Date())] = true;
       safeWrite(PROGRESS_KEY, root);
+
+      try {
+        const rp = JSON.parse(global.localStorage.getItem(READING_PROGRESS_KEY) || '{}') || {};
+        rp[activeLang] = Object.assign({}, lp.completedReadings);
+        safeWrite(READING_PROGRESS_KEY, rp);
+      } catch (_) {}
+
       if (completed) this.logActivityPoints(5);
       return lp;
     },

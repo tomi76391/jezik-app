@@ -315,7 +315,8 @@
         srs: JSON.parse(global.localStorage.getItem(storage.SRS_KEY || 'srs_progress_v1') || '{}'),
         examResults: JSON.parse(global.localStorage.getItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1') || '{}'),
         activityLog: JSON.parse(global.localStorage.getItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1') || '{}'),
-        errorVault: JSON.parse(global.localStorage.getItem(storage.ERROR_VAULT_KEY || 'error_vault_v1') || '{}')
+        errorVault: JSON.parse(global.localStorage.getItem(storage.ERROR_VAULT_KEY || 'error_vault_v1') || '{}'),
+        readingProgress: JSON.parse(global.localStorage.getItem(storage.READING_PROGRESS_KEY || 'reading_progress_v1') || '{}')
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -352,6 +353,9 @@
       }
       if (parsed.errorVault && typeof parsed.errorVault === 'object' && !Array.isArray(parsed.errorVault)) {
         global.localStorage.setItem(storage.ERROR_VAULT_KEY || 'error_vault_v1', JSON.stringify(parsed.errorVault));
+      }
+      if (parsed.readingProgress && typeof parsed.readingProgress === 'object' && !Array.isArray(parsed.readingProgress)) {
+        global.localStorage.setItem(storage.READING_PROGRESS_KEY || 'reading_progress_v1', JSON.stringify(parsed.readingProgress));
       }
       state.settings = storage.getSettings();
       applyTheme(state.settings.theme);

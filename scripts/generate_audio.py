@@ -390,6 +390,27 @@ def collect_audio_jobs(ko_dir: pathlib.Path, out_dir: pathlib.Path):
             if e_text:
                 jobs.append((f"de/{vp_id}_example.mp3", de_out_dir / f"{vp_id}_example.mp3", e_text, VOICE_DE_FEMALE))
 
+    ko_read_path = ko_dir / "reading.json"
+    if ko_read_path.exists():
+        ko_read_out_dir = out_dir / "kr" / "reading"
+        ko_read_out_dir.mkdir(parents=True, exist_ok=True)
+        ko_read_data = json.loads(ko_read_path.read_text(encoding="utf-8"))
+        ko_read_texts = ko_read_data if isinstance(ko_read_data, list) else ko_read_data.get("texts", [])
+        (ko_dir / "reading.js").write_text(
+            "(function (global) {\n  'use strict';\n  global.KorakData = global.KorakData || {};\n"
+            + "  global.KorakData.reading = global.KorakData.reading || {};\n"
+            + "  global.KorakData.reading['ko-reading'] = "
+            + json.dumps(ko_read_texts, ensure_ascii=False, indent=2)
+            + ";\n})(window);\n",
+            encoding="utf-8",
+        )
+        for rt in ko_read_texts:
+            rt_id = rt["id"]
+            raw_body = " ".join(rt["text"]) if isinstance(rt.get("text"), list) else str(rt.get("text", ""))
+            body_text = re.sub(r"\s+", " ", raw_body).strip()
+            if body_text:
+                jobs.append((f"kr/reading/{rt_id}.mp3", ko_read_out_dir / f"{rt_id}.mp3", body_text, VOICE_FEMALE))
+
     de_read_path = de_dir / "reading.json"
     if de_read_path.exists():
         de_read_data = json.loads(de_read_path.read_text(encoding="utf-8"))
