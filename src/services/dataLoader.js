@@ -8,7 +8,7 @@
   const cache = {};
   const dialoguesCache = {};
   const vocabPacksCache = {};
-  const ASSET_VER = '20261208b';
+  const ASSET_VER = '20261208c';
 
   function withVer(url) {
     return `${url}${url.includes('?') ? '&' : '?'}v=${ASSET_VER}`;

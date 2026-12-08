@@ -19,6 +19,7 @@
       telemetry,
       srsStats,
       habitStats,
+      vaultCount = 0,
       vocabPackSummary,
       examResult,
       onOpenModule,
@@ -26,6 +27,7 @@
       onOpenInputLab,
       onOpenSrsReview,
       onOpenAudioDeck,
+      onOpenErrorVault,
       onOpenVocabPack,
       onOpenLevelExam,
       onChangeDailyGoal
@@ -248,6 +250,15 @@
                 ${Icons.speaker}
                 <span>AUDIO_DECK</span>
               </button>
+              <button
+                type="button"
+                class="hw-key hw-key--sm"
+                data-action="open-error-vault"
+                title="Trezor slabih točaka (ERROR_VAULT)"
+              >
+                <span class="hw-led ${vaultCount > 0 ? 'daily-mix-led-active' : ''}"></span>
+                <span>VAULT (${vaultCount})</span>
+              </button>
             </div>
           </div>
         ` : ''}
@@ -384,6 +395,11 @@
     const audioDeckBtn = container.querySelector('[data-action="open-audio-deck"]');
     if (audioDeckBtn && onOpenAudioDeck) {
       audioDeckBtn.addEventListener('click', onOpenAudioDeck);
+    }
+
+    const vaultBtn = container.querySelector('[data-action="open-error-vault"]');
+    if (vaultBtn && onOpenErrorVault) {
+      vaultBtn.addEventListener('click', onOpenErrorVault);
     }
 
     const vocabPackBtn = container.querySelector('[data-action="open-vocab-pack"]');

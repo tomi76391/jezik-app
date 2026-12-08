@@ -10,7 +10,7 @@
  * - Auto-update: skipWaiting() + clients.claim() + automatsko čišćenje starih shell cacheova.
  */
 
-const SHELL_CACHE = 'korak-shell-v20261208b';
+const SHELL_CACHE = 'korak-shell-v20261208c';
 const AUDIO_CACHE = 'audio-cache';
 const AUDIO_META_CACHE = 'audio-cache-meta';
 const AUDIO_MAX_ENTRIES = 2000;
@@ -53,6 +53,7 @@ const SHELL_PRECACHE_URLS = [
   '/src/components/InputLabView.js',
   '/src/components/AudioDeckView.js',
   '/src/components/LevelExamView.js',
+  '/src/components/ErrorVaultView.js',
   '/src/components/LexiconView.js',
   '/src/components/DialoguesView.js',
   '/src/components/LessonView.js',

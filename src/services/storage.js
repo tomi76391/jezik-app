@@ -13,6 +13,7 @@
   const SRS_KEY = 'srs_progress_v1';
   const EXAM_RESULTS_KEY = 'exam_results_v1';
   const ACTIVITY_LOG_KEY = 'activity_log_v1';
+  const ERROR_VAULT_KEY = 'error_vault_v1';
   const DAY_MS = 24 * 60 * 60 * 1000;
   const TEN_MIN_MS = 10 * 60 * 1000;
   const QUIZ_PASS_THRESHOLD = 80;
@@ -354,11 +355,31 @@
     return best;
   }
 
+  function readErrorVaultRoot() {
+    try {
+      const raw = global.localStorage.getItem(ERROR_VAULT_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function writeErrorVaultRoot(map) {
+    safeWrite(ERROR_VAULT_KEY, map || {});
+  }
+
+  function langIdToVaultCode(langId) {
+    return (langId === 'de' || String(langId).toUpperCase() === 'DE') ? 'DE' : 'KR';
+  }
+
   const StorageService = {
     QUIZ_PASS_THRESHOLD,
     SRS_KEY,
     EXAM_RESULTS_KEY,
     ACTIVITY_LOG_KEY,
+    ERROR_VAULT_KEY,
 
     getSettings() {
       return safeRead(SETTINGS_KEY, DEFAULT_SETTINGS);
@@ -511,7 +532,95 @@
       });
       if (examChanged) writeExamResultsRoot(examMap);
 
+      this.clearErrorVaultForLang(activeLang);
+
       return root.progressByLanguage[activeLang];
+    },
+
+    getErrorVaultMap() {
+      return readErrorVaultRoot();
+    },
+
+    getErrorVaultForLang(langId) {
+      const code = langIdToVaultCode(langId);
+      const map = readErrorVaultRoot();
+      return Object.keys(map)
+        .map((id) => Object.assign({ id }, map[id]))
+        .filter((entry) => entry && entry.lang === code)
+        .sort((a, b) => ((Number(b.mistakes) || 0) - (Number(a.mistakes) || 0)) || ((Number(b.lastSeen) || 0) - (Number(a.lastSeen) || 0)));
+    },
+
+    recordVaultError({ id, langId, level, source, prompt, answer, audio }) {
+      if (!id || !prompt || !answer) return null;
+      const code = langIdToVaultCode(langId);
+      const key = `${code.toLowerCase()}::${id}`;
+      const map = readErrorVaultRoot();
+      const prev = map[key] || null;
+      const next = {
+        lang: code,
+        level: level || 'A1',
+        source: source || 'PRACTICE',
+        prompt: String(prompt),
+        answer: String(answer),
+        audio: audio ? String(audio) : '',
+        streak: 0,
+        mistakes: (prev ? (Number(prev.mistakes) || 0) : 0) + 1,
+        lastSeen: Date.now()
+      };
+      map[key] = next;
+      writeErrorVaultRoot(map);
+      return Object.assign({ id: key }, next);
+    },
+
+    recordVaultPracticeResult(itemKey, isCorrect) {
+      if (!itemKey) return { cleared: false, entry: null };
+      const map = readErrorVaultRoot();
+      const prev = map[itemKey];
+      if (!prev) return { cleared: false, entry: null };
+
+      if (isCorrect) {
+        const nextStreak = (Number(prev.streak) || 0) + 1;
+        this.logActivityPoints(1);
+        if (nextStreak >= 2) {
+          delete map[itemKey];
+          writeErrorVaultRoot(map);
+          return { cleared: true, entry: null };
+        }
+        prev.streak = nextStreak;
+        prev.lastSeen = Date.now();
+        map[itemKey] = prev;
+        writeErrorVaultRoot(map);
+        return { cleared: false, entry: Object.assign({ id: itemKey }, prev) };
+      }
+
+      prev.streak = 0;
+      prev.mistakes = (Number(prev.mistakes) || 0) + 1;
+      prev.lastSeen = Date.now();
+      map[itemKey] = prev;
+      writeErrorVaultRoot(map);
+      return { cleared: false, entry: Object.assign({ id: itemKey }, prev) };
+    },
+
+    removeVaultItem(itemKey) {
+      if (!itemKey) return;
+      const map = readErrorVaultRoot();
+      if (Object.prototype.hasOwnProperty.call(map, itemKey)) {
+        delete map[itemKey];
+        writeErrorVaultRoot(map);
+      }
+    },
+
+    clearErrorVaultForLang(langId) {
+      const code = langIdToVaultCode(langId);
+      const map = readErrorVaultRoot();
+      let changed = false;
+      Object.keys(map).forEach((k) => {
+        if (map[k] && map[k].lang === code) {
+          delete map[k];
+          changed = true;
+        }
+      });
+      if (changed) writeErrorVaultRoot(map);
     },
 
     getExamResultsMap() {

@@ -256,6 +256,17 @@
       }
 
       if (rating === 'again') {
+        if (storage && storage.recordVaultError) {
+          storage.recordVaultError({
+            id: card.item.id,
+            langId,
+            level: card.levelId,
+            source: 'SRS_CARDS',
+            prompt: card.item.translationHr || '',
+            answer: getTermText(card.item),
+            audio: `${card.item.id}_word`
+          });
+        }
         const remaining = deck.length - 1 - currentIdx;
         const offset = remaining >= 3 ? 3 : remaining + 1;
         const insertAt = Math.min(currentIdx + offset, deck.length);

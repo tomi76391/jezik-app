@@ -95,6 +95,7 @@
     if (state.activeView === 'input_lab') return `${shortLang} // INPUT_LAB`;
     if (state.activeView === 'audio_deck') return `${shortLang} // AUDIO_DECK`;
     if (state.activeView === 'level_exam') return `${shortLang} // ${lvl} // LEVEL_EXAM`;
+    if (state.activeView === 'error_vault') return `${shortLang} // ERROR_VAULT`;
     if (state.activeView === 'flashcards') return `${shortLang} // ${lvl} // KARTICE`;
     if (state.activeView === 'dialogues') return `${shortLang} // ${lvl} // RAZGOVORI`;
     if (state.activeView === 'lexicon') return `${shortLang} // ${lvl} // RJEČNIK`;
@@ -226,6 +227,19 @@
     renderMain();
   }
 
+  function navigateToErrorVault() {
+    speech.stop();
+    if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
+    if (UI.cleanupAudioDeck) UI.cleanupAudioDeck();
+    if (UI.cleanupLevelExam) UI.cleanupLevelExam();
+    state.activeView = 'error_vault';
+    state.activeModuleId = null;
+    global.location.hash = 'error-vault';
+    global.scrollTo({ top: 0, behavior: 'smooth' });
+    renderHeader();
+    renderMain();
+  }
+
   function navigateToSrsReview() {
     speech.stop();
     if (UI.cleanupInputLabListeners) UI.cleanupInputLabListeners();
@@ -283,7 +297,8 @@
         progress: JSON.parse(global.localStorage.getItem('korak_hw_progress_v2') || '{}'),
         srs: JSON.parse(global.localStorage.getItem(storage.SRS_KEY || 'srs_progress_v1') || '{}'),
         examResults: JSON.parse(global.localStorage.getItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1') || '{}'),
-        activityLog: JSON.parse(global.localStorage.getItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1') || '{}')
+        activityLog: JSON.parse(global.localStorage.getItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1') || '{}'),
+        errorVault: JSON.parse(global.localStorage.getItem(storage.ERROR_VAULT_KEY || 'error_vault_v1') || '{}')
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -317,6 +332,9 @@
       }
       if (parsed.activityLog && typeof parsed.activityLog === 'object' && !Array.isArray(parsed.activityLog)) {
         global.localStorage.setItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1', JSON.stringify(parsed.activityLog));
+      }
+      if (parsed.errorVault && typeof parsed.errorVault === 'object' && !Array.isArray(parsed.errorVault)) {
+        global.localStorage.setItem(storage.ERROR_VAULT_KEY || 'error_vault_v1', JSON.stringify(parsed.errorVault));
       }
       state.settings = storage.getSettings();
       applyTheme(state.settings.theme);
@@ -491,6 +509,16 @@
       return;
     }
 
+    if (state.activeView === 'error_vault') {
+      UI.renderErrorVaultView(mainRoot, {
+        languageConfig,
+        onPlayAudio: handlePlayAudio,
+        onStopAudio: () => speech.stop(),
+        onBackToDashboard: navigateToDashboard
+      });
+      return;
+    }
+
     if (state.activeView === 'level_exam') {
       UI.renderLevelExamView(mainRoot, {
         languageConfig,
@@ -623,6 +651,7 @@
       telemetry: activeTelemetry,
       srsStats: storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks),
       habitStats: storage.getHabitStats(),
+      vaultCount: storage.getErrorVaultForLang(langId).length,
       vocabPackSummary,
       examResult: storage.getExamResult(langId, activeCourse.level),
       onOpenModule: navigateToModule,
@@ -630,6 +659,7 @@
       onOpenInputLab: navigateToInputLab,
       onOpenSrsReview: navigateToSrsReview,
       onOpenAudioDeck: navigateToAudioDeck,
+      onOpenErrorVault: navigateToErrorVault,
       onOpenVocabPack: navigateToVocabPackCards,
       onOpenLevelExam: navigateToLevelExam,
       onChangeDailyGoal(nextGoal) {
@@ -657,6 +687,9 @@
       state.activeModuleId = null;
     } else if (hashId === 'level-exam') {
       state.activeView = 'level_exam';
+      state.activeModuleId = null;
+    } else if (hashId === 'error-vault') {
+      state.activeView = 'error_vault';
       state.activeModuleId = null;
     } else if (hashId === 'lexicon') {
       state.activeView = 'lexicon';

@@ -166,6 +166,21 @@
         finalRecord = onSaveExamResult(activeLvl, correctCount, totalCount);
       }
 
+      const storage = global.KorakServices && global.KorakServices.storage;
+      if (storage && storage.recordVaultError) {
+        responses.filter((r) => !r.isCorrect).forEach((m) => {
+          storage.recordVaultError({
+            id: m.question.id,
+            langId,
+            level: activeLvl,
+            source: 'LEVEL_EXAM',
+            prompt: m.question.question,
+            answer: m.correctAnswerText,
+            audio: m.question.type === 'listening' ? m.question.id : ''
+          });
+        });
+      }
+
       playSfx(percent >= EXAM_PASS_PERCENT ? 'easy' : 'again');
       phase = 'finished';
       confirmAbort = false;

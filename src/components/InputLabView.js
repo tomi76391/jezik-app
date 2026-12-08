@@ -1108,6 +1108,17 @@
       } else {
         streak = 0;
         playSfx('again');
+        if (global.KorakServices && global.KorakServices.storage && global.KorakServices.storage.recordVaultError) {
+          global.KorakServices.storage.recordVaultError({
+            id: currentChallenge.sentence.id,
+            langId,
+            level: currentChallenge.sentence.levelId,
+            source: 'INPUT_LAB',
+            prompt: currentChallenge.sentence.hr,
+            answer: currentChallenge.sentence.text,
+            audio: currentChallenge.sentence.audioKey
+          });
+        }
         // Ubaci pogriješenu rečenicu ponovno 3-4 mjesta kasnije u red
         const remaining = queue.length - 1 - queueIdx;
         const offset = remaining >= 4 ? 4 : Math.max(1, remaining + 1);
