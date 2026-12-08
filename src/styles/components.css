@@ -2858,3 +2858,135 @@
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   HABIT TRACKER // DNEVNI CILJ & 30-DNEVNI LED KALENDAR AKTIVNOSTI
+   ========================================================================== */
+
+.dash-habit-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-habit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.dash-habit-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.dash-habit-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.dash-goal-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.habit-goal-bar {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 3px;
+  padding: 5px 6px;
+  background-color: var(--lcd-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sharp);
+}
+
+.led-seg.is-lit-pass {
+  background-color: #38B273;
+  box-shadow: 0 0 6px rgba(56, 178, 115, 0.55);
+}
+
+.habit-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.habit-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px 8px;
+  background-color: var(--lcd-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sharp);
+}
+
+.habit-led-cell {
+  display: block;
+  aspect-ratio: 1 / 1;
+  min-height: 11px;
+  border-radius: 2px;
+  background-color: #232321;
+  border: 1px solid #30302C;
+  transition: transform 90ms ease;
+}
+
+.habit-led-cell.is-lvl-1 {
+  background-color: rgba(255, 69, 0, 0.34);
+  border-color: rgba(255, 69, 0, 0.55);
+}
+
+.habit-led-cell.is-lvl-2 {
+  background-color: rgba(255, 69, 0, 0.68);
+  border-color: rgba(255, 69, 0, 0.85);
+}
+
+.habit-led-cell.is-lvl-3 {
+  background-color: var(--signal-orange);
+  border-color: #FF7847;
+  box-shadow: 0 0 6px rgba(255, 69, 0, 0.65);
+}
+
+.habit-led-cell.is-today {
+  outline: 1.5px solid #F2F2EE;
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) {
+  .habit-cal-grid {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .habit-cal-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .habit-led-cell {
+    min-height: 16px;
+  }
+}

@@ -9,7 +9,7 @@
 (function (global) {
   'use strict';
 
-  const { escapeHtml, renderScrews, formatNextDueHr, Icons } = global.KorakUtils;
+  const { escapeHtml, renderScrews, formatNextDueHr, playSfx, Icons } = global.KorakUtils;
 
   function renderCourseOverview(container, props) {
     const {
@@ -18,6 +18,7 @@
       selectedLevelId,
       telemetry,
       srsStats,
+      habitStats,
       vocabPackSummary,
       examResult,
       onOpenModule,
@@ -26,13 +27,15 @@
       onOpenSrsReview,
       onOpenAudioDeck,
       onOpenVocabPack,
-      onOpenLevelExam
+      onOpenLevelExam,
+      onChangeDailyGoal
     } = props;
 
     const isGerman = languageConfig && languageConfig.id === 'de';
     const inputLabLabel = isGerman ? 'DER / DIE / DAS' : 'WRITE_PAD (HANGUL)';
 
-    const streakFormatted = `${String(telemetry.streakDays).padStart(2, '0')}D`;
+    const activeStreak = habitStats ? Math.max(habitStats.currentStreak, telemetry.streakDays) : telemetry.streakDays;
+    const streakFormatted = `${String(activeStreak).padStart(2, '0')}D`;
     const activeLvl = selectedLevelId || course.level || 'A1';
 
     let segmentsHtml = '';
@@ -248,6 +251,55 @@
             </div>
           </div>
         ` : ''}
+
+        ${habitStats ? `
+          <div class="dash-habit-panel" aria-label="Dnevni cilj i 30-dnevni LED kalendar aktivnosti">
+            <div class="dash-habit-head">
+              <div class="dash-habit-title mono">
+                <span class="hw-led ${habitStats.goalReachedToday ? 'exam-led-pass' : 'is-on'}"></span>
+                <span>DNEVNI CILJ // <strong style="color: ${habitStats.goalReachedToday ? 'var(--status-pass)' : 'var(--signal-orange)'};">${habitStats.todayCount} / ${habitStats.dailyGoal}</strong> (${habitStats.todayPercent}%)</span>
+                <span class="dash-habit-badges">
+                  <span>STREAK: <strong>${String(habitStats.currentStreak).padStart(2, '0')}D</strong></span>
+                  <span>BEST: <strong>${String(habitStats.bestStreak).padStart(2, '0')}D</strong></span>
+                </span>
+              </div>
+
+              <div class="dash-goal-selector" role="group" aria-label="Postavi dnevni cilj">
+                <span class="mono" style="font-size: 0.62rem; color: var(--text-muted);">CILJ:</span>
+                ${[10, 20, 30, 50].map((g) => `
+                  <button
+                    type="button"
+                    class="hw-key hw-key--sm ${habitStats.dailyGoal === g ? 'hw-key--accent' : ''}"
+                    data-habit-goal="${g}"
+                  >${g}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="habit-goal-bar" role="progressbar" aria-valuenow="${habitStats.todayPercent}" aria-valuemin="0" aria-valuemax="100" aria-label="Napredak dnevnog cilja">
+              ${Array.from({ length: 20 }).map((_, idx) => {
+                const threshold = (idx + 1) * 5;
+                const lit = habitStats.todayPercent >= threshold || (idx === 0 && habitStats.todayCount > 0);
+                return `<span class="led-seg ${lit ? (habitStats.goalReachedToday ? 'is-lit-pass' : 'is-lit') : ''}"></span>`;
+              }).join('')}
+            </div>
+
+            <div class="habit-cal-head mono">
+              <span>30D_ACTIVITY_LED // ZADNJIH 30 DANA</span>
+              <span>AKTIVNO: <strong>${habitStats.activeDays30}/30D</strong> · CILJ: <strong style="color: var(--signal-orange);">${habitStats.goalDays30}D</strong></span>
+            </div>
+
+            <div class="habit-cal-grid" role="list" aria-label="30-dnevni LED kalendar aktivnosti">
+              ${habitStats.calendar30.map((day) => `
+                <span
+                  class="habit-led-cell is-lvl-${day.intensity} ${day.isToday ? 'is-today' : ''}"
+                  role="listitem"
+                  title="${escapeHtml(day.label)} — ${day.count} / ${habitStats.dailyGoal}${day.isToday ? ' (DANAS)' : ''}"
+                ></span>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
       </section>
 
       <section class="hw-chassis" aria-label="Popis modula razine ${escapeHtml(activeLvl)}">
@@ -343,6 +395,16 @@
     if (levelExamBtn && onOpenLevelExam) {
       levelExamBtn.addEventListener('click', onOpenLevelExam);
     }
+
+    container.querySelectorAll('[data-habit-goal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextGoal = Number(btn.getAttribute('data-habit-goal'));
+        if (nextGoal && onChangeDailyGoal) {
+          playSfx('click');
+          onChangeDailyGoal(nextGoal);
+        }
+      });
+    });
 
     container.querySelectorAll('[data-open-module]').forEach((btn) => {
       btn.addEventListener('click', () => {

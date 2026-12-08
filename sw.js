@@ -10,7 +10,7 @@
  * - Auto-update: skipWaiting() + clients.claim() + automatsko čišćenje starih shell cacheova.
  */
 
-const SHELL_CACHE = 'korak-shell-v20261208a';
+const SHELL_CACHE = 'korak-shell-v20261208b';
 const AUDIO_CACHE = 'audio-cache';
 const AUDIO_META_CACHE = 'audio-cache-meta';
 const AUDIO_MAX_ENTRIES = 2000;

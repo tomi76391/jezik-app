@@ -1102,6 +1102,9 @@
         streak += 1;
         solvedCount += 1;
         playSfx('easy');
+        if (global.KorakServices && global.KorakServices.storage && global.KorakServices.storage.logActivityPoints) {
+          global.KorakServices.storage.logActivityPoints(1);
+        }
       } else {
         streak = 0;
         playSfx('again');

@@ -12,6 +12,7 @@
   const PROGRESS_KEY = 'korak_hw_progress_v2';
   const SRS_KEY = 'srs_progress_v1';
   const EXAM_RESULTS_KEY = 'exam_results_v1';
+  const ACTIVITY_LOG_KEY = 'activity_log_v1';
   const DAY_MS = 24 * 60 * 60 * 1000;
   const TEN_MIN_MS = 10 * 60 * 1000;
   const QUIZ_PASS_THRESHOLD = 80;
@@ -287,10 +288,77 @@
     safeWrite(EXAM_RESULTS_KEY, map || {});
   }
 
+  function readActivityLogRoot() {
+    try {
+      const raw = global.localStorage.getItem(ACTIVITY_LOG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          const goal = Number(parsed.dailyGoal);
+          return {
+            dailyGoal: Number.isFinite(goal) && goal > 0 ? goal : 20,
+            days: (parsed.days && typeof parsed.days === 'object' && !Array.isArray(parsed.days)) ? parsed.days : {}
+          };
+        }
+      }
+    } catch (_) {}
+    return { dailyGoal: 20, days: {} };
+  }
+
+  function writeActivityLogRoot(logObj) {
+    safeWrite(ACTIVITY_LOG_KEY, {
+      dailyGoal: Number(logObj && logObj.dailyGoal) || 20,
+      days: (logObj && logObj.days) || {}
+    });
+  }
+
+  function computeHabitStreak(daysMap) {
+    const map = daysMap || {};
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const cursor = new Date(today);
+    const todayKey = formatLocalDateKey(cursor);
+    if (!((Number(map[todayKey]) || 0) > 0)) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!((Number(map[formatLocalDateKey(cursor)]) || 0) > 0)) return 0;
+    }
+
+    let streak = 0;
+    while ((Number(map[formatLocalDateKey(cursor)]) || 0) > 0) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function computeBestHabitStreak(daysMap) {
+    const activeKeys = Object.keys(daysMap || {})
+      .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && (Number(daysMap[k]) || 0) > 0)
+      .sort();
+    if (!activeKeys.length) return 0;
+
+    let best = 1;
+    let cur = 1;
+    for (let i = 1; i < activeKeys.length; i += 1) {
+      const prevD = new Date(`${activeKeys[i - 1]}T00:00:00`);
+      const curD = new Date(`${activeKeys[i]}T00:00:00`);
+      const diffDays = Math.round((curD - prevD) / DAY_MS);
+      if (diffDays === 1) {
+        cur += 1;
+        if (cur > best) best = cur;
+      } else if (diffDays > 1) {
+        cur = 1;
+      }
+    }
+    return best;
+  }
+
   const StorageService = {
     QUIZ_PASS_THRESHOLD,
     SRS_KEY,
     EXAM_RESULTS_KEY,
+    ACTIVITY_LOG_KEY,
 
     getSettings() {
       return safeRead(SETTINGS_KEY, DEFAULT_SETTINGS);
@@ -333,6 +401,7 @@
       }
       lp.activityDates[formatLocalDateKey(new Date())] = true;
       safeWrite(PROGRESS_KEY, root);
+      if (isMastered) this.logActivityPoints(1);
       return lp;
     },
 
@@ -361,6 +430,7 @@
       lp.activityDates[formatLocalDateKey(new Date())] = true;
 
       safeWrite(PROGRESS_KEY, root);
+      this.logActivityPoints(Math.max(1, Number(score) || 1));
       return lp;
     },
 
@@ -383,6 +453,7 @@
 
       lp.activityDates[todayKey] = true;
       safeWrite(PROGRESS_KEY, root);
+      this.logActivityPoints(Math.max(1, Number(score) || 1));
       return lp;
     },
 
@@ -396,6 +467,7 @@
       }
       lp.activityDates[formatLocalDateKey(new Date())] = true;
       safeWrite(PROGRESS_KEY, root);
+      if (completed) this.logActivityPoints(3);
       return lp;
     },
 
@@ -475,7 +547,91 @@
       map[key] = nextRecord;
       writeExamResultsRoot(map);
       this.recordActivity(activeLang);
+      this.logActivityPoints(Math.max(1, Number(correctCount) || 1));
       return nextRecord;
+    },
+
+    getActivityLog() {
+      return readActivityLogRoot();
+    },
+
+    setDailyGoal(nextGoal) {
+      const parsed = Math.max(5, Math.min(200, Number(nextGoal) || 20));
+      const log = readActivityLogRoot();
+      log.dailyGoal = parsed;
+      writeActivityLogRoot(log);
+      return log;
+    },
+
+    logActivityPoints(points = 1) {
+      const delta = Math.max(1, Number(points) || 1);
+      const log = readActivityLogRoot();
+      const todayKey = formatLocalDateKey(new Date());
+      const prevCount = Number(log.days[todayKey]) || 0;
+      const nextCount = prevCount + delta;
+      log.days[todayKey] = nextCount;
+      writeActivityLogRoot(log);
+      return {
+        count: nextCount,
+        goal: log.dailyGoal,
+        goalJustReached: prevCount < log.dailyGoal && nextCount >= log.dailyGoal
+      };
+    },
+
+    getHabitStats() {
+      const log = readActivityLogRoot();
+      const goal = log.dailyGoal || 20;
+      const daysMap = log.days || {};
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayKey = formatLocalDateKey(today);
+      const todayCount = Number(daysMap[todayKey]) || 0;
+      const todayPercent = Math.min(100, Math.round((todayCount / goal) * 100));
+
+      const calendar30 = [];
+      let activeDays30 = 0;
+      let goalDays30 = 0;
+
+      for (let offset = 29; offset >= 0; offset -= 1) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - offset);
+        const key = formatLocalDateKey(d);
+        const count = Number(daysMap[key]) || 0;
+        if (count > 0) activeDays30 += 1;
+        if (count >= goal) goalDays30 += 1;
+
+        let intensity = 0;
+        if (count >= goal) intensity = 3;
+        else if (count >= Math.ceil(goal * 0.4)) intensity = 2;
+        else if (count > 0) intensity = 1;
+
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+
+        calendar30.push({
+          dateKey: key,
+          label: `${dd}.${mm}.`,
+          count,
+          intensity,
+          isToday: offset === 0
+        });
+      }
+
+      const currentStreak = computeHabitStreak(daysMap);
+      const bestStreak = Math.max(currentStreak, computeBestHabitStreak(daysMap));
+
+      return {
+        dailyGoal: goal,
+        todayCount,
+        todayPercent,
+        goalReachedToday: todayCount >= goal,
+        currentStreak,
+        bestStreak,
+        activeDays30,
+        goalDays30,
+        calendar30
+      };
     },
 
     getSrsMap() {
@@ -516,6 +672,7 @@
       }
       lp.activityDates[formatLocalDateKey(new Date())] = true;
       safeWrite(PROGRESS_KEY, root);
+      this.logActivityPoints(1);
 
       return {
         srsEntry: nextEntry,

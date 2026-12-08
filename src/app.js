@@ -282,7 +282,8 @@
         settings: JSON.parse(global.localStorage.getItem('korak_hw_settings_v2') || '{}'),
         progress: JSON.parse(global.localStorage.getItem('korak_hw_progress_v2') || '{}'),
         srs: JSON.parse(global.localStorage.getItem(storage.SRS_KEY || 'srs_progress_v1') || '{}'),
-        examResults: JSON.parse(global.localStorage.getItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1') || '{}')
+        examResults: JSON.parse(global.localStorage.getItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1') || '{}'),
+        activityLog: JSON.parse(global.localStorage.getItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1') || '{}')
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -313,6 +314,9 @@
       }
       if (parsed.examResults && typeof parsed.examResults === 'object' && !Array.isArray(parsed.examResults)) {
         global.localStorage.setItem(storage.EXAM_RESULTS_KEY || 'exam_results_v1', JSON.stringify(parsed.examResults));
+      }
+      if (parsed.activityLog && typeof parsed.activityLog === 'object' && !Array.isArray(parsed.activityLog)) {
+        global.localStorage.setItem(storage.ACTIVITY_LOG_KEY || 'activity_log_v1', JSON.stringify(parsed.activityLog));
       }
       state.settings = storage.getSettings();
       applyTheme(state.settings.theme);
@@ -618,6 +622,7 @@
       selectedLevelId: activeCourse.level,
       telemetry: activeTelemetry,
       srsStats: storage.getSrsStatsForCourses(state.coursesByLevel, Date.now(), state.vocabPacks),
+      habitStats: storage.getHabitStats(),
       vocabPackSummary,
       examResult: storage.getExamResult(langId, activeCourse.level),
       onOpenModule: navigateToModule,
@@ -626,7 +631,12 @@
       onOpenSrsReview: navigateToSrsReview,
       onOpenAudioDeck: navigateToAudioDeck,
       onOpenVocabPack: navigateToVocabPackCards,
-      onOpenLevelExam: navigateToLevelExam
+      onOpenLevelExam: navigateToLevelExam,
+      onChangeDailyGoal(nextGoal) {
+        storage.setDailyGoal(nextGoal);
+        showToast(`GOAL_SET // Dnevni cilj postavljen na ${nextGoal}.`);
+        renderMain();
+      }
     });
   }
 

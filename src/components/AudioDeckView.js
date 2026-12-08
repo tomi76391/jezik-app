@@ -334,6 +334,9 @@
         audioEl = null;
         state.progressPct = 100;
         updateLcdLiveOnly();
+        if ((state.playMode !== 'shadowing' || state.shadowPass === 1) && global.KorakServices && global.KorakServices.storage && global.KorakServices.storage.logActivityPoints) {
+          global.KorakServices.storage.logActivityPoints(1);
+        }
 
         if (state.playMode === 'shadowing') {
           if (state.shadowPass === 1) {
